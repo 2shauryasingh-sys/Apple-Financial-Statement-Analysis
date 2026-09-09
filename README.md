@@ -1,0 +1,221 @@
+# Apple Inc. (AAPL) — Financial Statement Analysis & DCF Valuation
+
+A comprehensive financial statement analysis and intrinsic valuation of Apple Inc. using three fiscal years of SEC 10-K filings (FY2023–FY2025). Built entirely in Microsoft Excel, this project covers historical financial data extraction, ratio analysis, and a discounted cash flow (DCF) valuation model.
+
+---
+
+## Project Objective
+
+To assess Apple's financial health across liquidity, profitability, leverage, and efficiency dimensions, and to derive an intrinsic value per share using a DCF model — comparing the result against Apple's current market price to reach a valuation conclusion.
+
+---
+
+## Repository Contents
+
+| File | Description |
+|---|---|
+| `AAPL_Financial_Statement_Analysis.xlsx` | Full Excel model with all tabs |
+
+### Workbook Tabs
+
+| Tab | Description |
+|---|---|
+| Income Statement | Three fiscal years of revenue, expenses, and earnings |
+| Balance Sheet | Assets, liabilities, and shareholders' equity |
+| Statement of Stockholders' Equity | Changes in equity components across three years |
+| Statements of Cash Flows | Operating, investing, and financing cash flows |
+| Ratio Analysis | Liquidity, profitability, leverage, and efficiency ratios |
+| DCF | Free cash flow projections, WACC, terminal value, and intrinsic value |
+| Summary | Executive summary of key findings and valuation conclusion |
+
+---
+
+## Data Sources
+
+All financial figures were sourced directly from Apple's SEC EDGAR filings and verified against independent sources.
+
+| Source | Purpose |
+|---|---|
+| [Apple FY2025 10-K — SEC EDGAR](https://www.sec.gov/ix?doc=/Archives/edgar/data/0000320193/000032019325000079/aapl-20250927.htm#i719388195b384d85a4e238ad88eba90a_187) | Primary source for FY2023, FY2024, and FY2025 financial statements |
+| [Apple FY2024 10-K — SEC EDGAR](https://www.sec.gov/ix?doc=/Archives/edgar/data/0000320193/000032019324000123/aapl-20240928.htm) | FY2024 10-K used for cross-referencing term debt note and tax disclosures |
+| [Apple FY2023 10-K — SEC EDGAR](https://www.sec.gov/ix?doc=/Archives/edgar/data/0000320193/000032019323000106/aapl-20230930.htm) | FY2023 10-K used for balance sheet cross-referencing |
+| [Yahoo Finance — AAPL](https://finance.yahoo.com/quote/AAPL/) | Source for Apple's Beta (1.05) and closing market price ($319.80 as of September 7, 2026) |
+| [Damodaran — Country Risk Premiums](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html) | Source for US Equity Risk Premium (4.46%) |
+| [MarketWatch — US 10-Year Treasury](https://www.marketwatch.com/investing/bond/tmubmusd10y?countrycode=bx) | Source for risk-free rate (4.778% as of September 7, 2026) |
+| [AlphaQuery — AAPL Debt-to-Equity](https://www.alphaquery.com/stock/AAPL/fundamentals/annual/debt-equity-ratio) | Used to cross-verify Debt-to-Equity ratio (confirmed at 1.34 using total debt methodology) |
+| [ValueInvesting.io — AAPL](https://valueinvesting.io/AAPL/overview) | Used for ratio verification and contextual benchmarking |
+
+---
+
+## Formulas & Methodology
+
+### Income Statement
+
+| Metric | Formula | Significance |
+|---|---|---|
+| Gross Profit | `Revenue − Cost of Goods Sold` | Measures profitability after production costs only; reflects manufacturing and service delivery efficiency |
+| Operating Income | `Gross Profit − Operating Expenses` | Measures profitability after R&D and SG&A; reflects core operational efficiency before financing costs and taxes |
+| Income Before Tax | `Operating Income + Other Income/(Expense)` | Captures the effect of non-operating items such as interest income and foreign exchange on pre-tax earnings |
+| EBITDA | `Operating Income + Depreciation & Amortization` | Non-GAAP metric that removes non-cash charges to approximate cash earnings; widely used in valuation and peer comparison |
+
+---
+
+### Balance Sheet
+
+The balance sheet was verified each year using the fundamental accounting equation:
+
+**Total Assets = Total Liabilities + Shareholders' Equity**
+
+All three fiscal years balance, confirming data integrity.
+
+| Item | Significance |
+|---|---|
+| Current vs. Non-Current Assets | Distinguishes assets convertible to cash within one year from long-term holdings such as PP&E and non-current marketable securities |
+| Term Debt (Current & Non-Current) | Apple's formal long-term borrowings; split by maturity to assess near-term repayment obligations |
+| Accumulated Deficit | Apple's retained earnings are negative due to aggressive share buyback programs that exceed cumulative net income; this is a deliberate capital allocation strategy, not a sign of financial distress |
+| Marketable Securities | Financial instruments held as investments; Apple holds large amounts on both the current and non-current side to generate returns on its substantial cash reserves |
+
+---
+
+### Statement of Stockholders' Equity
+
+Tracks changes in each equity component across the three fiscal years. Beginning balances of each year equal the ending balances of the prior year, confirming continuity.
+
+| Item | Significance |
+|---|---|
+| Common Stock Repurchased | Apple's most significant use of capital; buybacks reduce share count and inflate per-share metrics such as EPS and ROE |
+| Share-Based Compensation | Non-cash expense that increases paid-in capital; partially offsets the dilutive effect of stock awards |
+| Other Comprehensive Income/(Loss) | Captures unrealized gains and losses on investments and foreign currency that bypass the income statement |
+
+---
+
+### Cash Flow Statement
+
+| Metric | Formula | Significance |
+|---|---|---|
+| Free Cash Flow (FCF) | `Cash Generated by Operating Activities + Capital Expenditures` | The cash a company generates after maintaining and expanding its asset base; the primary input for DCF valuation. CapEx is already negative in the model, so addition yields the correct result |
+
+---
+
+### Ratio Analysis
+
+#### Liquidity Ratios
+
+| Ratio | Formula | Significance |
+|---|---|---|
+| Current Ratio | `Current Assets / Current Liabilities` | Measures ability to cover short-term obligations with all current assets. Apple's ratio below 1.0 across all years is not a red flag given its consistent and substantial operating cash generation |
+| Quick Ratio | `(Cash + Marketable Securities + Accounts Receivable) / Current Liabilities` | More conservative liquidity measure that excludes inventory and other current assets; isolates assets most quickly convertible to cash |
+
+#### Profitability Ratios
+
+| Ratio | Formula | Significance |
+|---|---|---|
+| Gross Margin | `Gross Profit / Revenue` | Percentage of revenue retained after production costs; measures pricing power and cost efficiency at the product/service level |
+| Operating Margin | `Operating Income / Revenue` | Percentage of revenue retained after all operating costs including R&D and SG&A; measures overall operational efficiency |
+| Net Margin | `Net Income / Revenue` | Percentage of revenue retained as profit after all expenses, taxes, and interest; the full-picture profitability measure |
+| Return on Assets (ROA) | `Net Income / Total Assets` | Measures how efficiently management generates profit from the company's total asset base |
+| Return on Equity (ROE) | `Net Income / Total Shareholders' Equity` | Measures return generated for shareholders. Apple's unusually high ROE (150%+) reflects its deliberately small equity base due to aggressive share buybacks, not operational abnormality |
+
+#### Leverage Ratios
+
+| Ratio | Formula | Significance |
+|---|---|---|
+| Debt-to-Equity | `Total Liabilities / Total Shareholders' Equity` | Measures financial leverage and capital structure risk. This model uses total liabilities (more conservative) rather than interest-bearing debt only, producing a higher ratio than some published sources |
+| Interest Coverage | N/A | Apple does not separately disclose interest expense in its 10-K filings; it is netted into Other Income/(Expense), net. Calculation was not possible with available data |
+
+#### Efficiency Ratios
+
+| Ratio | Formula | Significance |
+|---|---|---|
+| Asset Turnover | `Revenue / Total Assets` | Measures how efficiently Apple generates revenue from its asset base. Apple's moderate ratio (~1.1x) reflects large non-operating asset holdings (marketable securities) that suppress the metric relative to pure-play tech peers |
+| Inventory Turnover | `COGS / Inventories` | Measures how many times Apple cycles through its inventory per year. Apple's exceptionally high turnover (29–39x) reflects its lean, demand-driven supply chain model |
+
+---
+
+### DCF Valuation
+
+#### Free Cash Flow Projections
+
+| Input | Value | Source/Rationale |
+|---|---|---|
+| Historical FCF Growth Rate | −0.02% | Compound average of FY2023–FY2025 historical FCF; reflects flat near-term cash generation at Apple's mature scale |
+| Projection Period | FY2026–FY2030 (5 years) | Standard DCF explicit forecast horizon |
+| Projected FCF Formula | `Prior Year FCF × (1 + Growth Rate)` | Applied consistently across all five projection years using a single input cell |
+
+#### WACC Components
+
+| Input | Value | Formula/Source |
+|---|---|---|
+| Total Debt | $90,678M | `Current Term Debt + Non-Current Term Debt` from FY2025 Balance Sheet |
+| Total Equity | $73,733M | Total Shareholders' Equity from FY2025 Balance Sheet |
+| Total Capital | $164,411M | `Total Debt + Total Equity` |
+| Weight of Debt | 55.15% | `Total Debt / Total Capital` |
+| Weight of Equity | 44.85% | `Total Equity / Total Capital` |
+| Cost of Debt | 2.86% | Midpoint of FY2025 effective interest rate range (0.03%–5.75%) from Apple's Term Debt note in the FY2025 10-K |
+| Risk-Free Rate | 4.778% | US 10-Year Treasury yield as of September 7, 2026 — MarketWatch |
+| Beta | 1.05 | AAPL Beta sourced from Yahoo Finance |
+| Equity Risk Premium | 4.46% | US Equity Risk Premium from Damodaran's Country Risk Premium dataset |
+| Cost of Equity | 9.461% | `Risk-Free Rate + Beta × Equity Risk Premium` (CAPM) |
+| Effective Tax Rate | 15.61% | `Tax Provisions / Income Before Tax` from FY2025 Income Statement |
+| **WACC** | **5.57%** | `(Weight of Equity × Cost of Equity) + (Weight of Debt × Cost of Debt × (1 − ETR))` |
+
+#### Terminal Value
+
+| Input | Value | Rationale |
+|---|---|---|
+| Terminal Growth Rate | 2.50% | Conservative long-run assumption anchored below US nominal GDP growth consensus; reflects Apple's mature scale and market saturation limits |
+| Terminal Value Formula | `FY2030 FCF × (1 + Terminal Growth Rate) / (WACC − Terminal Growth Rate)` | Gordon Growth Model; converts the final projected FCF into a perpetuity representing all cash flows beyond FY2030 |
+
+#### Intrinsic Value Per Share
+
+| Step | Formula | Result |
+|---|---|---|
+| PV of Projected FCFs | `SUM of FCF / (1 + WACC)^n for n = 1 to 5` | $493,582M |
+| PV of Terminal Value | `Terminal Value / (1 + WACC)^5` | $2,508,759M |
+| Total Enterprise Value | `PV of Projected FCFs + PV of Terminal Value` | $3,002,340M |
+| Shares Outstanding | Sourced from FY2025 Balance Sheet (Apple 10-K, p. 1) | 14,773,260 thousands |
+| **Intrinsic Value Per Share** | `(Total Enterprise Value × 1,000,000) / (Shares Outstanding × 1,000)` | **$203.23** |
+
+#### Valuation Conclusion
+
+| Metric | Value |
+|---|---|
+| Intrinsic Value Per Share | $203.23 |
+| Market Price (September 7, 2026) | $319.80 |
+| Premium to Intrinsic Value | 57.4% |
+
+**Conclusion:** Under conservative assumptions including a near-zero FCF growth rate derived from historical data and a WACC of 5.57%, Apple's stock appears overvalued by approximately 57% relative to its DCF-derived intrinsic value. This premium is partially explainable by qualitative factors not captured in the model — including Apple's brand equity, ecosystem lock-in, Services segment growth trajectory, and consistent capital return program. A more optimistic FCF growth assumption would narrow the gap materially.
+
+---
+
+## Key Findings
+
+- Apple's gross and operating margins consistently expanded from fiscal years 2023 to 2025, reflecting their pricing power and the growth of Apple's services segment
+- Free cash flow remained relatively stable between $98–109 billion across the three fiscal years, indicating consistent cash generation with limited near-term growth acceleration
+- Apple's inventory turnover remained high across all three years; fluctuations at this level are not indicative of a lack in structural efficiency
+- DCF analysis implies Apple's stock trades at a 57.4% premium to an intrinsic value of $203.23 per share under conservative growth assumptions derived from historical data
+
+## Risks & Limitations
+
+- A conservative FCF growth rate of −0.02% based on historical averages may understate Apple's true long-term growth rate, specifically given the previous conclusion regarding their services branch
+- Interest expense is not separately disclosed in Apple's 10-K filings, preventing the calculation of the Interest Coverage ratio
+- Valuation conclusions are sensitive to WACC and terminal growth rate assumptions — small changes in either metrics provide vastly different intrinsic value estimates
+
+---
+
+## Tools Used
+
+- Microsoft Excel — financial modeling, ratio analysis, DCF valuation
+- SEC EDGAR — primary financial data source
+- Damodaran Online — equity risk premium
+- MarketWatch — risk-free rate
+- Yahoo Finance — Beta and market price
+
+---
+
+## Author
+
+Shaurya  
+Finance — Corporate Financial Management  
+Virginia Tech, Pamplin College of Business  
+Expected Graduation: May 2028
