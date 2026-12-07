@@ -1,3 +1,7 @@
+> Version 2 development is in progress on `v2-automated-valuation`. The original manual project is preserved at `v1.0-manual-valuation`. The historical description below describes Version 1 and contains methodology issues documented in the [initial model audit](docs/model-audit.md); its valuation is not a current investment conclusion.
+>
+> Development follows [AGENTS.md](AGENTS.md), with progress and validation in [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md). Version 2 is AI-assisted reconstruction and development of the original student project. Private reference files, course documents, and local contact configuration are not included.
+
 # Apple Inc. (AAPL) — Financial Statement Analysis & DCF Valuation
 
 A comprehensive financial statement analysis and intrinsic valuation of Apple Inc. using three fiscal years of SEC 10-K filings (FY2023–FY2025). Built entirely in Microsoft Excel, this project covers historical financial data extraction, ratio analysis, and a discounted cash flow (DCF) valuation model.
