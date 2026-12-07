@@ -5,5 +5,8 @@ __pycache__/
 .env
 config.local.*
 data/raw/
+data/processed/
+data/logs/
+data/refresh.lock
 data/*.duckdb*
 ~$*

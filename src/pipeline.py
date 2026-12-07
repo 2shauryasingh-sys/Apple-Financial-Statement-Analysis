@@ -1,0 +1,301 @@
+"""Local SEC refresh. Run from the repository root with the project interpreter."""
+import argparse
+import csv
+import hashlib
+import json
+import logging
+import os
+import shutil
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+import duckdb
+
+from filing import retrieve_filing, custom_facts
+from valuation import forecast_components, income_subtotals
+from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
+
+ROOT = Path(__file__).resolve().parents[1]
+URLS = {
+    'companyfacts':'https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json',
+    'submissions':'https://data.sec.gov/submissions/CIK0000320193.json',
+}
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def retrieve(name, config, cache, offline=False, force=False):
+    """Cache successful responses only; retries never bypass HTTP restrictions."""
+    path, meta = cache/f'{name}.json', cache/f'{name}.meta.json'
+    if path.exists() and meta.exists():
+        metadata = json.loads(meta.read_text())
+        age = time.time()-datetime.fromisoformat(metadata['retrieved_at']).timestamp()
+        if offline or (not force and age < config.get('cache_hours',24)*3600):
+            payload = path.read_bytes()
+            if hashlib.sha256(payload).hexdigest()!=metadata['sha256']:
+                raise ValueError(f'Cache hash mismatch: {name}')
+            return json.loads(payload), metadata
+    if offline:
+        raise ValueError(f'No verified local cache for {name}')
+    agent = config.get('sec_user_agent','')
+    if '@' not in agent or 'example.com' in agent:
+        raise ValueError('Set a real SEC contact User-Agent in config.local.json')
+    for attempt in range(3):
+        time.sleep(max(.5,config.get('request_interval_seconds',.5)))
+        try:
+            request = Request(URLS[name],headers={'User-Agent':agent,'Accept':'application/json'})
+            with urlopen(request,timeout=config.get('timeout_seconds',30)) as response:
+                payload = response.read()
+            parsed = json.loads(payload)
+            if int(parsed.get('cik',0))!=320193:
+                raise ValueError('Unexpected company in SEC response')
+            metadata = {'url':URLS[name],'retrieved_at':now(),'sha256':hashlib.sha256(payload).hexdigest()}
+            temp = path.with_suffix('.download')
+            temp.write_bytes(payload)
+            os.replace(temp,path)
+            meta.write_text(json.dumps(metadata,indent=2))
+            return parsed, metadata
+        except HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or attempt==2:
+                raise RuntimeError(f'SEC request failed: HTTP {exc.code} ({name})') from None
+            time.sleep(2**(attempt+1))
+        except (URLError,TimeoutError):
+            if attempt==2:
+                raise RuntimeError(f'SEC connection failed ({name}); prior outputs retained') from None
+            time.sleep(2**(attempt+1))
+
+
+def observations(facts, metadata):
+    rows = {}
+    for namespace, concepts in facts['facts'].items():
+        for tag, definition in concepts.items():
+            for unit, items in definition['units'].items():
+                for item in items:
+                    if item.get('form') not in ('10-K','10-K/A','10-Q','10-Q/A'):
+                        continue
+                    row = {'namespace':namespace,'tag':tag,'unit':unit,'start':item.get('start',''),
+                           'end':item['end'],'value':item['val'],'accn':item['accn'],
+                           'form':item['form'],'filed':item['filed'],'fy':item.get('fy'),
+                           'fp':item.get('fp'),'kind':period_kind(item.get('start'),item['end']),
+                           'source_url':metadata['url'],'retrieved_at':metadata['retrieved_at']}
+                    key = (namespace,tag,unit,row['start'],row['end'],row['accn'])
+                    if key in rows and rows[key]['value']!=row['value']:
+                        raise ValueError(f'Conflicting SEC fact: {tag}, {row["accn"]}')
+                    rows[key]=row
+    return list(rows.values())
+
+
+def annual_periods(raw, submissions, earliest):
+    """Use each year's own annual filing, avoiding mixed later comparative recasts."""
+    recent = submissions['filings']['recent']
+    metadata = {a:{k:recent[k][i] for k in ['form','reportDate','filingDate','primaryDocument']}
+                for i,a in enumerate(recent['accessionNumber'])}
+    candidates = {}
+    for row in raw:
+        if row['tag'] not in TAGS['revenue'] or row['namespace']!='us-gaap' or row['kind']!='annual':
+            continue
+        year = int(row['end'][:4])
+        if year<earliest or row['fy']!=year or row['form'] not in ('10-K','10-K/A'):
+            continue
+        if row['filed']>date.today().isoformat():
+            continue
+        filing = metadata.get(row['accn'])
+        if filing and filing['reportDate']!=row['end']:
+            continue
+        if not filing:
+            continue
+        candidate = {'year':year,'start':row['start'],'end':row['end'],'accn':row['accn'],'filed':row['filed'],
+                     'form':row['form'], 'source_url':f"https://www.sec.gov/Archives/edgar/data/320193/{row['accn'].replace('-','')}/{filing['primaryDocument']}"}
+        old=candidates.get(year)
+        if old is None or (row['filed'],row['accn'])>(old['filed'],old['accn']):
+            candidates[year]=candidate
+    if not candidates:
+        raise ValueError('No usable annual periods')
+    return sorted(candidates.values(),key=lambda p:p['year'])
+
+
+def normalize(raw, periods):
+    normalized, checks, ratio_rows = [], [], []
+    previous_year = None
+    for period in periods:
+        values={}
+        source_rows=[r for r in raw if r['namespace'] in ('us-gaap','aapl') and r['accn']==period['accn']]
+        for metric in TAGS:
+            fact=select_fact(source_rows,metric,period['accn'],period['end'],period['start'])
+            if fact:
+                values[metric]=fact['value']
+                normalized.append({'fiscal_year':period['year'],'period_start':period['start'] if metric not in BALANCE else '',
+                    'period_end':period['end'],'metric':metric,'value':fact['value'],'unit':fact['unit'],
+                    'tag':fact['tag'],'accession':fact['accn'],'filed':fact['filed'],
+                    'source_url':fact['source_url'],'retrieved_at':fact['retrieved_at']})
+        year_checks=validate_year(values)
+        # Opening balances come from the SAME filing's comparative presentation.
+        opening={}
+        if previous_year==period['year']-1:
+            prior_end=periods[[p['year'] for p in periods].index(previous_year)]['end']
+            for metric in BALANCE:
+                fact=select_fact(source_rows,metric,period['accn'],prior_end)
+                if fact:
+                    opening[metric]=fact['value']
+                    normalized.append({'fiscal_year':previous_year,'period_start':'','period_end':prior_end,
+                        'metric':'opening_'+metric,'value':fact['value'],'unit':fact['unit'],'tag':fact['tag'],
+                        'accession':fact['accn'],'filed':fact['filed'],'source_url':fact['source_url'],
+                        'retrieved_at':fact['retrieved_at']})
+            if 'cash_including_restricted' in opening and 'cash_change' in values:
+                residual=values['cash_including_restricted']-opening['cash_including_restricted']-values['cash_change']
+                year_checks.append(('cash_continuity',abs(residual)<=1e6,f'USD residual {residual:g}'))
+        for name,passed,message in year_checks:
+            checks.append({'fiscal_year':period['year'],'check':name,'passed':passed,'detail':message})
+        for metric,value in ratios(values,opening).items():
+            ratio_rows.append({'fiscal_year':period['year'],'metric':metric,'value':value,
+                               'status':'available' if value is not None else 'missing input or zero denominator',
+                               'accession':period['accn']})
+        previous_year=period['year']
+    failed=[c for c in checks if not c['passed']]
+    if failed:
+        raise ValueError('Annual validation failed: '+json.dumps(failed))
+    return normalized,checks,ratio_rows
+
+
+def export_csv(path, rows):
+    if not rows:
+        raise ValueError(f'Cannot export empty required table: {path.name}')
+    with path.open('w',newline='',encoding='utf-8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def forecast_tables(normalized):
+    history = {}
+    for row in normalized:
+        if not row['metric'].startswith('opening_'):
+            history.setdefault(row['fiscal_year'], {})[row['metric']] = row['value']
+    components = ['revenue', 'cost_of_sales', 'research_development',
+                  'selling_general_admin', 'other_income', 'tax_expense']
+    forecast, assumptions = forecast_components(history, components)
+    rows = []
+    for year, values in forecast.items():
+        for metric, value in income_subtotals(values).items():
+            rows.append({'scenario': 'base', 'fiscal_year': year, 'metric': metric, 'value': value,
+                         'status': 'available' if value is not None else 'unavailable: dependent on unsupported growth input'})
+    assumptions = [dict(scenario='base', **a) for a in assumptions]
+    return assumptions, rows
+
+
+def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts):
+    con=duckdb.connect(str(path))
+    load_file=path.parent/'load.pending.json'
+    try:
+        con.execute('BEGIN TRANSACTION')
+        # Replacing source-derived tables makes repeated runs idempotent. Raw data retains all accessions.
+        for name,rows in [('raw_observations',raw),('filings',periods),('normalized_statements',normalized),
+                          ('validation_results',checks),('historical_ratios',ratio_rows),
+                          ('forecast_assumptions',assumptions),('financial_forecasts',forecasts)]:
+            load_file.write_text(json.dumps(rows),encoding='utf-8')
+            con.execute(f'CREATE OR REPLACE TABLE {name} AS SELECT * FROM read_json_auto(?)', [str(load_file)])
+        con.execute("""CREATE OR REPLACE VIEW historical_assets AS
+            SELECT fiscal_year, period_end, value AS total_assets_usd, accession, source_url
+            FROM normalized_statements WHERE metric='assets'""")
+        for statement in [
+            'CREATE TABLE IF NOT EXISTS market_data (metric VARCHAR, value DOUBLE, unit VARCHAR, observed_at VARCHAR, retrieved_at VARCHAR, source_url VARCHAR)',
+            'CREATE TABLE IF NOT EXISTS forecast_assumptions (scenario VARCHAR, metric VARCHAR, value DOUBLE, source VARCHAR)',
+            'CREATE TABLE IF NOT EXISTS financial_forecasts (scenario VARCHAR, fiscal_year INTEGER, metric VARCHAR, value DOUBLE)',
+            'CREATE TABLE IF NOT EXISTS valuation_results (scenario VARCHAR, metric VARCHAR, value DOUBLE, status VARCHAR)',
+            'CREATE TABLE IF NOT EXISTS valuation_snapshots (snapshot_id VARCHAR PRIMARY KEY, valuation_date VARCHAR, scenario VARCHAR, intrinsic_value DOUBLE, input_hash VARCHAR)',
+        ]:
+            con.execute(statement)
+        con.execute('COMMIT')
+    finally:
+        con.close()
+        load_file.unlink(missing_ok=True)
+
+
+def run(config, offline=False, force=False, root=ROOT):
+    data=root/'data'
+    raw_dir=data/'raw'
+    raw_dir.mkdir(parents=True,exist_ok=True)
+    processed=data/'processed'
+    runs=processed/'runs'
+    runs.mkdir(parents=True,exist_ok=True)
+    lock=data/'refresh.lock'
+    descriptor=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    os.write(descriptor,str(os.getpid()).encode())
+    os.close(descriptor)
+    try:
+        facts,facts_meta=retrieve('companyfacts',config,raw_dir,offline,force)
+        submissions,submissions_meta=retrieve('submissions',config,raw_dir,offline,force)
+        raw=observations(facts,facts_meta)
+        periods=annual_periods(raw,submissions,config.get('earliest_fiscal_year',2022))
+        filing_hashes = []
+        for period in periods:
+            payload, metadata = retrieve_filing(period,config,raw_dir,offline)
+            filing_hashes.append(metadata['sha256'])
+            raw.extend(custom_facts(payload,period,metadata))
+        normalized,checks,ratio_rows=normalize(raw,periods)
+        assumptions, forecasts = forecast_tables(normalized)
+        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))).encode()).hexdigest()
+        run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
+        staging=runs/(run_id+'.pending')
+        staging.mkdir(exist_ok=False)
+        previous_manifest=processed/'current.json'
+        if previous_manifest.exists():
+            prior=json.loads(previous_manifest.read_text())
+            previous_db=runs/prior['run_id']/'financials.duckdb'
+            if previous_db.exists():
+                shutil.copy2(previous_db,staging/'financials.duckdb')
+        build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts)
+        export_csv(staging/'statements.csv',normalized)
+        export_csv(staging/'ratios.csv',ratio_rows)
+        export_csv(staging/'validation.csv',checks)
+        export_csv(staging/'filings.csv',periods)
+        export_csv(staging/'forecast_assumptions.csv',assumptions)
+        export_csv(staging/'forecasts.csv',forecasts)
+        assets=[{'fiscal_year':r['fiscal_year'],'period_end':r['period_end'],'total_assets_usd':r['value'],
+                 'accession':r['accession'],'source_url':r['source_url']}
+                for r in normalized if r['metric']=='assets']
+        export_csv(staging/'historical_assets.csv',assets)
+        summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
+                 'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
+                 'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
+                 'valuation_status':'unavailable: market/cost-of-capital inputs, terminal growth and capital-spending coverage unresolved',
+                 'forecast_status':'component growth with reconciled subtotals; sign-changing other income unavailable',
+                 'recommendation_threshold':0.15,
+                 'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
+        (staging/'manifest.json').write_text(json.dumps(summary,indent=2))
+        final=runs/run_id
+        os.replace(staging,final)
+        temporary=processed/'current.pending.json'
+        temporary.write_text(json.dumps(summary,indent=2))
+        os.replace(temporary,previous_manifest)
+        logging.info('Validated run %s; latest FY%s',run_id,summary['latest_fiscal_year'])
+        return summary
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline',action='store_true')
+    parser.add_argument('--force',action='store_true')
+    parser.add_argument('--config',type=Path,default=ROOT/'config.local.json')
+    args=parser.parse_args()
+    logs=ROOT/'data'/'logs'
+    logs.mkdir(parents=True,exist_ok=True)
+    logging.basicConfig(filename=logs/'refresh.log',level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
+    try:
+        config=json.loads(args.config.read_text())
+        print(json.dumps(run(config,args.offline,args.force),indent=2))
+    except Exception as exc:
+        logging.error('%s',exc)
+        raise SystemExit(str(exc)) from None
+
+
+if __name__=='__main__':
+    main()

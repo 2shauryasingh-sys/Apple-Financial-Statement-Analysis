@@ -1,5 +1,7 @@
 # Academic reference and investment objective review
 
+> Approval update, 2026-12-07: the user approved decisions A/B/C: the five compact ratios with average assets/equity; historical-growth component forecasts with reconciled accounting subtotals; and the documented company DCF/operating-NWC/enterprise-to-equity bridge without reserve, spread, or discretionary adjustments. Routine accounting and approved algebra may proceed. Historical “gap” labels below preserve the audit record and are resolved only for this approved scope. Other ratios, unverified inputs, and the proposed numerical recommendation threshold are not approved by this update.
+
 Review date: 2026-12-07. Documentation milestone only; no material model change implemented. Private sources remain local and read-only. Source facts about the example company are academic examples, not verified current market evidence.
 
 ## Complete reference review
@@ -61,3 +63,7 @@ Every material conclusion will distinguish reported fact, calculated metric, ass
 - **C — DCF application:** approve a simple company cash-flow application with explicitly defined operating NWC and equity = enterprise value + nonoperating cash/securities - borrowing, with no reserve. Cost-of-debt evidence and terminal-growth rationale remain unresolved inputs even if this structure is approved. Alternatively clarify a different permitted valuation approach; do not silently switch to dividend valuation merely because it appears on the sheet.
 
 No approval is inferred from silence. This review is the requested governance summary before material changes. Recommendation thresholds and any further discretionary input require separate explicit approval when a concrete proposal is available.
+
+## Decision resolution
+
+The user approved A/B/C and subsequently the +/-15% numerical rule on 2026-12-07. These decisions supersede pending labels in the historical review. The slideshow remains a complexity ceiling, not an instruction to replicate errors. Source exports now separate actual assets from revenue; the final Power BI asset visual must bind only to historical_assets.total_assets_usd. No original academic file was changed.

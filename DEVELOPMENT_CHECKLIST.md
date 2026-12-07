@@ -45,3 +45,17 @@ Governing requirements: AGENTS.md latest objective/academic-limit block override
 - Existing draft src/ and tests/ remain uncommitted and unapproved for financial release; no material calculation changes made in this documentation milestone. Four prior draft arithmetic tests passed, but do not establish academic authority or full financial validity.
 - Keep source infrastructure; omit unnecessary ratio proliferation, duplicate charts, peer-model expansion and discretionary adjustments from planned work. No restart.
 - Next: obtain explicit decisions listed in the academic review, update formula authority/status, then implement only approved methods and validate before release.
+
+## Approved methodology implementation
+
+- User approved all three decisions on 2026-12-07: compact ratios with average assets/equity; historical-growth component forecasts with accounting subtotals; simple company DCF and reported cash/securities/debt bridge. Earlier approval-pending labels are historical, resolved for this scope.
+- Implementing: compact ratio outputs, reconciled forecasts and valuation functions with missing-input handling. Correct new asset visuals to use reported assets, never the academic revenue series.
+- Approved by user: sole numerical recommendation rule at +/-15% intrinsic-value/market-price gap; missing essential inputs produce recommendation unavailable.
+
+## Validated implementation milestone
+
+- SEC/DuckDB and compact ratios: latest online refresh and cached rerun succeeded. Five annual filings, 24,632 raw observations, 357 normalized observations and 64 passed accounting/source checks. Company-specific noncurrent intangibles are extracted from original inline XBRL rather than invented or mixed with later filings.
+- Forecasts: rolling FY2027-FY2031 component growth and reconciled subtotal exports implemented. Other income changes sign and remains unavailable; dependent pretax/net-income projections are visibly incomplete.
+- Valuation: approved FCFF/WACC/DCF/bridge functions and +/-15% rule implemented with no default market or terminal inputs. No production intrinsic value or recommendation released.
+- Executed 13 tests: periods, filing selection, averages/debt definitions, missing data, duplicate facts, custom XBRL scaling, idempotent database refresh, asset/revenue separation, failure recovery, forecast reconciliation, DCF bridge and recommendation boundaries passed.
+- Next: transparent workbook authoring; current market-input sourcing, full capital-spending coverage, graphical asset-chart correction, Power BI and scheduler remain pending. Separate 0% terminal-growth proposal awaits explicit user response.

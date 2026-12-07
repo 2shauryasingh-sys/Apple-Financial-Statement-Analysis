@@ -2,6 +2,17 @@
 
 ## Governing objective and academic limits (latest user instructions)
 
+### Approved decisions — 2026-12-07
+
+The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:
+- Use the compact set: net profit margin, asset turnover, ROE, current ratio, and interest-bearing borrowing/equity. Use average opening/closing assets for turnover and average opening/closing equity for ROE. Additional ratios require decision-relevant justification; do not add them routinely.
+- Forecast independent financial statement components using straightforward historical growth. Calculate dependent subtotals from standard accounting relationships so statements reconcile. Routine accounting calculations and algebraic rearrangements of approved formulas do not require renewed approval.
+- Implement the documented company DCF with operating NWC as defined in the register and a simple bridge: enterprise value plus reported nonoperating cash and applicable marketable securities, less outstanding interest-bearing debt. Match the cash-flow and asset perimeter; prevent double counting. No operating cash reserve, arbitrary spread or additional discretionary adjustment.
+- Source missing inputs from observable market data, reported information and straightforward academically supported calculations. Do not fabricate values. Approval of methodology does not approve unverified numerical inputs.
+- Correct the mislabeled asset chart in the new project using actual reported assets; never alter the academic reference. The slideshow caps analytical and assumption complexity but does not require copying errors.
+- Primary objective remains an evidence-based BUY/HOLD/SELL recommendation. Propose one simple numerical threshold for approval; no weighted scores or additional recommendation methods. The user approved +/-15% boundaries: BUY when intrinsic value / observed price - 1 >= 0.15; SELL when <= -0.15; HOLD strictly between. This is a judgment allowance for valuation uncertainty, not a course-derived fact. Apply no other numeric scoring or recommendation rule. Missing essential valuation inputs mean recommendation unavailable, not HOLD.
+
+
 This block supersedes conflicting earlier requirements below, including earlier financial interpretations of Section 22. Preserve the original 23 sections for continuity. The primary objective is an evidence-based BUY, HOLD, or SELL assessment of Apple. Statements, ratios, forecasting, valuation, Excel, Power BI, Python, and DuckDB support that decision.
 
 The provided six-page formula sheet is the primary authority and strict upper limit for financial formulas AND methodologies, assumptions, adjustments, and analytical reasoning. Use its notation and definitions. Basic algebraic rearrangements and combinations are permitted. ACCT 303 and FNAN 303 notes clarify approved formulas; they cannot expand the permitted methods. The academic slideshow is the primary benchmark for analytical depth, forecasting rationale, ratio interpretation, business drivers, risks, thesis, valuation interpretation, and recommendation communication. Read both references in full before development. A formula in the slideshow but absent from the formula sheet is an unresolved authority gap, not automatic permission. Request clarification before implementing material conflicts or off-sheet methods.

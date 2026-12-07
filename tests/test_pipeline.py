@@ -1,0 +1,62 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import duckdb
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from filing import custom_facts
+from pipeline import build_database, observations, run
+
+
+class PipelineTests(unittest.TestCase):
+    def test_inline_custom_fact_scaling_and_dimensions(self):
+        xml = b'''<root xmlns:x="http://www.xbrl.org/2003/instance" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL">
+        <x:context id="c"><x:entity><x:identifier>0000320193</x:identifier></x:entity><x:period><x:instant>2026-09-26</x:instant></x:period></x:context>
+        <x:context id="segment"><x:entity><x:identifier>0000320193</x:identifier><x:segment/></x:entity><x:period><x:instant>2026-09-26</x:instant></x:period></x:context>
+        <x:unit id="usd"><x:measure>iso4217:USD</x:measure></x:unit>
+        <ix:nonFraction name="aapl:Example" contextRef="c" unitRef="usd" scale="6">20,278</ix:nonFraction>
+        <ix:nonFraction name="aapl:Example" contextRef="segment" unitRef="usd" scale="6">99</ix:nonFraction></root>'''
+        rows = custom_facts(xml, {'accn':'a','form':'10-K','filed':'2026-11-03','year':2026},
+                            {'url':'https://www.sec.gov/example','retrieved_at':'2026-12-07'})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['value'], 20278000000)
+
+    def test_duplicate_facts_are_not_double_counted(self):
+        fact = dict(form='10-K',end='2025-09-27',start='2024-09-29',val=100,
+                    accn='a',filed='2025-10-31',fy=2025,fp='FY')
+        source = {'facts':{'us-gaap':{'Revenue':{'units':{'USD':[fact,dict(fact)]}}}}}
+        meta = {'url':'source','retrieved_at':'today'}
+        self.assertEqual(len(observations(source,meta)),1)
+        source['facts']['us-gaap']['Revenue']['units']['USD'].append(dict(fact,val=101))
+        with self.assertRaises(ValueError):
+            observations(source,meta)
+
+    def test_failed_refresh_keeps_previous_output_and_releases_lock(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            current = root/'data'/'processed'/'current.json'
+            current.parent.mkdir(parents=True)
+            current.write_text('{"run_id":"prior"}')
+            with patch('pipeline.retrieve',side_effect=RuntimeError('unavailable')):
+                with self.assertRaises(RuntimeError):
+                    run({},root=root)
+            self.assertEqual(json.loads(current.read_text()), {'run_id':'prior'})
+            self.assertFalse((root/'data'/'refresh.lock').exists())
+
+    def test_database_refresh_is_idempotent_and_asset_view_excludes_revenue(self):
+        with tempfile.TemporaryDirectory() as folder:
+            db = Path(folder)/'test.duckdb'
+            statements = [dict(fiscal_year=2026,period_end='2026-09-26',metric=k,value=v,
+                               accession='a',source_url='source') for k,v in [('assets',400),('revenue',500)]]
+            rows=[{'example':1}]
+            for _ in range(2):
+                build_database(db,rows,rows,statements,rows,rows,rows,rows)
+            with duckdb.connect(str(db)) as con:
+                self.assertEqual(con.execute('select count(*) from normalized_statements').fetchone()[0],2)
+                self.assertEqual(con.execute('select total_assets_usd from historical_assets').fetchall(),[(400,)])
+
+
+if __name__ == '__main__':
+    unittest.main()
