@@ -1,3 +1,5 @@
+> Superseded for methodology authorization by [the academic review](academic-reference-review.md) and [formula register](formula-register.md). This initial audit records historical arithmetic findings; its preference for the revised reference does not approve off-sheet formulas or discretionary assumptions.
+
 # Initial financial and technical audit
 
 Audit date: December 7, 2026. This is a project model review, not an independent auditor's assurance opinion.

@@ -1,18 +1,19 @@
 # Development checklist
 
-Governing requirements: AGENTS.md; Section 22 takes precedence. Maximum three Power BI pages as specified in Section 23.
+Governing requirements: AGENTS.md latest objective/academic-limit block overrides conflicting legacy methodology; Section 22 formatting and technical restrictions remain. Maximum three Power BI pages as specified in Section 23.
 
 | Phase | Status | Deliverable / remaining work |
 |---|---|---|
-| Instruction persistence | Complete | All 23 sections consolidated and personal setup paths replaced with placeholders. |
+| Academic objective and authority review | Complete; decisions pending | All six formula pages and 37 slides, notes and embedded sheets reviewed; docs/academic-reference-review.md and docs/formula-register.md record conflicts and proposed corrections. |
+| Instruction persistence | Updated | All 23 sections consolidated and personal setup paths replaced with placeholders. |
 | Environment audit | Complete with limitations | Repository/reference reads, temporary writes, Python 3.12.10, pip, Git, authenticated GitHub write access, GUI access, and isolated venv verified. |
 | 1. Reference comparison and model audit | Initial audit complete | docs/model-audit.md selects the revised reference with evidence; remaining disclosure and native recalculation checks are recorded. |
 | 2. Preservation and setup | Complete | Original tag and development branch pushed; Python 3.12.10 .venv created; minimal dependencies pinned; setup documented. |
-| 3. SEC and DuckDB | In progress | Extraction, normalization, provenance, validation, idempotent database. |
-| 4. Statements and ratios | Pending | Reconstruct statements and validate calculations. |
-| 5. Forecast and valuation | Pending | Rolling five-year forecast, scenarios, WACC, FCFF DCF, sensitivity. |
-| 6. Market and investment analysis | Pending | Dated inputs, stale-data handling, explained scenario conclusions. |
-| 7. Excel | Pending | Minimal original-style formatting, formulas, recalculation, reconciliation. |
+| 3. SEC and DuckDB | Draft retained | Local extraction/cache/provenance/database draft retained. Component reconciliation incomplete; existing outputs provisional. |
+| 4. Statements and ratios | Pending | Reconstruct statements; approve compact decision-relevant ratios and denominator convention first. |
+| 5. Forecast and valuation | Pending | Five-year reconciled forecast and supporting valuation; financial implementation awaits authority decisions. Broad scenarios/sensitivity deferred. |
+| 6. Market and investment analysis | Pending | Primary objective across all phases: dated price, supported thesis, counterarguments, risks, invalidation conditions, evidence-based BUY/HOLD/SELL. |
+| 7. Excel | Pending | Transparent approved formulas, minimal formatting, recalculation; final Summary worksheet consolidates investment decision. |
 | 8. Power BI | Pending | Three pages, simple queries/measures, verified report and reconciliation. |
 | 9. Refresh and scheduling | Pending | Single entry point, safe refresh, proposed schedule; registration requires approval. |
 | 10. Final review | Pending | Executed tests, documentation, reproducibility, outstanding limitations. |
@@ -35,3 +36,12 @@ Governing requirements: AGENTS.md; Section 22 takes precedence. Maximum three Po
 - Instruction persistence: consolidated the user-provided requirements without removing substantive obligations; replaced personal setup locations and remote identifier with placeholders. Development remains governed by the requested phase order.
 
 - Initial audit: reviewed the financial topics in both course documents and original README/walkthrough. Identified a later FY2025 classification difference requiring coherent filing selection. Report records corrections, limits and phased implementation. Instruction milestone pushed as b27fd47.
+
+## Current review validation and unresolved decisions
+
+- Read-only review completed: six formula-sheet pages, all 37 rendered slides, speaker notes and both embedded workbooks. Private extraction/rendering remains ignored locally.
+- Identified slideshow/formula conflicts: off-sheet ratios/DuPont, ending versus average balances; independent forecast subtotals; revenue mislabeled as assets; no reproducible intrinsic valuation or numeric recommendation rule.
+- Approval required for compact ratios/denominators, reconciled forecast application, and company DCF/operating-NWC/equity bridge. No spread, cash reserve, qualitative score or arbitrary decision threshold authorized. Cost-of-debt evidence and terminal growth remain unresolved.
+- Existing draft src/ and tests/ remain uncommitted and unapproved for financial release; no material calculation changes made in this documentation milestone. Four prior draft arithmetic tests passed, but do not establish academic authority or full financial validity.
+- Keep source infrastructure; omit unnecessary ratio proliferation, duplicate charts, peer-model expansion and discretionary adjustments from planned work. No restart.
+- Next: obtain explicit decisions listed in the academic review, update formula authority/status, then implement only approved methods and validate before release.

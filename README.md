@@ -1,3 +1,15 @@
+# Apple equity investment analysis — Version 2
+
+The primary objective is an evidence-based **BUY, HOLD, or SELL** assessment of Apple. Historical performance, financial health, growth drivers, risks, and intrinsic valuation will support comparison with a dated observed market price. No current Version 2 recommendation has been established.
+
+The [academic reference review](docs/academic-reference-review.md) explains the permitted analytical depth, conflicts and proposed simplifications. The [formula register and assumptions review](docs/formula-register.md) distinguishes supported formulas from approval gaps. The formula sheet is the strict financial-methodology limit; the academic slideshow guides interpretation and communication. Financial implementation is paused at the documented approval gaps.
+
+Excel will expose the model and end with a consolidated investment thesis and recommendation. Power BI will communicate evidence on three pages. Local Python and DuckDB will provide reproducible data and source tracking. Findings will distinguish facts, calculations, assumptions and interpretations, include counterarguments, and state conditions that invalidate the thesis. Private academic materials are not published.
+
+The original model, audit work and local infrastructure are retained. The sections below are the preserved **Version 1 historical description**, not the revised objective or a current investment recommendation.
+
+---
+
 > Version 2 development is in progress on `v2-automated-valuation`. The original manual project is preserved at `v1.0-manual-valuation`. The historical description below describes Version 1 and contains methodology issues documented in the [initial model audit](docs/model-audit.md); its valuation is not a current investment conclusion.
 >
 > Development follows [AGENTS.md](AGENTS.md), with progress and validation in [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md). Version 2 is AI-assisted reconstruction and development of the original student project. Private reference files, course documents, and local contact configuration are not included.

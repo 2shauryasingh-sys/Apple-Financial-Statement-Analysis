@@ -1,0 +1,82 @@
+# Formula register and assumptions review
+
+Status: authority audit, 2026-12-07. No Version 2 Excel workbook has been authored. Locations below refer to the revised private reference workbook (R), the original workbook family (O), or proposed sections explicitly marked unbuilt. Repeated year/scenario cells share the same calculation definition. Source page references are to the six-page formula sheet, not invented equation numbers. Course support does not establish input reliability.
+
+**Supported** means the mathematical formula appears on the sheet or is basic algebra from it; it does not automatically approve an economic assumption or company-specific application. **Gap** requires explicit approval. **Reject** means a known incorrect or prohibited treatment. The private cell inventory remains local; this public register does not reproduce private workbooks or course material.
+
+## Financial calculations
+
+| ID / calculation | Formula and inputs | Sheet authority / decision | Excel location / draft location |
+|---|---|---|---|
+| F01 Statement totals and reconciliation | Assets - liabilities - equity; revenue - costs - gross profit; pretax - tax - net income; CFO + CFI + CFF - cash change; equity - contributed capital - retained earnings - OCI | Basic reported-statement checks, not valuation assumptions; accounting identities absent from sheet. Retain source reconciliation; do not mistake missing components or FX for zero | R/O statement worksheets; src/financials.py validate_year |
+| F02 Annual growth | X(t)/X(t-1) - 1 | p.1 growth rearrangement, supported for positive comparable values; do not silently apply across zero/sign changes | R DCF C32:D32, C51:D51; O growth rows (original reversed signs rejected) |
+| F03 Multi-year growth | (X(end)/X(start))^(1/n) - 1 | p.1 growth; p.4 compound growth, supported with valid domain | Proposed historical analysis, unbuilt; slideshow embedded Time Series Analysis B22:D24 |
+| F04 Historical mean growth | Sum of annual growth / count | p.4 arithmetic mean, p.6 mean convention; forecasting use/history window is an assumption | R Assumptions B18; slideshow Growth Rate F5:F11 |
+| F05 Future amounts | X(t) = X(t-1) × (1+g) | p.1 growth, supported arithmetic; g selection and independent subtotal forecasts not automatically approved | R DCF forecast columns E:I; slideshow Forecasted IS Accts C5:G11 |
+| F06 Current ratio | CA / CL | Gap: no ratio formula on sheet | R/O Ratio Analysis B3:D3; draft current_ratio |
+| F07 Quick ratio | (cash + current securities + trade receivables) / CL | Gap: definition not on sheet; omit from compact proposal unless needed | R Ratio Analysis B4:D4; draft quick_ratio |
+| F08 Gross margin | Gross profit / revenue | Gap | R Ratio Analysis B7:D7; draft gross_margin |
+| F09 Operating margin | EBIT / revenue | Gap; also forecast-driver assumption | R Ratio Analysis B8:D8; DCF row33; draft operating_margin |
+| F10 Net profit margin | Net income / revenue | Gap, although slideshow 28 demonstrates it | R Ratio Analysis B9:D9; draft net_margin |
+| F11 ROA | Net income / average assets | Gap; average = (opening + closing)/2 | R Ratio Analysis B10:D10; draft return_on_assets |
+| F12 ROE | Net income / average equity | Gap; slideshow 31 uses ending-balance presentation | R Ratio Analysis B11:D11; draft return_on_equity |
+| F13 Borrowing/equity | (commercial paper + current term debt + noncurrent term debt) / equity | Gap; do not label liabilities/equity as borrowing/equity | R Ratio Analysis B14:D14; draft debt_to_equity |
+| F14 Liabilities/equity | Total liabilities / equity | Gap; redundant for compact proposal, omit from intended outputs | O debt-label issue; draft liabilities_to_equity |
+| F15 Interest coverage | EBIT / interest expense | Gap; missing current interest expense means unavailable, not zero | R Ratio Analysis B15:D15; Assumptions B57:B58; draft interest_coverage |
+| F16 Asset turnover | Revenue / average assets | Gap; slideshow 29 uses revenue/assets, ending balance | R Ratio Analysis B18:D18; draft asset_turnover |
+| F17 Inventory turnover | Cost of sales / average inventory | Gap; omit from compact proposal unless decision-relevant | R Ratio Analysis B19:D19; draft inventory_turnover |
+| F18 Equity multiplier / DuPont | Assets/equity; ROE = (NI/revenue) × (revenue/assets) × (assets/equity), with consistent balance convention | Gap: slideshow 30-35, absent from sheet; do not add automatically | No Apple implementation; proposed only |
+| F19 Reported cash-flow subtotal | Reported CFO - positive PPE purchases | Gap as a company FCF definition; not the sheet's project OCF. Do not discount this at WACC as though it were unlevered cash flow | R DCF rows48:50; O DCF cash flow; draft free_cash_flow_margin additionally divides by revenue |
+| F20 Effective tax rate | Reported tax expense / pretax income | Gap as estimate of future operating tax rate | R Assumptions B19; DCF D12 / row35 |
+| F21 Project EBIT / taxes / NI | Revenue - costs - depreciation; taxes = EBIT × Tc; NI = EBIT - taxes | p.3 explicit project formulas, supported; company application must reconcile disclosed EBIT and avoid subtracting D&A twice | R DCF rows34:36 |
+| F22 Project operating cash flow | Project NI + depreciation | p.3 supported; company D&A including amortization requires explicit application, not substitution for reported CFO | R DCF rows36:37 feeding row43 |
+| F23 NWC and change | CA - CL; ending NWC - opening NWC | p.3 explicit; supported definition | Proposed sheet-faithful NWC; not R's operating NWC |
+| F24 Operating NWC | CA - cash - current securities - (CL - CP - current term debt); change year over year | Gap: exclusions change the sheet definition. Simple company application proposed, not implemented | R DCF rows39:40; Assumptions B23, B54 |
+| F25 Capital spending | Investment purchases - net asset-sale proceeds | p.3 supported; using PPE purchases alone requires checking material disposals | R DCF row38 |
+| F26 Project cash flow / company FCFF | EBIT(1-Tc) + depreciation - change NWC - capital spending | Combination of p.3 formulas. Company scope, D&A and NWC choices are gaps | R DCF rows41,43; no Version 2 implementation |
+| F27 D&A/capex/NWC drivers | Historical item / revenue; forecast item = forecast revenue × driver | Gap: percentage-of-sales forecast methodology not stated on sheet; original R proposal, not slideshow's line-growth method | R Assumptions B21:B23; DCF rows37:39 |
+| F28 CAPM | RE = Rf + beta × (E(RM)-Rf) | p.5 explicit. Observed input sources/dates and ERP estimation method required | R DCF D11; Assumptions B8:B10,B27 |
+| F29 Debt yield and after-tax cost | Solve bond PV for periodic r; RD = r × payments/year; after-tax RD = RD(1-Tc) | pp.2,5 supported. Rf + arbitrary spread, rate-range midpoint, interest/average debt proxy not approved | R Assumptions B11,B26; DCF D10 |
+| F30 Market values and weights | E = shares × price; V = E+P+D; weights E/V,P/V,D/V | p.5 WACC and p.6 market-value convention, supported; avoid sheet's mislabeled final weight line | R Assumptions B28:B30; DCF D5:D9 |
+| F31 WACC | (E/V)RE + (P/V)RP + (D/V)RD(1-Tc) | p.5 explicit; omit preferred term only if no preferred capital | R DCF D13; reject O book-equity weighting |
+| F32 Cash-flow discounting | PVt = Ct/(1+r)^t; sum PVs | pp.1,3 supported; matched rate/cash-flow basis required | R DCF rows44:46,D16; reject O D16 summing undiscounted flows |
+| F33 Terminal value and its PV | C(n+1)/(r-g), then discount by (1+r)^n | p.1 supported, p.6 r > g; numeric g is not provided by formula | R DCF D14:D17, terminal column J |
+| F34 Enterprise value | Sum forecast PV + terminal PV | p.1 sum of cash-flow PVs; company cash-flow scope must be approved | R DCF D18 |
+| F35 Equity bridge | EV + nonoperating cash/securities - borrowing | Gap: not on sheet; propose no reserve, consistent asset/CF perimeter and dates | R DCF D23:D26; reject reserve assumption D25 |
+| F36 Per-share value | Equity value / outstanding common shares | Algebra of p.5 market value; equity bridge remains gap, use consistent units | R DCF D19:D20; reject O enterprise value divided directly by shares |
+| F37 Value/price comparison | Intrinsic value / observed price - 1; distinguish price/value - 1 | Basic comparison; p.4 return formula is not authorization to call same-date valuation gap a realized/expected total return. Approve labeling/application | R DCF D21,D27:D28; Summary |
+| F38 Recommendation rule | Evidence-based BUY/HOLD/SELL; no numeric rule implemented | Slideshow 36 supports narrative conclusion, not a 15% band, score or probability | Proposed final Summary, unbuilt; config.example.json decision_threshold remains legacy/unapproved |
+| F39 Scenarios/sensitivity | Re-evaluate approved formulas with documented alternate inputs | No authority for arbitrary shocks/probabilities. Defer expansive scenario grids | Proposed only, unbuilt |
+| F40 Presentation/unit arithmetic | USD to millions, shares to millions, links and totals | Basic scaling, not added financial methodology; preserve full internal precision p.6 | Statement/DCF/Assumptions conversion cells and Summary links |
+
+## Assumptions: retained candidates and disposition
+
+No legacy numerical forecast or market assumption is approved merely because it appears below. Reported facts are retained only with their dates, units and verified provenance.
+
+| Input or assumption | Formula/source and location | Justification and coursework support | Disposition |
+|---|---|---|---|
+| Five forecast years, annual end-period discounting | User scope; slideshow 5; p.1 timing; R DCF E:I | Simple demonstrated horizon; timing must match cash flows | Retain horizon, not arbitrary growth inputs |
+| Revenue growth | Mean historical annual growth, R Assumptions B18 (legacy 4.22375%) | pp.1,4 arithmetic and slideshow embedded growth sheets support calculation; period selection affects outcome | Candidate; refresh history and approve forecast application |
+| Operating margin | Latest EBIT/revenue, R B20 (legacy 31.9708%) | Observable historical ratio but constant forecast margin not on sheet or established by slideshow | Pending; compare simplest reconciled component-growth proposal |
+| Tax rate | Latest tax/pretax, R B19 (legacy 15.6100%) | Historical evidence, but not necessarily future operating tax rate; p.3 permits a given Tc, not this estimator | Pending; disclose unusual tax years without inventing normalization |
+| D&A, capex, operating NWC/revenue | Latest ratios, R B21:B23 | Observable inputs; constant percentage-of-sales application not sheet-authorized | Pending, not retained as approved forecast drivers |
+| Risk-free rate | Dated observable government yield; R B8 legacy 4.2% | CAPM p.5 needs Rf; maturity/date selection documented | No carry-forward of unverified value |
+| Beta | R B9 legacy 1.05, source not verified | CAPM p.5 uses beta; regression estimation not on sheet | Obtain traceable beta or disclose missing; no new regression model |
+| Market premium | E(RM)-Rf; R B10 legacy 4.46% | p.5 permits ERP, not arbitrary calibration | Missing reliable sourced basis; do not invent |
+| Debt cost | Bond YTM pp.2,5; R B26 legacy Rf + 0.5% | Disclosed borrowing data alone must cover actual instruments; a range is insufficient | Reject spread and midpoint. Aggregate usable YTM still unresolved |
+| Debt market value | Disclosed term fair value + CP, R B28:B29 | p.5 market weights; CP carrying value proxy must be disclosed/approved if market value unavailable | Conditional on consistent date and proxy authority |
+| Equity value and shares | Price × period-appropriate shares, R B30 / DCF D19 | p.5 algebra; distinguish point-in-time shares from weighted-average EPS shares | Retain observed inputs when sourced and dates aligned |
+| Terminal growth | R B14 legacy 2.5% | p.1 permits g, p.6 requires r > g; neither sets 2.5% | Not approved; historical growth cannot automatically continue forever |
+| Cash/securities bridge | Disclosed balances, R DCF D23:D26 | Simple proposed reconciliation; no sheet formula for scope adjustment | Approval gap; verify no double counting |
+| Operating cash reserve | R B15 / DCF D25 legacy zero | Separate reserve assumption prohibited by user | Remove from intended design, rather than estimate a reserve |
+| SBC/lease/risk adjustments | No new adjustments implemented | No sheet authority or demonstrated need | Do not add discretionary adjustments |
+| Forecast scenarios, 15% decision band | Earlier scope/configuration | Neither reference establishes values or a numerical decision rule | Defer; threshold not authorized for recommendation |
+| Freshness/timeouts/cache windows | Local pipeline configuration | Technical reliability settings, not financial assumptions | Retain within existing minimal infrastructure scope |
+
+## Audit disposition
+
+The four reference workbooks and existing draft ratio functions have been reviewed at calculation-family level against the sheet. The original errors remain errors: reversed growth signs, undiscounted cash-flow sums, book-equity WACC weights, mixed cash-flow/rate basis, mislabeled leverage, and absent equity reconciliation. The revised workbook fixes some arithmetic but does not authorize its spread, forecast ratios, operating-NWC exclusions, reserve, or terminal growth. No numeric replacement is silently approved.
+
+The 13 draft ratios all lack explicit formula-sheet references; keep them as local draft evidence, not released outputs. Existing technical tests validate arithmetic only. The pipeline's earlier local output is provisional, not an approved valuation or investment recommendation. Source validation and complete accounting component coverage still need work. Preserve the original workbooks; no financial workbook changes made during this review.
+
+Before authoring Version 2, assign exact cells to each approved calculation and input in this register. Keep Summary as the final investment worksheet. Future newly requested calculations must be registered before implementation; a blank authority reference blocks financial release.

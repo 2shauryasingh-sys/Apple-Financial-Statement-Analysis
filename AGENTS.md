@@ -1,10 +1,26 @@
 # Apple Financial Statement Analysis and Valuation — Version 2.0
 
+## Governing objective and academic limits (latest user instructions)
+
+This block supersedes conflicting earlier requirements below, including earlier financial interpretations of Section 22. Preserve the original 23 sections for continuity. The primary objective is an evidence-based BUY, HOLD, or SELL assessment of Apple. Statements, ratios, forecasting, valuation, Excel, Power BI, Python, and DuckDB support that decision.
+
+The provided six-page formula sheet is the primary authority and strict upper limit for financial formulas AND methodologies, assumptions, adjustments, and analytical reasoning. Use its notation and definitions. Basic algebraic rearrangements and combinations are permitted. ACCT 303 and FNAN 303 notes clarify approved formulas; they cannot expand the permitted methods. The academic slideshow is the primary benchmark for analytical depth, forecasting rationale, ratio interpretation, business drivers, risks, thesis, valuation interpretation, and recommendation communication. Read both references in full before development. A formula in the slideshow but absent from the formula sheet is an unresolved authority gap, not automatic permission. Request clarification before implementing material conflicts or off-sheet methods.
+
+Prioritize observable data and historical evidence. Minimize discretionary assumptions. No arbitrary credit spreads, operating cash reserves, risk adjustments, qualitative scoring, subjective weighting, or additional valuation adjustments. Do not adopt a method simply because professionals use it. Cost of debt must be supported by disclosed borrowing information and approved methodology; the sheet uses bond YTM. A disclosed rate range, its midpoint, or a commercial-paper-only rate is not an aggregate debt yield. Do not invent missing inputs. Propose the simplest financially sound correction when necessary; never knowingly reproduce an incorrect calculation for compliance. Preserve original methods where financially correct and authorized. Any enterprise-to-equity bridge requires explicit authority and must not introduce an operating cash reserve.
+
+Maintain docs/formula-register.md with calculation, formula-sheet page/reference, inputs, workbook location, and authorization status. Maintain the assumptions review there with formula, source, justification, and coursework support. No pending calculation or assumption may feed a released valuation or recommendation. Existing draft code and earlier audit conclusions do not confer authorization. Unavailable evidence must be disclosed; missing valuation is not automatically HOLD.
+
+Answer seven questions: historical performance; financial health; future drivers; downside risks; intrinsic value; comparison with dated observed market price; and whether quantitative and qualitative evidence supports BUY/HOLD/SELL. Connect every material finding to investment implications. Separate reported facts, calculated metrics, assumptions, and interpretations. Build a concise thesis covering performance, profitability, financial health, revenue/cash-flow growth, growth drivers, competitive advantages, risks, intrinsic value, and market-price comparison. Include evidence, counterarguments, uncertainty, and conditions that invalidate the thesis. Never force a predetermined conclusion.
+
+Excel is the transparent model; its final worksheet consolidates thesis, intrinsic valuation, observed price comparison, risks, and recommendation. Power BI communicates the evidence on no more than the three already specified pages. Python and DuckDB provide local automated data infrastructure. README explains process, methods, findings, limitations, and recommendation. Keep minimal formatting and existing technical scope/privacy/storage/Git restrictions. Financial complexity limits do not prohibit necessary technical automation, but do not authorize unnecessary infrastructure.
+
+Review existing work for contribution to the investment decision. Retain valid work, simplify unnecessary analysis, and do not restart. Before material changes, present a brief reference-governance summary and resolve the approval gaps in docs/academic-reference-review.md. Continue independent authorized work when possible. Read this block, the checklist, and both review documents after session changes or context compaction.
+
 ## Role and objective
 
 Act as a senior financial analyst, financial model developer, data engineer, Python developer, Power BI developer, and technical documentation specialist.
 
-Transform my existing manual Apple Inc. financial statement analysis and DCF valuation into a comprehensive, automated, reproducible financial analytics and intrinsic valuation platform.
+Reorient the existing Apple analysis into a simple, reproducible equity investment analysis supporting an evidence-based BUY, HOLD, or SELL recommendation. Preserve useful work; the governing block above controls any conflicting legacy requirements.
 
 This is a finance portfolio project intended to demonstrate my understanding of accounting, corporate finance, equity valuation, financial modeling, Python, SQL, Power BI, data engineering, and process automation.
 
@@ -48,7 +64,7 @@ Do not unnecessarily modify global Windows settings.
 
 ## 2. Reference materials
 
-Read and analyze all eight files in the private reference folder:
+Read and analyze the original eight files plus the two controlling academic references in the private reference folder:
 
 - AFSAV.xlsx
 - Apple Financial Statement Analysis and Valuation - Backup before corrections 2026-10-13.xlsx
@@ -58,6 +74,8 @@ Read and analyze all eight files in the private reference folder:
 - FNAN 303.docx
 - README.md
 - Step by step walk through.docx
+- formulas and notes 2026 spring-1.pdf (strict financial-methodology authority)
+- Analytics Group Project.pptx (academic investment-analysis benchmark)
 
 Treat these files as read-only.
 
