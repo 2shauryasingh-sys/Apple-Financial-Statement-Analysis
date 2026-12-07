@@ -7,8 +7,8 @@ Governing requirements: AGENTS.md; Section 22 takes precedence. Maximum three Po
 | Instruction persistence | Complete | All 23 sections consolidated and personal setup paths replaced with placeholders. |
 | Environment audit | Complete with limitations | Repository/reference reads, temporary writes, Python 3.12.10, pip, Git, authenticated GitHub write access, GUI access, and isolated venv verified. |
 | 1. Reference comparison and model audit | Initial audit complete | docs/model-audit.md selects the revised reference with evidence; remaining disclosure and native recalculation checks are recorded. |
-| 2. Preservation and setup | In progress | Inspect history/rules; tag original baseline; create v2-automated-valuation; structure, .venv, minimal dependencies. |
-| 3. SEC and DuckDB | Pending | Extraction, normalization, provenance, validation, idempotent database. |
+| 2. Preservation and setup | Complete | Original tag and development branch pushed; Python 3.12.10 .venv created; minimal dependencies pinned; setup documented. |
+| 3. SEC and DuckDB | In progress | Extraction, normalization, provenance, validation, idempotent database. |
 | 4. Statements and ratios | Pending | Reconstruct statements and validate calculations. |
 | 5. Forecast and valuation | Pending | Rolling five-year forecast, scenarios, WACC, FCFF DCF, sensitivity. |
 | 6. Market and investment analysis | Pending | Dated inputs, stale-data handling, explained scenario conclusions. |
@@ -30,6 +30,7 @@ Governing requirements: AGENTS.md; Section 22 takes precedence. Maximum three Po
 
 ## Milestone record
 
+- Setup: virtual environment Python and pip executed; pip check passed; DuckDB in-memory SQL and openpyxl imports passed. JSON configuration avoids a YAML dependency. Baseline remains preserved in place and by tag rather than copied redundantly.
 - Reference audit in progress: all eight files extracted read-only, all six workbook pairs compared at cell/value/formula/number-format level, and 198 arithmetic checks executed (183 passed; 15 discrepancies across the three older models). Final audited reference passed all 57 checks applied to it; 117 original-period SEC statement comparisons matched. Embedded course images and specific market/disclosure inputs remain unverified.
 - Instruction persistence: consolidated the user-provided requirements without removing substantive obligations; replaced personal setup locations and remote identifier with placeholders. Development remains governed by the requested phase order.
 

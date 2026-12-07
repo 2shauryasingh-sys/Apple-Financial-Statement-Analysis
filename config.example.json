@@ -1,0 +1,9 @@
+{
+  "sec_user_agent": "AppleFinancialAnalysis/2.0 (your-contact@example.com)",
+  "earliest_fiscal_year": 2022,
+  "timeout_seconds": 30,
+  "request_interval_seconds": 0.5,
+  "cache_hours": 24,
+  "market_max_age_days": 7,
+  "decision_threshold": 0.15
+}
