@@ -90,3 +90,24 @@ The user's explicit approval resolves F06, F10, F12, F13 and F16 for the five-ra
 F24/F26/F35 company cash-flow application and the simple equity bridge are approved. src/valuation.py implements the formulas but does not supply invented production inputs. Capital-spending coverage, aggregate debt yield, market inputs and terminal growth require source completion before a current intrinsic value can be released. F38 now uses the explicitly approved +/-15% rule: BUY at or above +15%, SELL at or below -15%, HOLD between; missing essential inputs yield unavailable. This judgment threshold is not claimed as a formula-sheet fact.
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
+
+## Version 2 workbook locations (development model)
+
+Workbook: models/Apple_Investment_Analysis.xlsx. These locations supersede the earlier unassigned-location note; missing production inputs remain explicit.
+
+| Calculation | Version 2 location |
+|---|---|
+| F01 income subtotals | Income Statement B7:F7, B11:F11, B13:F17 |
+| F01 balance/component reconciliation | Balance Sheet B11:F11, B17:F17, B24:F24, B28:F33; Stockholders Equity B9:F11 |
+| F01 cash totals/continuity | Cash Flows B8:F8, B10:F12 |
+| F06/F10/F12/F13/F16 compact ratios | Ratio Analysis B5:F9, respectively margin, turnover, ROE, current ratio, borrowing/equity |
+| F02/F04 historical growth/mean | Assumptions B5:F10; G5:G10 manual overrides; H5:H10 active inputs |
+| F05/F21 component forecasts/subtotals | Forecast and DCF B5:F17 |
+| F26 company FCFF | Forecast and DCF B20:F24; D&A, spending and NWC inputs visibly pending |
+| F28/F30/F31 CAPM/market values/WACC | Forecast and DCF B29:B33; source inputs Assumptions B15:B19, B22:B23, B27 |
+| F32/F33/F34 PV/terminal/enterprise value | Forecast and DCF B25:F26, B35:B38; terminal input Assumptions B20 |
+| F35/F36 bridge/per-share value | Forecast and DCF B39:B43; Assumptions B23:B26 |
+| F37/F38 price comparison/recommendation | Summary B5:B8; approved threshold Assumptions B21 |
+| Asset chart correction | Balance Sheet H4:I9; I5:I9 link to reported asset controls B35:F35; chart binds I5:I9 |
+
+Validation: all eight sheets rendered and visually inspected. Native Excel recalculation found zero formula errors. Accounting equation, editable revenue assumption propagation and missing-input recommendation behavior passed. Independently compared 25 ratio cells and 55 forecast cells with Python, including unavailable results; all agreed. Test override was not saved. Full equity roll-forward, detailed cash-flow reconstruction, valuation source completion and final thesis remain unfinished and are labeled accordingly.

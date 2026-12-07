@@ -10,3 +10,5 @@ data/logs/
 data/refresh.lock
 data/*.duckdb*
 ~$*
+
+*.inspect.ndjson

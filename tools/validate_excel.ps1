@@ -1,0 +1,53 @@
+param([string]$WorkbookPath = (Join-Path $PSScriptRoot '..\models\Apple_Investment_Analysis.xlsx'))
+$ErrorActionPreference = 'Stop'
+$resolvedWorkbook = (Resolve-Path -LiteralPath $WorkbookPath).Path
+$excelAudit = New-Object -ComObject Excel.Application
+$excelAudit.Visible = $false
+$excelAudit.DisplayAlerts = $false
+$bookAudit = $null
+try {
+    $bookAudit = $excelAudit.Workbooks.Open($resolvedWorkbook, 0, $false)
+    $excelAudit.CalculateFullRebuild()
+    $formulaErrors = @()
+    foreach ($sheetAudit in $bookAudit.Worksheets) {
+        $errorCells = $null
+        try { $errorCells = $sheetAudit.UsedRange.SpecialCells(-4123, 16) } catch {}
+        if ($null -ne $errorCells) { $formulaErrors += $sheetAudit.Name + ':' + $errorCells.Address() }
+    }
+    if ($formulaErrors.Count -gt 0) { throw ('Excel formula errors: ' + ($formulaErrors -join ', ')) }
+    $balanceAudit = $bookAudit.Worksheets.Item('Balance Sheet')
+    foreach ($columnAudit in 2..6) {
+        if ([math]::Abs([double]$balanceAudit.Cells.Item(33,$columnAudit).Value2) -gt 0.000001) {
+            throw 'Balance-sheet reconciliation failed'
+        }
+    }
+    if ($bookAudit.Worksheets.Item($bookAudit.Worksheets.Count).Name -ne 'Summary') {
+        throw 'Investment summary is not the final worksheet'
+    }
+    $bookAudit.Save() # Save native Excel calculation results before disposable in-memory tests.
+    $assumptionAudit = $bookAudit.Worksheets.Item('Assumptions')
+    $forecastAudit = $bookAudit.Worksheets.Item('Forecast and DCF')
+    $assumptionAudit.Range('G5').Value2 = 0.10
+    $excelAudit.CalculateFullRebuild()
+    $expectedRevenue = [double]$bookAudit.Worksheets.Item('Income Statement').Range('F5').Value2 * 1.10
+    if ([math]::Abs([double]$forecastAudit.Range('B5').Value2 - $expectedRevenue) -gt 0.000001) {
+        throw 'Revenue override failed to propagate'
+    }
+    $assumptionAudit.Range('G5').ClearContents()
+    $excelAudit.CalculateFullRebuild()
+    if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne 'unavailable') {
+        throw 'Missing valuation inputs produced an investment signal'
+    }
+    [pscustomobject]@{
+        NativeRecalculation = 'passed'
+        FormulaErrors = $formulaErrors.Count
+        BalanceSheetReconciliation = 'passed'
+        ForecastInputPropagation = 'passed'
+        MissingValuationSignal = 'unavailable'
+        ChartCount = $balanceAudit.ChartObjects().Count
+    } | ConvertTo-Json
+} finally {
+    if ($null -ne $bookAudit) { $bookAudit.Close($false) }
+    $excelAudit.Quit()
+    [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($excelAudit)
+}

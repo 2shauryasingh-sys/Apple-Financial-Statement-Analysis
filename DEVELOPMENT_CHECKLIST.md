@@ -59,3 +59,9 @@ Governing requirements: AGENTS.md latest objective/academic-limit block override
 - Valuation: approved FCFF/WACC/DCF/bridge functions and +/-15% rule implemented with no default market or terminal inputs. No production intrinsic value or recommendation released.
 - Executed 13 tests: periods, filing selection, averages/debt definitions, missing data, duplicate facts, custom XBRL scaling, idempotent database refresh, asset/revenue separation, failure recovery, forecast reconciliation, DCF bridge and recommendation boundaries passed.
 - Next: transparent workbook authoring; current market-input sourcing, full capital-spending coverage, graphical asset-chart correction, Power BI and scheduler remain pending. Separate 0% terminal-growth proposal awaits explicit user response.
+
+## Workbook development milestone
+
+- Eight-sheet development workbook authored with visible Excel formulas, final Summary worksheet and one editable reported-assets chart. Chart now uses actual assets; the academic file is unchanged.
+- All sheets rendered and inspected. Native Excel recalculation: zero formula errors, balance-sheet checks passed, revenue override propagated, missing inputs left the recommendation unavailable. Python/Excel reconciliation: 25 ratio cells and 55 forecast cells matched.
+- This is a development model, not a completed valuation. Source-complete WACC/FCFF, final investment thesis, full equity/cash-flow detail and automated workbook refresh remain pending. Do not present incomplete model outputs as an investment recommendation.

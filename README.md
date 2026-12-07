@@ -6,6 +6,8 @@ The [academic reference review](docs/academic-reference-review.md) explains the 
 
 Excel will expose the model and end with a consolidated investment thesis and recommendation. Power BI will communicate evidence on three pages. Local Python and DuckDB will provide reproducible data and source tracking. Findings will distinguish facts, calculations, assumptions and interpretations, include counterarguments, and state conditions that invalidate the thesis. Private academic materials are not published.
 
+The [development workbook](models/Apple_Investment_Analysis.xlsx) contains historical statements, the five approved ratios, component forecasts, and transparent DCF formulas with missing inputs exposed. Its reported-assets chart corrects the academic example's mislabeled series. Eight sheets were visually inspected; native Excel recalculation and Python reconciliation passed. It is not a completed valuation: final cash-flow coverage, market inputs and thesis work remain outstanding.
+
 The original model, audit work and local infrastructure are retained. The sections below are the preserved **Version 1 historical description**, not the revised objective or a current investment recommendation.
 
 ---
