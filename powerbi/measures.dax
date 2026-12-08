@@ -1,0 +1,38 @@
+// Add each definition separately as a measure. This file is not an executable DAX query.
+Revenue (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Statements[value]), Statements[metric] = "revenue"), 1000000))
+
+Net income (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Statements[value]), Statements[metric] = "net_income"), 1000000))
+
+Operating cash flow (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Statements[value]), Statements[metric] = "operating_cash_flow"), 1000000))
+
+Total assets (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Statements[value]), Statements[metric] = "assets"), 1000000))
+
+Net profit margin =
+IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SELECTEDVALUE(Ratios[value]), Ratios[metric] = "net_margin"))
+
+Asset turnover =
+IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SELECTEDVALUE(Ratios[value]), Ratios[metric] = "asset_turnover"))
+
+Return on equity =
+IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SELECTEDVALUE(Ratios[value]), Ratios[metric] = "return_on_equity"))
+
+Current ratio =
+IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SELECTEDVALUE(Ratios[value]), Ratios[metric] = "current_ratio"))
+
+Borrowing to equity =
+IF(HASONEVALUE(Years[fiscal_year]), CALCULATE(SELECTEDVALUE(Ratios[value]), Ratios[metric] = "debt_to_equity"))
+
+Forecast revenue (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Forecasts[value]), Forecasts[metric] = "revenue"), 1000000))
+
+Forecast operating income (USD millions) =
+IF(HASONEVALUE(Years[fiscal_year]), DIVIDE(CALCULATE(SELECTEDVALUE(Forecasts[value]), Forecasts[metric] = "operating_income"), 1000000))
+
+Observed market price (USD) =
+CALCULATE(SELECTEDVALUE(MarketData[value]), MarketData[metric] = "market_price", MarketData[status] = "available")
+
+Valuation status = SELECTEDVALUE(RunStatus[valuation_status])

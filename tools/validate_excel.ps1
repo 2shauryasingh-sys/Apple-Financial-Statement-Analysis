@@ -24,6 +24,7 @@ try {
     if ($bookAudit.Worksheets.Item($bookAudit.Worksheets.Count).Name -ne 'Summary') {
         throw 'Investment summary is not the final worksheet'
     }
+    $bookAudit.RemovePersonalInformation = $true
     $bookAudit.Save() # Save native Excel calculation results before disposable in-memory tests.
     $assumptionAudit = $bookAudit.Worksheets.Item('Assumptions')
     $forecastAudit = $bookAudit.Worksheets.Item('Forecast and DCF')
@@ -38,12 +39,21 @@ try {
     if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne 'unavailable') {
         throw 'Missing valuation inputs produced an investment signal'
     }
+    $assumptionAudit.Range('B22').Value2 = 100.0
+    foreach ($boundaryCase in @(@(115.0,'BUY'),@(114.99,'HOLD'),@(85.01,'HOLD'),@(85.0,'SELL'))) {
+        $forecastAudit.Range('B43').Value2 = [double]$boundaryCase[0]
+        $excelAudit.CalculateFullRebuild()
+        if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne $boundaryCase[1]) {
+            throw ('Recommendation boundary failed at ' + $boundaryCase[0])
+        }
+    }
     [pscustomobject]@{
         NativeRecalculation = 'passed'
         FormulaErrors = $formulaErrors.Count
         BalanceSheetReconciliation = 'passed'
         ForecastInputPropagation = 'passed'
         MissingValuationSignal = 'unavailable'
+        RecommendationBoundaries = 'passed'
         ChartCount = $balanceAudit.ChartObjects().Count
     } | ConvertTo-Json
 } finally {

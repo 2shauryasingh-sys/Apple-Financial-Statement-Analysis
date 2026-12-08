@@ -16,6 +16,7 @@ from uuid import uuid4
 import duckdb
 
 from filing import retrieve_filing, custom_facts
+from market import market_inputs
 from valuation import forecast_components, income_subtotals
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
@@ -189,7 +190,7 @@ def forecast_tables(normalized):
     return assumptions, rows
 
 
-def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts):
+def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts, market_rows=None):
     con=duckdb.connect(str(path))
     load_file=path.parent/'load.pending.json'
     try:
@@ -203,6 +204,9 @@ def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptio
         con.execute("""CREATE OR REPLACE VIEW historical_assets AS
             SELECT fiscal_year, period_end, value AS total_assets_usd, accession, source_url
             FROM normalized_statements WHERE metric='assets'""")
+        if market_rows:
+            load_file.write_text(json.dumps(market_rows),encoding='utf-8')
+            con.execute('CREATE OR REPLACE TABLE market_data AS SELECT * FROM read_json_auto(?)',[str(load_file)])
         for statement in [
             'CREATE TABLE IF NOT EXISTS market_data (metric VARCHAR, value DOUBLE, unit VARCHAR, observed_at VARCHAR, retrieved_at VARCHAR, source_url VARCHAR)',
             'CREATE TABLE IF NOT EXISTS forecast_assumptions (scenario VARCHAR, metric VARCHAR, value DOUBLE, source VARCHAR)',
@@ -240,7 +244,9 @@ def run(config, offline=False, force=False, root=ROOT):
             raw.extend(custom_facts(payload,period,metadata))
         normalized,checks,ratio_rows=normalize(raw,periods)
         assumptions, forecasts = forecast_tables(normalized)
-        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))).encode()).hexdigest()
+        market_rows = market_inputs(config,raw_dir,offline)
+        market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
+        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps(market_hash_inputs,sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
         staging=runs/(run_id+'.pending')
         staging.mkdir(exist_ok=False)
@@ -250,7 +256,7 @@ def run(config, offline=False, force=False, root=ROOT):
             previous_db=runs/prior['run_id']/'financials.duckdb'
             if previous_db.exists():
                 shutil.copy2(previous_db,staging/'financials.duckdb')
-        build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts)
+        build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts,market_rows)
         export_csv(staging/'statements.csv',normalized)
         export_csv(staging/'ratios.csv',ratio_rows)
         export_csv(staging/'validation.csv',checks)
@@ -261,6 +267,7 @@ def run(config, offline=False, force=False, root=ROOT):
                  'accession':r['accession'],'source_url':r['source_url']}
                 for r in normalized if r['metric']=='assets']
         export_csv(staging/'historical_assets.csv',assets)
+        export_csv(staging/'market_data.csv',market_rows)
         summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
