@@ -24,6 +24,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Applied Excel AutoFit to used columns and rows on all eight sheets. Verified unchanged cell contents, visible gridlines and retained asset chart.
+
 - Restored native gridlines on all eight sheets and moved workbook citations to README.md. Verified formula and numeric input parity with the preceding commit.
 
 - 17 automated tests executed successfully: accounting/period/source selection, duplicates, missing inputs, average ratios, inline-XBRL scaling, repeated database refresh, failure recovery, forecast arithmetic, WACC/DCF/bridge, recommendation boundaries and stale/future market data and nonfinite observation rejection. Offline refresh on 2026-12-08 again passed all 64 source/accounting checks.
