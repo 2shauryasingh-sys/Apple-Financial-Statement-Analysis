@@ -227,7 +227,13 @@ def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptio
         con.execute("""CREATE OR REPLACE VIEW historical_assets AS
             SELECT fiscal_year, period_end, value AS total_assets_usd, accession, source_url
             FROM normalized_statements WHERE metric='assets'""")
+        con.execute('''CREATE TABLE IF NOT EXISTS beta_history (
+            retrieved_at TIMESTAMPTZ PRIMARY KEY, beta DOUBLE, basis VARCHAR, source_url VARCHAR)''')
         if market_rows:
+            for record in market_rows:
+                if record['metric'] == 'beta' and record['value'] is not None and record['status'] == 'available':
+                    con.execute('INSERT INTO beta_history VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING',
+                                [record['retrieved_at'], record['value'], record['unit'], record['source_url']])
             load_file.write_text(json.dumps(market_rows),encoding='utf-8')
             con.execute('CREATE OR REPLACE TABLE market_data AS SELECT * FROM read_json_auto(?)',[str(load_file)])
         for statement in [

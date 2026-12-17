@@ -91,6 +91,10 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Approved beta, 2026-12-16
+
+Use Yahoo Finance's AAPL Beta (5Y Monthly) for CAPM. Store each verified retrieval in local DuckDB beta_history with its timestamp, basis and URL. The retrieval timestamp records when the estimate was seen. Do not backdate it to an earnings release. Assumptions B16 holds 1.07 as observed December 16 ET. Forecast and DCF B29 = B15 + B16 × B17 using Assumptions inputs for risk-free rate, beta and market premium (formula sheet p. 5). This uses a published estimate of market sensitivity. No additional regression or adjustment is applied.
+
 ## Approved operating tax rate, 2026-12-16
 
 Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ. Assumptions B19 divides Income Statement F16 by F15. Forecast and DCF B20:F20 feed B24:F24 and B33 uses B19 directly. Formula sheet pp. 3 and 5 govern the tax applications. The user authorized this estimate for both uses. It supersedes the pending tax entry.

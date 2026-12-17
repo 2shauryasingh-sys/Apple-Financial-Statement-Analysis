@@ -42,6 +42,11 @@ try {
         throw 'Missing valuation inputs produced an investment signal'
     }
     if ($assumptionAudit.Range('B20').Value2 -ne 0.02) { throw 'Unexpected terminal growth' }
+    $assumptionAudit.Range('B15').Value2 = 0.04
+    $assumptionAudit.Range('B17').Value2 = 0.05
+    $excelAudit.CalculateFullRebuild()
+    $expectedCost = 0.04 + 0.05 * $assumptionAudit.Range('B16').Value2
+    if ([math]::Abs($forecastAudit.Range('B29').Value2 - $expectedCost) -gt 1e-12) { throw 'CAPM beta mismatch' }
     $forecastAudit.Range('B29').Value2 = 0.10
     $forecastAudit.Range('B30').Value2 = 800.0
     $forecastAudit.Range('B31').Value2 = 200.0

@@ -6,6 +6,8 @@ On 2026-12-16 the user delegated selection of terminal growth. The model uses 2%
 
 Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ.
 
+Use Yahoo Finance's AAPL Beta (5Y Monthly) for CAPM. Store each verified retrieval in local DuckDB beta_history with its timestamp, basis and URL. The retrieval timestamp records when the estimate was seen. Do not backdate it to an earnings release.
+
 ### Approved decisions — 2026-12-07
 
 The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:

@@ -6,7 +6,7 @@ Review updated 2026-12-16. The three core methodology decisions and +/-15% recom
 |---|---|
 | Observed AAPL price | Automated Yahoo chart retrieval succeeded; value, exact observation time, retrieval time, currency and source URL are stored in market_data. Latest verified run is local. No analyst price target is substituted for intrinsic value. |
 | Risk-free rate | Automated FRED DGS10 retrieval succeeded; quoted percent is divided by 100 once. Only completed dated observations are used. This is the observed 10-year Treasury benchmark, without a default-spread adjustment. |
-| Beta | A public quote page reports 1.07, but provider basis and observation provenance still need completion before inclusion. Do not mix a different provider's beta silently. |
+| Beta | Approved Yahoo Finance five-year monthly beta of 1.07, retrieved December 16, 2026 ET. Historical tracking starts at retrieval. |
 | Equity risk premium | The legacy number has not been carried forward. The current Damodaran country-risk page describes sovereign-spread and other adjustments; do not silently import those methods under the formula-sheet cap. A simple academically supported estimate/source remains to be resolved. |
 | Cost of debt | The annual debt note supplies a rate range, not aggregate YTM. No midpoint, arbitrary spread, or CP-only rate is used. The approved issue proxy is calculated below. |
 | Terminal growth | 2% nominal after year five. See rationale below. |
@@ -36,4 +36,4 @@ Reported operating cash flow was $122.151B, $110.543B, $118.254B, $111.482B and 
 
 At 2% inflation, 0% nominal growth would imply declining purchasing power and the legacy 2.5% would imply continuing real growth. Holding real FCFF flat assumes a mature business can maintain its purchasing power after reinvestment. A loss of pricing power or greater reinvestment needs would weaken that assumption. Use a nominal USD WACC above 2%. A higher growth rate increases terminal value for a given positive final cash flow and WACC.
 
-Source references: [Apple FY2026 10-K, debt and intangible notes](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm), [FRED DGS10](https://fred.stlouisfed.org/series/DGS10), [public beta observation](https://stockanalysis.com/stocks/aapl/), [ERP source methodology](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html).
+Source references: [Apple FY2026 10-K, debt and intangible notes](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm), [FRED DGS10](https://fred.stlouisfed.org/series/DGS10), [public beta observation](https://finance.yahoo.com/quote/AAPL/), [ERP source methodology](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html).

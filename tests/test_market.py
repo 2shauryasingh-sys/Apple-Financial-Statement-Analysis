@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from market import parse_price, parse_treasury, observation_status
+from market import parse_beta, parse_price, parse_treasury, observation_status
 
 
 class MarketTests(unittest.TestCase):
@@ -15,6 +15,14 @@ class MarketTests(unittest.TestCase):
                 parse_price(json.dumps(obj))
             with self.assertRaises(ValueError):
                 parse_treasury(('observation_date,DGS10\n2026-12-04,'+value+'\n').encode(),datetime(2026,12,7,tzinfo=timezone.utc))
+
+    def test_beta_requires_matching_instrument_and_unique_basis(self):
+        page = b'<title>Apple Inc. (AAPL) Stock</title><li><span>Beta (5Y Monthly)</span><span>1.07</span></li>'
+        self.assertEqual(parse_beta(page), 1.07)
+        for bad in (page.replace(b'AAPL', b'MSFT'), page.replace(b'5Y', b'1Y'),
+                    page.replace(b'1.07', b'N/A'), page + page.replace(b'1.07', b'1.15')):
+            with self.assertRaises(ValueError):
+                parse_beta(bad)
 
     def test_price_identity_and_timestamp(self):
         obj={'chart':{'result':[{'meta':{'symbol':'AAPL','currency':'USD','regularMarketPrice':100,'regularMarketTime':1796677201}}]}}

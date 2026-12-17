@@ -4,10 +4,26 @@ import io
 import json
 import math
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+
+def parse_beta(payload):
+    page = payload.decode('utf-8')
+    if not re.search(r'<title[^>]*>\s*Apple Inc\. \(AAPL\)', page):
+        raise ValueError('Unexpected Yahoo instrument')
+    values = set()
+    for item in re.findall(r'<li\b[^>]*>(.*?)</li>', page, re.S):
+        label = re.sub(r'<[^>]+>', ' ', item)
+        match = re.fullmatch(r'\s*Beta \(5Y Monthly\)\s+([+-]?\d+(?:\.\d+)?)\s*', label)
+        if match:
+            values.add(float(match[1]))
+    if len(values) != 1 or not math.isfinite(next(iter(values))):
+        raise ValueError('Missing or conflicting five-year monthly beta')
+    return values.pop()
 
 
 def parse_price(payload):
@@ -43,7 +59,9 @@ def observation_status(observed_at, as_of, max_days):
 def market_inputs(config, cache, offline=False):
     as_of = datetime.now(timezone.utc)
     start = (as_of - timedelta(days=25)).date().isoformat()
+    units = {'market_price':'USD/share', 'risk_free_rate':'decimal annual rate', 'beta':'5Y monthly'}
     urls = {
+        'beta':'https://finance.yahoo.com/quote/AAPL/',
         'market_price':'https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=5d',
         'risk_free_rate':f'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd={start}&coed={as_of.date().isoformat()}',
     }
@@ -64,10 +82,17 @@ def market_inputs(config, cache, offline=False):
                         if exc.code not in (429,500,502,503,504) or attempt == 2:
                             raise
                         time.sleep(2 ** (attempt + 1))
-                value, observed = parse_price(payload) if metric == 'market_price' else parse_treasury(payload, as_of)
+                as_of = datetime.now(timezone.utc)
+                if metric == 'beta':
+                    # Yahoo displays a rolling estimate without a separate calculation timestamp.
+                    value, observed = parse_beta(payload), as_of.isoformat()
+                elif metric == 'market_price':
+                    value, observed = parse_price(payload)
+                else:
+                    value, observed = parse_treasury(payload, as_of)
                 if observation_status(observed, as_of, config.get('market_max_age_days',7)).startswith('unavailable'):
                     raise ValueError('Future market observation rejected')
-                record = {'metric':metric, 'value':value, 'unit':'USD/share' if metric == 'market_price' else 'decimal annual rate',
+                record = {'metric':metric, 'value':value, 'unit':units[metric],
                           'observed_at':observed, 'retrieved_at':as_of.isoformat(), 'source_url':url}
                 temporary = saved.with_suffix('.pending')
                 temporary.write_text(json.dumps(record,indent=2))
@@ -77,7 +102,7 @@ def market_inputs(config, cache, offline=False):
         if record is None and saved.exists():
             record = json.loads(saved.read_text())
         if record is None:
-            record = {'metric':metric,'value':None,'unit':'USD/share' if metric == 'market_price' else 'decimal annual rate',
+            record = {'metric':metric,'value':None,'unit':units[metric],
                       'observed_at':None,'retrieved_at':None,'source_url':url}
             status = 'unavailable: no verified observation'
         else:

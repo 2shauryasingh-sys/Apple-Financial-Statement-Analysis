@@ -51,9 +51,13 @@ class PipelineTests(unittest.TestCase):
             statements = [dict(fiscal_year=2026,period_end='2026-09-26',metric=k,value=v,
                                accession='a',source_url='source') for k,v in [('assets',400),('revenue',500)]]
             rows=[{'example':1}]
-            for _ in range(2):
-                build_database(db,rows,rows,statements,rows,rows,rows,rows)
+            beta = dict(metric='beta', unit='5Y monthly', source_url='source', status='available')
+            for day, value in [(1,1.07),(1,1.07),(2,1.08)]:
+                record = dict(beta, retrieved_at=f'2026-12-0{day}T10:00:00+00:00', value=value)
+                build_database(db,rows,rows,statements,rows,rows,rows,rows,[record])
             with duckdb.connect(str(db)) as con:
+                self.assertEqual(con.execute('select beta from beta_history order by retrieved_at').fetchall(),
+                                 [(1.07,), (1.08,)])
                 self.assertEqual(con.execute('select count(*) from normalized_statements').fetchone()[0],2)
                 self.assertEqual(con.execute('select total_assets_usd from historical_assets').fetchall(),[(400,)])
 

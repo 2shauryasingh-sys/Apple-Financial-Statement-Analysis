@@ -9,7 +9,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 357 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
 | Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete capital-spending/NWC forecasts, source all WACC inputs. |
-| Market/investment analysis | Price/Treasury retrieval implemented | Beta/ERP and debt market value, dated bridge consistency and final supported thesis/recommendation remain. |
+| Market/investment analysis | Price, Treasury and Yahoo beta history implemented | ERP and debt market value, dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
 | Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
@@ -25,6 +25,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - BUY at valuation gap >=15%; SELL <=-15%; HOLD between. Missing essential inputs mean unavailable.
 
 ## Validation
+
+- Yahoo beta 1.07 retrieved December 16 ET. All 18 tests and 64 refresh checks passed. Native Excel CAPM propagation passed on a copy. The first dated observation is stored locally.
 
 - Applied Excel AutoFit to used columns and rows on all eight sheets. Verified unchanged cell contents, visible gridlines and retained asset chart.
 
