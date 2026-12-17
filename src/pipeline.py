@@ -18,7 +18,7 @@ import duckdb
 
 from filing import retrieve_filing, custom_facts
 from market import market_inputs, historical_erp
-from valuation import forecast_components, income_subtotals
+from valuation import forecast_components, income_subtotals, cost_of_capital
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
 FIXED_NOTES = json.loads(Path(__file__).with_name('fixed_notes.json').read_text())
@@ -214,6 +214,27 @@ def forecast_tables(normalized):
     return assumptions, rows
 
 
+def wacc_estimate(normalized, assumptions, market, period):
+    # The FY2026 note fair value is a dated disclosure, not a rolling default.
+    if period['end'] != '2026-09-26' or period['accn'] != '0000320193-26-000026':
+        return None
+    balances = {r['metric']: r['value'] for r in normalized if r['period_end'] == period['end']}
+    debt = 64_000_000_000 + balances['commercial_paper']
+    assumptions.append(dict(scenario='base', metric='debt_market_value_usd', value=debt,
+                            source=period['source_url'], status='2026-09-26 notes fair value plus commercial paper at carrying value'))
+    inputs = {r['metric']: r['value'] for r in market if r['status'] == 'available'}
+    rates = {r['metric']: r['value'] for r in assumptions}
+    if not inputs.get('market_price'):
+        return None
+    wacc = cost_of_capital(inputs.get('risk_free_rate'), inputs.get('beta'),
+                           inputs.get('equity_risk_premium'), rates['debt_yield'],
+                           rates['operating_tax_rate'], balances['shares'] * inputs['market_price'], debt)
+    if wacc is not None:
+        assumptions.append(dict(scenario='base', metric='indicative_wacc', value=wacc,
+                                source='CAPM and market weights', status='mixed dates, pending financing review'))
+    return wacc
+
+
 def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts, market_rows=None, returns=None):
     con=duckdb.connect(str(path))
     load_file=path.parent/'load.pending.json'
@@ -280,6 +301,7 @@ def run(config, offline=False, force=False, root=ROOT):
         market_rows = market_inputs(config,raw_dir,offline)
         returns, erp = historical_erp(raw_dir, offline, config.get('timeout_seconds', 30))
         market_rows.append(erp)
+        wacc = wacc_estimate(normalized, assumptions, market_rows, periods[-1])
         market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
         input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, returns, TERMINAL_GROWTH, FIXED_NOTES],sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
@@ -308,7 +330,8 @@ def run(config, offline=False, force=False, root=ROOT):
         summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
-                 'valuation_status':'unavailable: market/cost-of-capital inputs and capital-spending coverage unresolved',
+                 'indicative_wacc':wacc,
+                 'valuation_status':'unavailable: financing dates and capital-spending coverage unresolved',
                  'forecast_status':'component growth with reconciled subtotals; sign-changing other income unavailable',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}

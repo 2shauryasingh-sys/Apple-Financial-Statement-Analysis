@@ -8,8 +8,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Preservation/setup | Complete | Original tag v1.0-manual-valuation and development branch preserved; Python 3.12.10 environment pinned. No main merge. |
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 357 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
-| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete capital-spending/NWC forecasts, source all WACC inputs. |
-| Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Debt market value, dated bridge consistency and final supported thesis/recommendation remain. |
+| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete capital-spending/NWC forecasts, reconcile financing dates. |
+| Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
 | Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
@@ -25,6 +25,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - BUY at valuation gap >=15%; SELL <=-15%; HOLD between. Missing essential inputs mean unavailable.
 
 ## Validation
+
+- FY2026 debt proxy approved. Excel and Python agreed on the same price inputs, with 12.25% indicative WACC. All 21 automated tests and 64 refresh checks passed. Financing dates remain unresolved.
 
 - 2026-12-17 historical ERP approved and implemented. All 98 annual rows matched DuckDB and Excel. CAPM verified at 12.36581%. All 20 Python tests and 64 data checks passed, including separate tests of annual rollover and delayed publication. Excel refresh uses --update-erp.
 

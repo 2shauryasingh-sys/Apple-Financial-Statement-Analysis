@@ -91,6 +91,10 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Approved debt market value, 2026-12-17
+
+For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. Keep the $80.111 billion reported borrowing balance separate for the equity bridge. Apple FY2026 10-K Note 10 and balance sheet supply Assumptions B28 and Balance Sheet F22. Assumptions B27 adds the two in USD millions. Forecast and DCF B31 links B27. B33 applies formula sheet p. 5 market weights to B29 and after-tax debt cost using B30 and B31. Short maturity supports the approved commercial paper approximation. B41 remains linked to reported borrowing. Mixed observation dates limit interpretation.
+
 ## Approved equity risk premium, 2026-12-17
 
 Use the arithmetic mean of all complete calendar years of S&P 500 total returns including dividends less matching annual US ten-year Treasury bond returns, beginning in 1928. Update annually. Never replace historical bond returns with the current Treasury yield. Formula sheet pp. 4 and 5 cover arithmetic means, returns and CAPM. The user approved the full NYU Stern history to avoid selecting a favorable starting year. Assumptions A49:D146 contains calendar year, dividend-inclusive stock return, ten-year Treasury bond return and B minus C. B17 averages D49:D146 with a completeness check. The endpoint advances with new complete years. Forecast and DCF B29 uses the unrounded premium. Past excess returns may differ from future expectations. This supersedes earlier unresolved premium entries.

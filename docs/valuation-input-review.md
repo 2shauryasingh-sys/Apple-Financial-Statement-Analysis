@@ -12,6 +12,7 @@ Review updated 2026-12-17. The three core methodology decisions and +/-15% recom
 | Terminal growth | 2% nominal after year five. See rationale below. |
 | Operating tax | Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ. |
 | D&A and capital spending | PPE purchases are directly available. Separately disclosed intangible assets/amortization make full capital-spending coverage a real source-reconciliation issue; do not add back amortization while ignoring its related investment cash flows. Do not use a made-up adjustment to force completeness. |
+| Debt market value | For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. Keep the $80.111 billion reported borrowing balance separate for the equity bridge. |
 | Bridge dates and securities | Cash, securities and borrowing are reported as of fiscal year-end. Check applicability, operating cash-flow exclusions and subsequent financing before combining with a current price. New debt proceeds cannot be subtracted without accounting for corresponding cash/uses. No operating reserve is introduced. |
 
 ## Approved borrowing cost

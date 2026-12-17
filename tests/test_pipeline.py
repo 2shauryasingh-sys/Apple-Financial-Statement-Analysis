@@ -7,10 +7,22 @@ from unittest.mock import patch
 import duckdb
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from filing import custom_facts
-from pipeline import build_database, observations, run
+from pipeline import build_database, observations, run, wacc_estimate
 
 
 class PipelineTests(unittest.TestCase):
+    def test_debt_proxy_is_dated_and_wacc_requires_current_inputs(self):
+        period = dict(end='2026-09-26', accn='0000320193-26-000026', source_url='10-K')
+        rows = [dict(period_end=period['end'], metric=k, value=v) for k,v in
+                [('commercial_paper',1997000000), ('shares',1000000000)]]
+        rates = [dict(metric='debt_yield', value=.05), dict(metric='operating_tax_rate', value=.2)]
+        market = [dict(metric=k,value=v,status='available') for k,v in
+                  [('market_price',65.997), ('risk_free_rate',.04), ('beta',1), ('equity_risk_premium',.06)]]
+        self.assertAlmostEqual(wacc_estimate(rows, rates, market, period), .07)
+        self.assertIsNone(wacc_estimate(rows, [], market, dict(period, end='2027-09-25')))
+        market[1]['status'] = 'stale'
+        self.assertIsNone(wacc_estimate(rows, rates, market, period))
+
     def test_inline_custom_fact_scaling_and_dimensions(self):
         xml = b'''<root xmlns:x="http://www.xbrl.org/2003/instance" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL">
         <x:context id="c"><x:entity><x:identifier>0000320193</x:identifier></x:entity><x:period><x:instant>2026-09-26</x:instant></x:period></x:context>
