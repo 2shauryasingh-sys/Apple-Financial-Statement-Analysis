@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from market import parse_beta, parse_price, parse_treasury, observation_status
+from market import annual_returns, historical_erp, parse_beta, parse_price, parse_treasury, observation_status
 
 
 class MarketTests(unittest.TestCase):
@@ -15,6 +15,34 @@ class MarketTests(unittest.TestCase):
                 parse_price(json.dumps(obj))
             with self.assertRaises(ValueError):
                 parse_treasury(('observation_date,DGS10\n2026-12-04,'+value+'\n').encode(),datetime(2026,12,7,tzinfo=timezone.utc))
+
+    def test_annual_rollover_and_delayed_publication(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as folder, patch('market.datetime') as clock, patch('market.urlopen') as fetch:
+            clock.now.return_value = datetime(2027, 1, 5, tzinfo=timezone.utc)
+            prior = dict(rows=[dict(year=2025, premium=.05)], retrieved_at='2026-12-17')
+            cache = Path(folder)
+            (cache/'annual_returns.verified.json').write_text(json.dumps(prior))
+            fetch.side_effect = OSError('publication delayed')
+            self.assertEqual(historical_erp(cache, False, 5)[1]['status'], 'stale')
+            fetch.side_effect = None
+            with patch('market.annual_returns', return_value=prior['rows']+[dict(year=2026,premium=.09)]):
+                rows, record = historical_erp(cache, False, 5)
+            self.assertAlmostEqual(record['value'], .07)
+            self.assertEqual(record['status'], 'available')
+            self.assertEqual(historical_erp(cache, True, 5)[0], rows)
+
+    def test_annual_return_alignment(self):
+        head = b'<tr><td>Year</td><td>S&amp;P 500 (includes dividends)</td><td></td><td></td><td>US T. Bond (10-year)</td></tr>'
+        row = b'<tr><td>1928</td><td>10%</td><td></td><td>5%</td><td>-2%</td></tr>'
+        data = head + row + row.replace(b'1928', b'1929')
+        self.assertEqual(len(annual_returns(data, 1929)), 1)
+        self.assertAlmostEqual(annual_returns(data, 1930)[0]['premium'], .12)
+        for bad in (data.replace(b'1929', b'1930'), data.replace(b'1929', b'1928'),
+                    data.replace(b'-2%', b''), data.replace(b'10-year', b'3-month')):
+            with self.assertRaises(ValueError):
+                annual_returns(bad, 1931)
 
     def test_beta_requires_matching_instrument_and_unique_basis(self):
         page = b'<title>Apple Inc. (AAPL) Stock</title><li><span>Beta (5Y Monthly)</span><span>1.07</span></li>'

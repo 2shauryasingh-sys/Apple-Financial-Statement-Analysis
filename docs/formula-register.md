@@ -91,6 +91,10 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Approved equity risk premium, 2026-12-17
+
+Use the arithmetic mean of all complete calendar years of S&P 500 total returns including dividends less matching annual US ten-year Treasury bond returns, beginning in 1928. Update annually. Never replace historical bond returns with the current Treasury yield. Formula sheet pp. 4 and 5 cover arithmetic means, returns and CAPM. The user approved the full NYU Stern history to avoid selecting a favorable starting year. Assumptions A49:D146 contains calendar year, dividend-inclusive stock return, ten-year Treasury bond return and B minus C. B17 averages D49:D146 with a completeness check. The endpoint advances with new complete years. Forecast and DCF B29 uses the unrounded premium. Past excess returns may differ from future expectations. This supersedes earlier unresolved premium entries.
+
 ## Approved beta, 2026-12-16
 
 Use Yahoo Finance's AAPL Beta (5Y Monthly) for CAPM. Store each verified retrieval in local DuckDB beta_history with its timestamp, basis and URL. The retrieval timestamp records when the estimate was seen. Do not backdate it to an earnings release. Assumptions B16 holds 1.07 as observed December 16 ET. Forecast and DCF B29 = B15 + B16 × B17 using Assumptions inputs for risk-free rate, beta and market premium (formula sheet p. 5). This uses a published estimate of market sensitivity. No additional regression or adjustment is applied.

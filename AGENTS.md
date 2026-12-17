@@ -8,6 +8,8 @@ Use the approved latest annual effective tax rate for FCFF and the WACC tax adju
 
 Use Yahoo Finance's AAPL Beta (5Y Monthly) for CAPM. Store each verified retrieval in local DuckDB beta_history with its timestamp, basis and URL. The retrieval timestamp records when the estimate was seen. Do not backdate it to an earnings release.
 
+Use the arithmetic mean of all complete calendar years of S&P 500 total returns including dividends less matching annual US ten-year Treasury bond returns, beginning in 1928. Update annually. Never replace historical bond returns with the current Treasury yield.
+
 ### Approved decisions — 2026-12-07
 
 The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:

@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import shutil
+import subprocess
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -16,7 +17,7 @@ from uuid import uuid4
 import duckdb
 
 from filing import retrieve_filing, custom_facts
-from market import market_inputs
+from market import market_inputs, historical_erp
 from valuation import forecast_components, income_subtotals
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
@@ -213,7 +214,7 @@ def forecast_tables(normalized):
     return assumptions, rows
 
 
-def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts, market_rows=None):
+def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptions, forecasts, market_rows=None, returns=None):
     con=duckdb.connect(str(path))
     load_file=path.parent/'load.pending.json'
     try:
@@ -229,6 +230,9 @@ def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptio
             FROM normalized_statements WHERE metric='assets'""")
         con.execute('''CREATE TABLE IF NOT EXISTS beta_history (
             retrieved_at TIMESTAMPTZ PRIMARY KEY, beta DOUBLE, basis VARCHAR, source_url VARCHAR)''')
+        if returns:
+            load_file.write_text(json.dumps(returns), encoding='utf-8')
+            con.execute('CREATE OR REPLACE TABLE annual_returns AS SELECT * FROM read_json_auto(?)', [str(load_file)])
         if market_rows:
             for record in market_rows:
                 if record['metric'] == 'beta' and record['value'] is not None and record['status'] == 'available':
@@ -274,8 +278,10 @@ def run(config, offline=False, force=False, root=ROOT):
         normalized,checks,ratio_rows=normalize(raw,periods)
         assumptions, forecasts = forecast_tables(normalized)
         market_rows = market_inputs(config,raw_dir,offline)
+        returns, erp = historical_erp(raw_dir, offline, config.get('timeout_seconds', 30))
+        market_rows.append(erp)
         market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
-        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, TERMINAL_GROWTH, FIXED_NOTES],sort_keys=True)).encode()).hexdigest()
+        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, returns, TERMINAL_GROWTH, FIXED_NOTES],sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
         staging=runs/(run_id+'.pending')
         staging.mkdir(exist_ok=False)
@@ -285,7 +291,7 @@ def run(config, offline=False, force=False, root=ROOT):
             previous_db=runs/prior['run_id']/'financials.duckdb'
             if previous_db.exists():
                 shutil.copy2(previous_db,staging/'financials.duckdb')
-        build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts,market_rows)
+        build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts,market_rows,returns)
         export_csv(staging/'statements.csv',normalized)
         export_csv(staging/'ratios.csv',ratio_rows)
         export_csv(staging/'validation.csv',checks)
@@ -297,6 +303,8 @@ def run(config, offline=False, force=False, root=ROOT):
                 for r in normalized if r['metric']=='assets']
         export_csv(staging/'historical_assets.csv',assets)
         export_csv(staging/'market_data.csv',market_rows)
+        if returns:
+            export_csv(staging/'annual_returns.csv',returns)
         summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
@@ -318,6 +326,7 @@ def run(config, offline=False, force=False, root=ROOT):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--update-erp', action='store_true', help='Update the Excel annual return table from verified history')
     parser.add_argument('--offline',action='store_true')
     parser.add_argument('--force',action='store_true')
     parser.add_argument('--config',type=Path,default=ROOT/'config.local.json')
@@ -327,7 +336,12 @@ def main():
     logging.basicConfig(filename=logs/'refresh.log',level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     try:
         config=json.loads(args.config.read_text())
-        print(json.dumps(run(config,args.offline,args.force),indent=2))
+        result = run(config,args.offline,args.force)
+        if args.update_erp:
+            folder = ROOT/'data'/'processed'/'runs'/result['run_id']
+            subprocess.run(['powershell.exe', '-NoProfile', '-File', str(ROOT/'tools'/'update_erp.ps1'),
+                            '-RunFolder', str(folder)], check=True)
+        print(json.dumps(result,indent=2))
     except Exception as exc:
         logging.error('%s',exc)
         raise SystemExit(str(exc)) from None

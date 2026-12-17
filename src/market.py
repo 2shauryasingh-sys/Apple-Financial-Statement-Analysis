@@ -109,3 +109,62 @@ def market_inputs(config, cache, offline=False):
             status = observation_status(record['observed_at'],as_of,config.get('market_max_age_days',7))
         output.append(dict(record,status=status,refresh_status=('cached' if offline else 'failed: '+failure if failure else 'retrieved')))
     return output
+
+
+RETURN_SOURCE = 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html'
+
+
+def annual_returns(payload, current_year):
+    """Read the published annual percentages, excluding incomplete calendar years."""
+    from html import unescape
+    page = payload.decode('latin1')
+    rows = []
+    header = False
+    for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>', page, re.I | re.S):
+        cells = [' '.join(unescape(re.sub('<[^>]*>', '', cell)).split())
+                 for cell in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', tr, re.I | re.S)]
+        if not cells:
+            continue
+        if cells[0] == 'Year':
+            header = (len(cells) >= 5 and cells[1] == 'S&P 500 (includes dividends)'
+                      and cells[4] == 'US T. Bond (10-year)')
+        if not cells[0].isdigit() or int(cells[0]) >= current_year:
+            continue
+        if not header or len(cells) < 5 or int(cells[0]) != 1928 + len(rows):
+            raise ValueError('Invalid annual return header, gap or duplicate year')
+        if not all(re.fullmatch(r'[+-]?\d+(?:\.\d+)?%', cells[i]) for i in (1, 4)):
+            raise ValueError('Missing annual percentage')
+        stock, bond = (float(cells[i][:-1]) / 100 for i in (1, 4))
+        rows.append(dict(year=int(cells[0]), stock_return=stock, treasury_return=bond,
+                         premium=stock-bond))
+    if not rows:
+        raise ValueError('Missing annual return history')
+    return rows
+
+
+def historical_erp(cache, offline, timeout):
+    now = datetime.now(timezone.utc)
+    saved = cache / 'annual_returns.verified.json'
+    data = json.loads(saved.read_text()) if saved.exists() else None
+    refresh = 'cached'
+    if not offline and (not data or data['rows'][-1]['year'] < now.year - 1):
+        try:
+            with urlopen(RETURN_SOURCE, timeout=timeout) as response:
+                rows = annual_returns(response.read(), now.year)
+            if rows[-1]['year'] < max(2025, data['rows'][-1]['year'] if data else 0):
+                raise ValueError('Incomplete history')
+            data = dict(rows=rows, retrieved_at=now.isoformat())
+            temporary = saved.with_suffix('.pending')
+            temporary.write_text(json.dumps(data))
+            os.replace(temporary, saved)
+            refresh = 'retrieved'
+        except (OSError, ValueError) as exc:
+            refresh = 'failed: ' + type(exc).__name__
+    rows = data['rows'] if data else []
+    end = rows[-1]['year'] if rows else None
+    status = 'available' if end == now.year - 1 else 'stale' if rows else 'unavailable'
+    return rows, dict(metric='equity_risk_premium',
+                      value=math.fsum(r['premium'] for r in rows)/len(rows) if rows else None,
+                      unit='decimal annual rate', observed_at=f'{end}-12-31T00:00:00+00:00' if end else None,
+                      retrieved_at=data['retrieved_at'] if data else None, source_url=RETURN_SOURCE,
+                      status=status, refresh_status=refresh)
