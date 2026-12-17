@@ -8,6 +8,8 @@ Excel will expose the model and end with a consolidated investment thesis and re
 
 The [development workbook](models/Apple_Investment_Analysis.xlsx) contains historical statements, the five approved ratios, component forecasts, and transparent DCF formulas with missing inputs exposed. Its reported-assets chart corrects the academic example's mislabeled series. Eight sheets were visually inspected; native Excel recalculation and Python reconciliation passed. It is not a completed valuation: final cash-flow coverage, market inputs and thesis work remain outstanding.
 
+On 2026-12-16 the user delegated selection of terminal growth. The model uses 2% nominal annual FCFF growth after year five, assuming constant purchasing power at the [Federal Reserve's longer-run PCE inflation objective](https://www.federalreserve.gov/faqs/economy_14400.htm). The Fed sets an inflation objective and makes no forecast of Apple cash flow. Apple's global costs, prices and investment needs can diverge from US inflation.
+
 The pipeline now retrieves dated AAPL prices and Treasury yields with missing/stale/future-input checks. [Power BI preparation](powerbi/README.md) contains local queries, measures and the three-page specification; Desktop did not expose a targetable window, so no completed report is claimed. [Remaining valuation inputs](docs/valuation-input-review.md) explains the unresolved evidence and separately pending assumptions.
 
 The original model, audit work and local infrastructure are retained. The sections below are the preserved **Version 1 historical description**, not the revised objective or a current investment recommendation.

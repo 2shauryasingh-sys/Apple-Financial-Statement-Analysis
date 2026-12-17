@@ -91,6 +91,12 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Terminal growth update, 2026-12-16
+
+On 2026-12-16 the user delegated selection of terminal growth. The model uses 2% nominal annual FCFF growth after year five, assuming constant purchasing power at the [Federal Reserve's longer-run PCE inflation objective](https://www.federalreserve.gov/faqs/economy_14400.htm). The Fed sets an inflation objective and makes no forecast of Apple cash flow. Apple's global costs, prices and investment needs can diverge from US inflation.
+
+F32-F34 use Assumptions!B20 and Forecast and DCF!F24 and B33. B36 = final FCFF × (1 + g) / (WACC − g). B37 discounts it five periods. Require positive final FCFF and nominal WACC above g. Formula sheet pp. 1 and 6 govern perpetuity and timing, and p. 4 covers inflation. The numerical assumption is a delegated judgment. See [input review](valuation-input-review.md) for alternatives. This supersedes earlier terminal-growth status entries.
+
 ## Version 2 workbook locations (development model)
 
 Workbook: models/Apple_Investment_Analysis.xlsx. These locations supersede the earlier unassigned-location note; missing production inputs remain explicit.

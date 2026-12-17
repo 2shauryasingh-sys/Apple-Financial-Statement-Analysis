@@ -20,6 +20,7 @@ from market import market_inputs
 from valuation import forecast_components, income_subtotals
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
+TERMINAL_GROWTH = 0.02  # Nominal FCFF keeps pace with the long-run PCE inflation objective.
 ROOT = Path(__file__).resolve().parents[1]
 URLS = {
     'companyfacts':'https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json',
@@ -187,6 +188,9 @@ def forecast_tables(normalized):
             rows.append({'scenario': 'base', 'fiscal_year': year, 'metric': metric, 'value': value,
                          'status': 'available' if value is not None else 'unavailable: dependent on unsupported growth input'})
     assumptions = [dict(scenario='base', **a) for a in assumptions]
+    assumptions.append(dict(scenario='base', metric='terminal_growth', value=TERMINAL_GROWTH,
+                            source='https://www.federalreserve.gov/faqs/economy_14400.htm',
+                            status='assumption: flat real FCFF after year five'))
     return assumptions, rows
 
 
@@ -246,7 +250,7 @@ def run(config, offline=False, force=False, root=ROOT):
         assumptions, forecasts = forecast_tables(normalized)
         market_rows = market_inputs(config,raw_dir,offline)
         market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
-        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps(market_hash_inputs,sort_keys=True)).encode()).hexdigest()
+        input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, TERMINAL_GROWTH],sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
         staging=runs/(run_id+'.pending')
         staging.mkdir(exist_ok=False)
@@ -271,9 +275,9 @@ def run(config, offline=False, force=False, root=ROOT):
         summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
-                 'valuation_status':'unavailable: market/cost-of-capital inputs, terminal growth and capital-spending coverage unresolved',
+                 'valuation_status':'unavailable: market/cost-of-capital inputs and capital-spending coverage unresolved',
                  'forecast_status':'component growth with reconciled subtotals; sign-changing other income unavailable',
-                 'recommendation_threshold':0.15,
+                 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))
         final=runs/run_id

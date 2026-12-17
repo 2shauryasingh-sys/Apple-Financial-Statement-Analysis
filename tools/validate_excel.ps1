@@ -39,6 +39,14 @@ try {
     if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne 'unavailable') {
         throw 'Missing valuation inputs produced an investment signal'
     }
+    if ($assumptionAudit.Range('B20').Value2 -ne 0.02) { throw 'Unexpected terminal growth' }
+    $forecastAudit.Range('F24').Value2 = 100.0
+    $forecastAudit.Range('B33').Value2 = 0.08
+    $excelAudit.CalculateFullRebuild()
+    if ([math]::Abs([double]$forecastAudit.Range('B36').Value2 - 1700) -gt 0.000001) { throw 'Terminal value mismatch' }
+    $forecastAudit.Range('B33').Value2 = 0.02
+    $excelAudit.CalculateFullRebuild()
+    if ($forecastAudit.Range('B36').Value2 -ne 'n.a.') { throw 'WACC guard failed' }
     $assumptionAudit.Range('B22').Value2 = 100.0
     foreach ($boundaryCase in @(@(115.0,'BUY'),@(114.99,'HOLD'),@(85.01,'HOLD'),@(85.0,'SELL'))) {
         $forecastAudit.Range('B43').Value2 = [double]$boundaryCase[0]
@@ -54,6 +62,7 @@ try {
         ForecastInputPropagation = 'passed'
         MissingValuationSignal = 'unavailable'
         RecommendationBoundaries = 'passed'
+        TerminalValueAndGrowthGuard = 'passed'
         ChartCount = $balanceAudit.ChartObjects().Count
     } | ConvertTo-Json
 } finally {

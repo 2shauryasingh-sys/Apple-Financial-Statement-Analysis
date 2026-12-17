@@ -1,6 +1,6 @@
 # Development checklist
 
-Updated 2026-12-08. AGENTS.md's latest governing block and explicit approvals control; legacy scope does not authorize additional financial methods.
+Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals control; legacy scope does not authorize additional financial methods.
 
 | Phase | Current status | Remaining work |
 |---|---|---|
@@ -31,7 +31,7 @@ Updated 2026-12-08. AGENTS.md's latest governing block and explicit approvals co
 
 ## Pending explicit decisions and evidence
 
-- 0% terminal-growth proposal: awaiting response, not implemented.
+- Terminal growth resolved under delegated selection. Excel and the pipeline use 2% nominal after year five. The offline refresh passed 64 checks and all 17 Python tests passed.
 - Disclosed new-fixed-issue borrowing-cost proxy: awaiting response, not implemented. See docs/valuation-input-review.md.
 - Other financial input gaps in that review remain unresolved; no invented values.
 - Original baseline 20cea119a63fb5bad17b0315a8da68f76f897a1d. Completed milestones pushed: b27fd47 instructions; 843fbbe audit; fa26c0a environment; b14332f academic review; 410b089 pipeline/calculations; 3ee0aea development workbook.
