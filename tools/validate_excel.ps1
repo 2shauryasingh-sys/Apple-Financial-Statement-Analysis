@@ -28,6 +28,8 @@ try {
     $bookAudit.Save() # Save native Excel calculation results before disposable in-memory tests.
     $assumptionAudit = $bookAudit.Worksheets.Item('Assumptions')
     $forecastAudit = $bookAudit.Worksheets.Item('Forecast and DCF')
+    $debtRate = [double]$assumptionAudit.Range('B18').Value2
+    if ([math]::Abs($debtRate - 0.050521580833702915) -gt 1e-12) { throw 'Debt yield mismatch' }
     $assumptionAudit.Range('G5').Value2 = 0.10
     $excelAudit.CalculateFullRebuild()
     $expectedRevenue = [double]$bookAudit.Worksheets.Item('Income Statement').Range('F5').Value2 * 1.10
@@ -40,6 +42,12 @@ try {
         throw 'Missing valuation inputs produced an investment signal'
     }
     if ($assumptionAudit.Range('B20').Value2 -ne 0.02) { throw 'Unexpected terminal growth' }
+    $forecastAudit.Range('B29').Value2 = 0.10
+    $forecastAudit.Range('B30').Value2 = 800.0
+    $forecastAudit.Range('B31').Value2 = 200.0
+    $assumptionAudit.Range('B19').Value2 = 0.25
+    $excelAudit.CalculateFullRebuild()
+    if ([math]::Abs([double]$forecastAudit.Range('B33').Value2 - (0.08 + 0.15 * $debtRate)) -gt 1e-12) { throw 'WACC mismatch' }
     $forecastAudit.Range('F24').Value2 = 100.0
     $forecastAudit.Range('B33').Value2 = 0.08
     $excelAudit.CalculateFullRebuild()

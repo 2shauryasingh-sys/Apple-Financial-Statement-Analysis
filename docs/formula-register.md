@@ -91,6 +91,12 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Cost of debt update, 2026-12-16
+
+The approved pre-tax borrowing cost is 5.05%, the issue-value-weighted yield of [Apple's five fixed-rate notes priced November 5, 2026](https://www.sec.gov/Archives/edgar/data/320193/000114036126042173/ny20084621x3_fwp.htm). The model retains full precision. This dated proxy excludes older debt and floating-rate notes. WACC applies the tax adjustment once. The offering size cannot stand in for total debt market value.
+
+Formula sheet pp. 2 and 5 cover bond yields, value weights and after-tax borrowing cost. Assumptions A38:D42 lists maturity, face value in USD millions, price per $100 and yield. E38:E42 = face × price / 100. F38:F42 = issue value × yield. B18 = sum of F divided by sum of E. Forecast and DCF B33 uses B18 × (1 − B19) for the debt component. The five observable yields provide a recent borrowing benchmark without estimating a spread. Python reads src/fixed_notes.json and exports debt_yield in forecast_assumptions. Reassess this dated proxy before a later valuation. This supersedes earlier pending debt-cost entries.
+
 ## Terminal growth update, 2026-12-16
 
 On 2026-12-16 the user delegated selection of terminal growth. The model uses 2% nominal annual FCFF growth after year five, assuming constant purchasing power at the [Federal Reserve's longer-run PCE inflation objective](https://www.federalreserve.gov/faqs/economy_14400.htm). The Fed sets an inflation objective and makes no forecast of Apple cash flow. Apple's global costs, prices and investment needs can diverge from US inflation.

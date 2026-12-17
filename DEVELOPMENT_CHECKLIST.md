@@ -9,7 +9,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 357 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
 | Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete operating tax/capital-spending/NWC forecasts, source all WACC inputs. |
-| Market/investment analysis | Price/Treasury retrieval implemented | Beta/ERP/debt evidence, dated bridge consistency and final supported thesis/recommendation remain. |
+| Market/investment analysis | Price/Treasury retrieval implemented | Beta/ERP and debt market value, dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
 | Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
@@ -32,6 +32,6 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 ## Pending explicit decisions and evidence
 
 - Terminal growth resolved under delegated selection. Excel and the pipeline use 2% nominal after year five. The offline refresh passed 64 checks and all 17 Python tests passed.
-- Disclosed new-fixed-issue borrowing-cost proxy: awaiting response, not implemented. See docs/valuation-input-review.md.
+- Approved 5.05% borrowing proxy implemented in Excel and the pipeline. Five fixed issues checked against the SEC pricing sheet. DuckDB and Excel agreed. Controlled WACC checks passed in Python and Excel with one tax adjustment. All 17 tests and 64 refresh checks passed. See docs/valuation-input-review.md.
 - Other financial input gaps in that review remain unresolved; no invented values.
 - Original baseline 20cea119a63fb5bad17b0315a8da68f76f897a1d. Completed milestones pushed: b27fd47 instructions; 843fbbe audit; fa26c0a environment; b14332f academic review; 410b089 pipeline/calculations; 3ee0aea development workbook.

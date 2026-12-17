@@ -1,0 +1,11 @@
+{
+  "pricing_date": "2026-11-05",
+  "source": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042173/ny20084621x3_fwp.htm",
+  "notes": [
+    {"maturity": 2028, "principal_m": 1000, "price_per_100": 99.951, "yield_pct": 4.676},
+    {"maturity": 2029, "principal_m": 1000, "price_per_100": 99.889, "yield_pct": 4.790},
+    {"maturity": 2031, "principal_m": 1000, "price_per_100": 99.829, "yield_pct": 4.939},
+    {"maturity": 2033, "principal_m": 1250, "price_per_100": 99.773, "yield_pct": 5.139},
+    {"maturity": 2036, "principal_m": 2000, "price_per_100": 99.816, "yield_pct": 5.374}
+  ]
+}
