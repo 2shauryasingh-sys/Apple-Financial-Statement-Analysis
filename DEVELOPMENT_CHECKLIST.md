@@ -24,6 +24,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Restored native gridlines on all eight sheets and moved workbook citations to README.md. Verified formula and numeric input parity with the preceding commit.
+
 - 17 automated tests executed successfully: accounting/period/source selection, duplicates, missing inputs, average ratios, inline-XBRL scaling, repeated database refresh, failure recovery, forecast arithmetic, WACC/DCF/bridge, recommendation boundaries and stale/future market data and nonfinite observation rejection. Offline refresh on 2026-12-08 again passed all 64 source/accounting checks.
 - Native Excel: zero formula errors; balance reconciliation and assumption propagation passed. All eight sheets rendered/inspected. 25 ratio cells and 55 forecast cells matched Python. Exact +/-15% boundaries verified in Excel; test changes not saved.
 - Corrected asset chart binds reported assets and remains editable. Personal document metadata removal enabled on native saves; private references/configuration remain excluded.

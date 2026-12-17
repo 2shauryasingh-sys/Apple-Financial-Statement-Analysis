@@ -811,6 +811,8 @@ Before introducing a new feature, formula, dependency, worksheet, or visualizati
 
 ## Excel formatting constraints
 
+Keep native gridlines visible on every worksheet. Put citations and source links in README.md only for workbook users. Preserve dates, input explanations and underlying pipeline provenance.
+
 Use my original Excel workbooks as the primary visual and structural reference.
 
 - Preserve the original workbook's general appearance wherever practical.
