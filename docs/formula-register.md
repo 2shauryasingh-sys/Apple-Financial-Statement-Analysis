@@ -91,6 +91,10 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Approved operating tax rate, 2026-12-16
+
+Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ. Assumptions B19 divides Income Statement F16 by F15. Forecast and DCF B20:F20 feed B24:F24 and B33 uses B19 directly. Formula sheet pp. 3 and 5 govern the tax applications. The user authorized this estimate for both uses. It supersedes the pending tax entry.
+
 ## Cost of debt update, 2026-12-16
 
 The approved pre-tax borrowing cost is 5.05%, the issue-value-weighted yield of [Apple's five fixed-rate notes priced November 5, 2026](https://www.sec.gov/Archives/edgar/data/320193/000114036126042173/ny20084621x3_fwp.htm). The model retains full precision. This dated proxy excludes older debt and floating-rate notes. WACC applies the tax adjustment once. The offering size cannot stand in for total debt market value.

@@ -8,7 +8,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Preservation/setup | Complete | Original tag v1.0-manual-valuation and development branch preserved; Python 3.12.10 environment pinned. No main merge. |
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 357 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
-| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete operating tax/capital-spending/NWC forecasts, source all WACC inputs. |
+| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete capital-spending/NWC forecasts, source all WACC inputs. |
 | Market/investment analysis | Price/Treasury retrieval implemented | Beta/ERP and debt market value, dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
@@ -16,6 +16,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Final acceptance | Not complete | No final intrinsic value or investment recommendation until required evidence is resolved. |
 
 ## Approved decisions
+
+- Latest annual effective tax rate for FCFF and WACC linked and checked in all five Excel forecast years. FY2026 displays 16.9948%.
 
 - Compact ratios: net margin, asset turnover, ROE, current ratio and borrowing/equity. Average opening/closing assets/equity for relevant ratios.
 - Historical-growth forecasts of independent components; calculate dependent accounting subtotals.

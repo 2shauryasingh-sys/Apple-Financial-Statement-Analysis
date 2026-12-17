@@ -203,6 +203,13 @@ def forecast_tables(normalized):
     assumptions.append(dict(scenario='base', metric='debt_yield', value=borrowing_cost(),
                             source=FIXED_NOTES['source'],
                             status='fixed issue proxy dated ' + FIXED_NOTES['pricing_date']))
+    year = max(history)
+    latest = history[year]
+    pretax = latest['pretax_income']
+    rate = latest['tax_expense'] / pretax if pretax > 0 else None
+    assumptions.append(dict(scenario='base', metric='operating_tax_rate', value=rate,
+                            source=f'FY{year} tax expense / pretax income',
+                            status='approved for FCFF and WACC' if rate is not None else 'unavailable'))
     return assumptions, rows
 
 

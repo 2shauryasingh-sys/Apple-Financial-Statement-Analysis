@@ -14,6 +14,8 @@ The approved pre-tax borrowing cost is 5.05%, the issue-value-weighted yield of 
 
 The pipeline now retrieves dated AAPL prices and Treasury yields with missing/stale/future-input checks. [Power BI preparation](powerbi/README.md) contains local queries, measures and the three-page specification; Desktop did not expose a targetable window, so no completed report is claimed. [Remaining valuation inputs](docs/valuation-input-review.md) explains the unresolved evidence and separately pending assumptions.
 
+Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ.
+
 ## Workbook sources
 
 Annual statements and ratio inputs come from Apple’s Forms 10-K for [FY2022](https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/aapl-20220924.htm), [FY2023](https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm), [FY2024](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm), [FY2025](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm), [FY2026](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm). The workbook snapshot uses the [December 7 AAPL quote](https://finance.yahoo.com/quote/AAPL/history/) and the [December 4 ten-year Treasury yield](https://fred.stlouisfed.org/series/DGS10), both from 2026. The pricing sheet and inflation objective linked above support the two valuation assumptions.
