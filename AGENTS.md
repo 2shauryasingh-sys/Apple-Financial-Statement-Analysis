@@ -14,6 +14,8 @@ For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of
 
 The approved FCFF model adds back PPE depreciation only and subtracts PPE purchases and the increase in operating NWC. It assumes reinvestment outside PPE and working capital offsets the remaining D&A. Current license balances stay in NWC. This approximation can overstate cash flow if investment exceeds the assumed offset. The user will write the investment conclusion. Wait for their wording before adding it to README.md.
 
+The December 18 workbook instructions supersede all earlier requirements for a Summary or investment analysis worksheet. Keep seven sheets ending in Forecast and DCF. Keep commentary, notes, citations, and the investment summary in README.md. Preserve native gridlines, AutoFit, dates, units and financial labels. The user supplies the conclusion.
+
 ### Approved decisions — 2026-12-07
 
 The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:

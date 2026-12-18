@@ -93,7 +93,7 @@ Technical locations: src/financials.py contains the five ratios and accounting c
 
 ## Approved FCFF implementation, 2026-12-17
 
-The approved FCFF model adds back PPE depreciation only and subtracts PPE purchases and the increase in operating NWC. It assumes reinvestment outside PPE and working capital offsets the remaining D&A. Current license balances stay in NWC. This approximation can overstate cash flow if investment exceeds the assumed offset. This supersedes the provisional D&A and additional investment entries below. Cash Flows B20:F20 holds annual us-gaap:Depreciation from the PPE notes. Forecast and DCF row 47 links those values. Assumptions B150:F150 computes growth and its mean of 0.120678%. Forecast and DCF rows 54 and 55 feed rows 21 and 22. Row 24 = row 59 + row 21 − row 22 − row 23 (formula sheet p. 3). No separate amortization adjustment enters row 60. Rows 35–43 provide an indicative DCF. Summary B10 records the pending financing and securities review before B8 can display a released signal.
+The approved FCFF model adds back PPE depreciation only and subtracts PPE purchases and the increase in operating NWC. It assumes reinvestment outside PPE and working capital offsets the remaining D&A. Current license balances stay in NWC. This approximation can overstate cash flow if investment exceeds the assumed offset. This supersedes the provisional D&A and additional investment entries below. Cash Flows B20:F20 holds annual us-gaap:Depreciation from the PPE notes. Forecast and DCF row 47 links those values. Assumptions B150:F150 computes growth and its mean of 0.120678%. Forecast and DCF rows 54 and 55 feed rows 21 and 22. Row 24 = row 59 + row 21 − row 22 − row 23 (formula sheet p. 3). No separate amortization adjustment enters row 60. Rows 35–43 provide an indicative DCF. The December 18 revision moves the price comparison and summary to README.md. Earlier Summary cell references are historical. The recommendation rule remains in Python.
 
 ## Five-year operating cash flow drivers, 2026-12-17
 
@@ -147,7 +147,7 @@ Workbook: models/Apple_Investment_Analysis.xlsx. These locations supersede the e
 | F28/F30/F31 CAPM/market values/WACC | Forecast and DCF B29:B33; source inputs Assumptions B15:B19, B22:B23, B27 |
 | F32/F33/F34 PV/terminal/enterprise value | Forecast and DCF B25:F26, B35:B38; terminal input Assumptions B20 |
 | F35/F36 bridge/per-share value | Forecast and DCF B39:B43; Assumptions B23:B26 |
-| F37/F38 price comparison/recommendation | Summary B5:B8; approved threshold Assumptions B21 |
+| F37/F38 price comparison/recommendation | README investment summary and src/valuation.py recommendation function. Threshold Assumptions B21 |
 | Asset chart correction | Balance Sheet H4:I9; I5:I9 link to reported asset controls B35:F35; chart binds I5:I9 |
 
 Validation: all eight sheets rendered and visually inspected. Native Excel recalculation found zero formula errors. Accounting equation, editable revenue assumption propagation and missing-input recommendation behavior passed. Independently compared 25 ratio cells and 55 forecast cells with Python, including unavailable results; all agreed. Test override was not saved. Full equity roll-forward, detailed cash-flow reconstruction, valuation source completion and final thesis remain unfinished and are labeled accordingly.

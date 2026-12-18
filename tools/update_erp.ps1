@@ -34,10 +34,6 @@ try {
     $sheet.Range('B17').NumberFormat = '0.0000%'
     $sheet.Range('B17').Interior.Pattern = -4142
     $sheet.Range('D17').Value2 = "1928-$($rows[-1].year) annual average"
-    $summary = $book.Worksheets.Item('Summary')
-    if ($summary.Range('B28').Value2 -eq 'Market premium, debt value and capital spending coverage.') {
-        $summary.Range('B28').Value2 = 'Debt market value and capital spending coverage.'
-    }
     [void]$sheet.UsedRange.Columns.AutoFit()
     [void]$sheet.UsedRange.Rows.AutoFit()
     $app.CalculateFullRebuild()

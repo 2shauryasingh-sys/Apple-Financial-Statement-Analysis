@@ -4,9 +4,17 @@ The primary objective is an evidence-based **BUY, HOLD, or SELL** assessment of 
 
 The [academic reference review](docs/academic-reference-review.md) explains the permitted analytical depth, conflicts and proposed simplifications. The [formula register and assumptions review](docs/formula-register.md) distinguishes supported formulas from approval gaps. The formula sheet is the strict financial-methodology limit; the academic slideshow guides interpretation and communication. The compact ratios, reconciled historical-growth forecasts and simple company DCF bridge are approved. Implementation is continuing; missing valuation inputs remain unresolved. The user-approved numerical rule is BUY at a valuation gap of +15% or more, SELL at -15% or less, and HOLD between; missing essential inputs produce no recommendation.
 
-Excel will expose the model and end with a consolidated investment thesis and recommendation. Power BI will communicate evidence on three pages. Local Python and DuckDB will provide reproducible data and source tracking. Findings will distinguish facts, calculations, assumptions and interpretations, include counterarguments, and state conditions that invalidate the thesis. Private academic materials are not published.
+## Investment summary
 
-The [development workbook](models/Apple_Investment_Analysis.xlsx) contains historical statements, the five approved ratios, component forecasts, and transparent DCF formulas with missing inputs exposed. Its reported-assets chart corrects the academic example's mislabeled series. Eight sheets were visually inspected; native Excel recalculation and Python reconciliation passed. Financing dates and securities eligibility remain under review.
+The seven-sheet Excel model ends with Forecast and DCF. The December 16, 2026 snapshot estimates $106.40 per share against an observed $326.57, a gap of −67.42%. This preliminary comparison uses fiscal year-end balances and later market observations. Financing changes and securities eligibility remain under review.
+
+Net margin measures profit per sales dollar. Asset turnover measures sales per dollar of average assets. Buybacks can raise ROE by reducing the equity base. The current ratio compares short-term assets and obligations. Borrowing to equity includes interest-bearing debt only.
+
+## Model and data
+
+The equity worksheet reconciles ending balances. A complete roll-forward is pending. A missing separate intangible asset line does not imply a zero balance. Shaded assumption inputs allow overrides. The fixed-note proxy excludes floating-rate and older debt. Power BI will communicate evidence on three pages. Local Python and DuckDB will provide reproducible data and source tracking. Findings will distinguish facts, calculations, assumptions and interpretations, include counterarguments, and state conditions that invalidate the thesis. Private academic materials are not published.
+
+The [development workbook](models/Apple_Investment_Analysis.xlsx) contains historical statements, the five approved ratios, component forecasts, and transparent DCF formulas with missing inputs exposed. Its reported-assets chart corrects the academic example's mislabeled series. Native Excel recalculation and Python reconciliation passed. Financing dates and securities eligibility remain under review.
 
 On 2026-12-16 the user delegated selection of terminal growth. The model uses 2% nominal annual FCFF growth after year five, assuming constant purchasing power at the [Federal Reserve's longer-run PCE inflation objective](https://www.federalreserve.gov/faqs/economy_14400.htm). The Fed sets an inflation objective and makes no forecast of Apple cash flow. Apple's global costs, prices and investment needs can diverge from US inflation.
 

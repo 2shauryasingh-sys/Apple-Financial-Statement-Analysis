@@ -10,7 +10,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
 | Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, review the approved reinvestment approximation, reconcile financing dates. |
 | Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
-| Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
+| Excel | Seven-sheet model ending in Forecast and DCF | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
 | Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
 | Final acceptance | Not complete | No final intrinsic value or investment recommendation until required evidence is resolved. |
@@ -25,6 +25,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - BUY at valuation gap >=15%; SELL <=-15%; HOLD between. Missing essential inputs mean unavailable.
 
 ## Validation
+
+- December 18 workbook revision removes Summary and worksheet commentary. The investment summary is in README.md. The author will supply the conclusion.
 
 - Approved depreciation-only FCFF implemented. All 25 forecast and five DCF comparisons matched at the workbook inputs. Native Excel checks, 22 Python tests and 64 source checks passed. Earlier missing-FCFF entries are superseded. Await the user’s conclusion for README.md.
 

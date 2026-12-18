@@ -21,8 +21,8 @@ try {
             throw 'Balance-sheet reconciliation failed'
         }
     }
-    if ($bookAudit.Worksheets.Item($bookAudit.Worksheets.Count).Name -ne 'Summary') {
-        throw 'Investment summary is not the final worksheet'
+    if ($bookAudit.Worksheets.Item($bookAudit.Worksheets.Count).Name -ne 'Forecast and DCF' -or $bookAudit.Worksheets.Count -ne 7) {
+        throw 'Expected seven sheets ending with Forecast and DCF'
     }
     $bookAudit.RemovePersonalInformation = $true
     $bookAudit.Save() # Save native Excel calculation results before disposable in-memory tests.
@@ -38,9 +38,9 @@ try {
     }
     $assumptionAudit.Range('G5').ClearContents()
     $excelAudit.CalculateFullRebuild()
-    if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne 'unavailable') {
-        throw 'Missing valuation inputs produced an investment signal'
-    }
+    $assumptionAudit.Range('B17').ClearContents()
+    $excelAudit.CalculateFullRebuild()
+    if ($forecastAudit.Range('B43').Value2 -ne 'n.a.') { throw 'Missing premium produced a valuation' }
     if ($assumptionAudit.Range('B20').Value2 -ne 0.02) { throw 'Unexpected terminal growth' }
     $assumptionAudit.Range('B15').Value2 = 0.04
     $assumptionAudit.Range('B17').Value2 = 0.05
@@ -60,22 +60,12 @@ try {
     $forecastAudit.Range('B33').Value2 = 0.02
     $excelAudit.CalculateFullRebuild()
     if ($forecastAudit.Range('B36').Value2 -ne 'n.a.') { throw 'WACC guard failed' }
-    $bookAudit.Worksheets.Item('Summary').Range('B10').Value2 = 'Verified'
-    $assumptionAudit.Range('B22').Value2 = 100.0
-    foreach ($boundaryCase in @(@(115.0,'BUY'),@(114.99,'HOLD'),@(85.01,'HOLD'),@(85.0,'SELL'))) {
-        $forecastAudit.Range('B43').Value2 = [double]$boundaryCase[0]
-        $excelAudit.CalculateFullRebuild()
-        if ($bookAudit.Worksheets.Item('Summary').Range('B8').Value2 -ne $boundaryCase[1]) {
-            throw ('Recommendation boundary failed at ' + $boundaryCase[0])
-        }
-    }
     [pscustomobject]@{
         NativeRecalculation = 'passed'
         FormulaErrors = $formulaErrors.Count
         BalanceSheetReconciliation = 'passed'
         ForecastInputPropagation = 'passed'
-        MissingValuationSignal = 'unavailable'
-        RecommendationBoundaries = 'passed'
+        MissingInputGuard = 'passed'
         TerminalValueAndGrowthGuard = 'passed'
         ChartCount = $balanceAudit.ChartObjects().Count
     } | ConvertTo-Json
