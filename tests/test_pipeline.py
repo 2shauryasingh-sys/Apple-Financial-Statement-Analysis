@@ -7,10 +7,26 @@ from unittest.mock import patch
 import duckdb
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from filing import custom_facts
-from pipeline import build_database, observations, run, wacc_estimate
+from pipeline import forecast_tables, build_database, observations, run, wacc_estimate
 
 
 class PipelineTests(unittest.TestCase):
+    def test_cash_forecast_uses_opening_balance_and_keeps_investment_gap(self):
+        data = []
+        for year in range(2022, 2027):
+            amounts = dict(current_assets=100, cash=10, current_securities=10,
+                           current_liabilities=105, commercial_paper=3, current_debt=2,
+                           tax_expense=10, pretax_income=50, da=5, capex=8,
+                           revenue=100, cost_of_sales=30, research_development=10, selling_general_admin=10)
+            data.extend(dict(fiscal_year=year, metric=k, value=v) for k,v in amounts.items())
+        _, rows = forecast_tables(data)
+        first = {r['metric']:r['value'] for r in rows if r['fiscal_year']==2027}
+        self.assertEqual(first['operating_nwc'], -20)
+        self.assertEqual(first['change_operating_nwc'], 0)
+        self.assertEqual(first['after_tax_ebit'], 40)
+        self.assertEqual(first['ppe_purchases'], 8)
+        self.assertIsNone(first['fcff'])
+
     def test_debt_proxy_is_dated_and_wacc_requires_current_inputs(self):
         period = dict(end='2026-09-26', accn='0000320193-26-000026', source_url='10-K')
         rows = [dict(period_end=period['end'], metric=k, value=v) for k,v in

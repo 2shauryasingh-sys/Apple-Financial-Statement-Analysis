@@ -8,7 +8,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Preservation/setup | Complete | Original tag v1.0-manual-valuation and development branch preserved; Python 3.12.10 environment pinned. No main merge. |
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 357 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
-| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, complete capital-spending/NWC forecasts, reconcile financing dates. |
+| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, resolve intangible reinvestment, reconcile financing dates. |
 | Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Eight-sheet development model verified | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
@@ -25,6 +25,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - BUY at valuation gap >=15%; SELL <=-15%; HOLD between. Missing essential inputs mean unavailable.
 
 ## Validation
+
+- Five-year D&A, PPE purchases, operating current assets and liabilities, NWC, NWC change and after-tax EBIT matched in all 35 Excel/Python comparisons. All 22 tests and 64 refresh checks passed. Additional investment remains unresolved and all five FCFF cells are unavailable.
 
 - FY2026 debt proxy approved. Excel and Python agreed on the same price inputs, with 12.25% indicative WACC. All 21 automated tests and 64 refresh checks passed. Financing dates remain unresolved.
 

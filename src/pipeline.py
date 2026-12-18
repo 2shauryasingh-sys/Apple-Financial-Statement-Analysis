@@ -191,10 +191,29 @@ def forecast_tables(normalized):
             history.setdefault(row['fiscal_year'], {})[row['metric']] = row['value']
     components = ['revenue', 'cost_of_sales', 'research_development',
                   'selling_general_admin', 'other_income', 'tax_expense']
+    history = {year: history[year] for year in sorted(history)[-5:]}
+    for h in history.values():
+        h['operating_current_assets'] = h['current_assets'] - h['cash'] - h['current_securities']
+        h['operating_current_liabilities'] = h['current_liabilities'] - h['commercial_paper'] - h['current_debt']
+    components.extend(['da', 'capex', 'operating_current_assets', 'operating_current_liabilities'])
     forecast, assumptions = forecast_components(history, components)
+    latest = history[max(history)]
+    opening = latest['operating_current_assets'] - latest['operating_current_liabilities']
+    rate = latest['tax_expense'] / latest['pretax_income'] if latest['pretax_income'] > 0 else None
     rows = []
     for year, values in forecast.items():
-        for metric, value in income_subtotals(values).items():
+        values = income_subtotals(values)
+        assets, liabilities = values['operating_current_assets'], values['operating_current_liabilities']
+        nwc = assets - liabilities if None not in (assets, liabilities) else None
+        values['operating_nwc'] = nwc
+        values['change_operating_nwc'] = nwc - opening if None not in (nwc, opening) else None
+        opening = nwc
+        ebit = values['operating_income']
+        values['after_tax_ebit'] = ebit * (1 - rate) if None not in (ebit, rate) else None
+        values['ppe_purchases'] = values.pop('capex')
+        rows.append(dict(scenario='base', fiscal_year=year, metric='fcff', value=None,
+                         status='unavailable: investment outside PPE and operating NWC unresolved'))
+        for metric, value in values.items():
             rows.append({'scenario': 'base', 'fiscal_year': year, 'metric': metric, 'value': value,
                          'status': 'available' if value is not None else 'unavailable: dependent on unsupported growth input'})
     assumptions = [dict(scenario='base', **a) for a in assumptions]
@@ -205,9 +224,6 @@ def forecast_tables(normalized):
                             source=FIXED_NOTES['source'],
                             status='fixed issue proxy dated ' + FIXED_NOTES['pricing_date']))
     year = max(history)
-    latest = history[year]
-    pretax = latest['pretax_income']
-    rate = latest['tax_expense'] / pretax if pretax > 0 else None
     assumptions.append(dict(scenario='base', metric='operating_tax_rate', value=rate,
                             source=f'FY{year} tax expense / pretax income',
                             status='approved for FCFF and WACC' if rate is not None else 'unavailable'))
@@ -332,7 +348,7 @@ def run(config, offline=False, force=False, root=ROOT):
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
                  'indicative_wacc':wacc,
                  'valuation_status':'unavailable: financing dates and capital-spending coverage unresolved',
-                 'forecast_status':'component growth with reconciled subtotals; sign-changing other income unavailable',
+                 'forecast_status':'PPE and working capital forecast; other investment and sign-changing other income unresolved',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))

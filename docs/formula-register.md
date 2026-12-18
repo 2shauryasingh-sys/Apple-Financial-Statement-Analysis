@@ -91,6 +91,14 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Five-year operating cash flow drivers, 2026-12-17
+
+The FY2027-2031 model uses the mean of four annual growth rates from FY2022-2026 for D&A (5.01%), PPE purchases (-1.44%), operating current assets (8.26%) and operating current liabilities (4.93%). The last two exclude cash, current securities and financing balances under the approved NWC definition. Subtract liabilities from assets, then subtract prior-year NWC to determine the cash investment. Rising NWC uses cash even while its balance remains negative.
+
+The approved component method uses formula sheet pp. 1 and 4 and the course forecast example. Forecast and DCF B46:F51 links Cash Flows rows 14-15 and Balance Sheet rows 5, 6, 11, 22, 23 and 24. Assumptions B150:E153 computes year-over-year changes and F150:F153 their means. Forecast and DCF B54:F57 grows each component from the preceding year. Row 58 calculates NWC. Row 23 measures its change, starting from F51. Row 59 calculates EBIT after tax under p. 3. Row 21 links D&A. Row 22 requires PPE purchases plus investment outside PPE and NWC from row 60. Row 24 requires every component before computing FCFF. Missing investment remains unavailable.
+
+Apple's FY2026 Note 6 reports $4.9 billion of intangible amortization and $20.278 billion of noncurrent intangibles, up from $11.093 billion on the comparative basis. The cash-flow statement does not isolate matching intangible purchases. Current licensed assets already enter operating NWC. The amortization schedule for existing assets excludes future additions. Treating PPE purchases as all investment while adding back full D&A could overstate cash available to investors.
+
 ## Approved debt market value, 2026-12-17
 
 For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. Keep the $80.111 billion reported borrowing balance separate for the equity bridge. Apple FY2026 10-K Note 10 and balance sheet supply Assumptions B28 and Balance Sheet F22. Assumptions B27 adds the two in USD millions. Forecast and DCF B31 links B27. B33 applies formula sheet p. 5 market weights to B29 and after-tax debt cost using B30 and B31. Short maturity supports the approved commercial paper approximation. B41 remains linked to reported borrowing. Mixed observation dates limit interpretation.
