@@ -60,6 +60,7 @@ try {
     $forecastAudit.Range('B33').Value2 = 0.02
     $excelAudit.CalculateFullRebuild()
     if ($forecastAudit.Range('B36').Value2 -ne 'n.a.') { throw 'WACC guard failed' }
+    $bookAudit.Worksheets.Item('Summary').Range('B10').Value2 = 'Verified'
     $assumptionAudit.Range('B22').Value2 = 100.0
     foreach ($boundaryCase in @(@(115.0,'BUY'),@(114.99,'HOLD'),@(85.01,'HOLD'),@(85.0,'SELL'))) {
         $forecastAudit.Range('B43').Value2 = [double]$boundaryCase[0]

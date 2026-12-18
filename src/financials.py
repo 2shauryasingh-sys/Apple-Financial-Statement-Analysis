@@ -33,6 +33,7 @@ TAGS = {
     'retained_earnings': ['RetainedEarningsAccumulatedDeficit'],
     'accumulated_oci': ['AccumulatedOtherComprehensiveIncomeLossNetOfTax'],
     'shares': ['CommonStockSharesOutstanding'],
+    'ppe_depreciation': ['Depreciation'],
     'da': ['DepreciationDepletionAndAmortization'], 'sbc': ['ShareBasedCompensation'],
     'operating_cash_flow': ['NetCashProvidedByUsedInOperatingActivities'],
     'investing_cash_flow': ['NetCashProvidedByUsedInInvestingActivities'],

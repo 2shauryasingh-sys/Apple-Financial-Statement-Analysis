@@ -91,6 +91,10 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Approved FCFF implementation, 2026-12-17
+
+The approved FCFF model adds back PPE depreciation only and subtracts PPE purchases and the increase in operating NWC. It assumes reinvestment outside PPE and working capital offsets the remaining D&A. Current license balances stay in NWC. This approximation can overstate cash flow if investment exceeds the assumed offset. This supersedes the provisional D&A and additional investment entries below. Cash Flows B20:F20 holds annual us-gaap:Depreciation from the PPE notes. Forecast and DCF row 47 links those values. Assumptions B150:F150 computes growth and its mean of 0.120678%. Forecast and DCF rows 54 and 55 feed rows 21 and 22. Row 24 = row 59 + row 21 − row 22 − row 23 (formula sheet p. 3). No separate amortization adjustment enters row 60. Rows 35–43 provide an indicative DCF. Summary B10 records the pending financing and securities review before B8 can display a released signal.
+
 ## Five-year operating cash flow drivers, 2026-12-17
 
 The FY2027-2031 model uses the mean of four annual growth rates from FY2022-2026 for D&A (5.01%), PPE purchases (-1.44%), operating current assets (8.26%) and operating current liabilities (4.93%). The last two exclude cash, current securities and financing balances under the approved NWC definition. Subtract liabilities from assets, then subtract prior-year NWC to determine the cash investment. Rising NWC uses cash even while its balance remains negative.

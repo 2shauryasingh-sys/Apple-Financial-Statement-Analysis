@@ -12,6 +12,8 @@ Use the arithmetic mean of all complete calendar years of S&P 500 total returns 
 
 For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. Keep the $80.111 billion reported borrowing balance separate for the equity bridge.
 
+The approved FCFF model adds back PPE depreciation only and subtracts PPE purchases and the increase in operating NWC. It assumes reinvestment outside PPE and working capital offsets the remaining D&A. Current license balances stay in NWC. This approximation can overstate cash flow if investment exceeds the assumed offset. The user will write the investment conclusion. Wait for their wording before adding it to README.md.
+
 ### Approved decisions — 2026-12-07
 
 The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:

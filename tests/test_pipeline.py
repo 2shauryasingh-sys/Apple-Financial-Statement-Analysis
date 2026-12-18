@@ -26,6 +26,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(first['after_tax_ebit'], 40)
         self.assertEqual(first['ppe_purchases'], 8)
         self.assertIsNone(first['fcff'])
+        data.extend(dict(fiscal_year=y, metric='ppe_depreciation', value=3) for y in range(2022,2027))
+        _, rows = forecast_tables(data)
+        self.assertEqual([r['value'] for r in rows if r['metric']=='fcff'], [35]*5)
 
     def test_debt_proxy_is_dated_and_wacc_requires_current_inputs(self):
         period = dict(end='2026-09-26', accn='0000320193-26-000026', source_url='10-K')

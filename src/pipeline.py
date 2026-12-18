@@ -18,7 +18,7 @@ import duckdb
 
 from filing import retrieve_filing, custom_facts
 from market import market_inputs, historical_erp
-from valuation import forecast_components, income_subtotals, cost_of_capital
+from valuation import forecast_components, income_subtotals, cost_of_capital, fcff, discounted_value
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
 FIXED_NOTES = json.loads(Path(__file__).with_name('fixed_notes.json').read_text())
@@ -195,7 +195,7 @@ def forecast_tables(normalized):
     for h in history.values():
         h['operating_current_assets'] = h['current_assets'] - h['cash'] - h['current_securities']
         h['operating_current_liabilities'] = h['current_liabilities'] - h['commercial_paper'] - h['current_debt']
-    components.extend(['da', 'capex', 'operating_current_assets', 'operating_current_liabilities'])
+    components.extend(['ppe_depreciation', 'capex', 'operating_current_assets', 'operating_current_liabilities'])
     forecast, assumptions = forecast_components(history, components)
     latest = history[max(history)]
     opening = latest['operating_current_assets'] - latest['operating_current_liabilities']
@@ -207,12 +207,11 @@ def forecast_tables(normalized):
         nwc = assets - liabilities if None not in (assets, liabilities) else None
         values['operating_nwc'] = nwc
         values['change_operating_nwc'] = nwc - opening if None not in (nwc, opening) else None
-        opening = nwc
         ebit = values['operating_income']
         values['after_tax_ebit'] = ebit * (1 - rate) if None not in (ebit, rate) else None
         values['ppe_purchases'] = values.pop('capex')
-        rows.append(dict(scenario='base', fiscal_year=year, metric='fcff', value=None,
-                         status='unavailable: investment outside PPE and operating NWC unresolved'))
+        values['fcff'] = fcff(ebit, rate, values['ppe_depreciation'], values['ppe_purchases'], nwc, opening)
+        opening = nwc
         for metric, value in values.items():
             rows.append({'scenario': 'base', 'fiscal_year': year, 'metric': metric, 'value': value,
                          'status': 'available' if value is not None else 'unavailable: dependent on unsupported growth input'})
@@ -318,6 +317,16 @@ def run(config, offline=False, force=False, root=ROOT):
         returns, erp = historical_erp(raw_dir, offline, config.get('timeout_seconds', 30))
         market_rows.append(erp)
         wacc = wacc_estimate(normalized, assumptions, market_rows, periods[-1])
+        indicative = None
+        if wacc is not None:
+            last = {r['metric']:r['value'] for r in normalized if r['period_end']==periods[-1]['end']}
+            flows = [r['value'] for r in forecasts if r['metric']=='fcff']
+            if len(flows)==5:
+                indicative = discounted_value(flows, wacc, TERMINAL_GROWTH, last['cash'],
+                    last['current_securities'] + last['noncurrent_securities'],
+                    last['commercial_paper'] + last['current_debt'] + last['noncurrent_debt'], last['shares'])
+                indicative['status'] = ('indicative only: financing dates and securities review pending'
+                                        if indicative['intrinsic_value'] is not None else indicative['status'])
         market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
         input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, returns, TERMINAL_GROWTH, FIXED_NOTES],sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
@@ -347,8 +356,9 @@ def run(config, offline=False, force=False, root=ROOT):
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
                  'indicative_wacc':wacc,
-                 'valuation_status':'unavailable: financing dates and capital-spending coverage unresolved',
-                 'forecast_status':'PPE and working capital forecast; other investment and sign-changing other income unresolved',
+                 'indicative_dcf':indicative,
+                 'valuation_status':'unavailable for release: financing dates and securities review pending',
+                 'forecast_status':'PPE depreciation only; sign-changing other income unavailable',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))
