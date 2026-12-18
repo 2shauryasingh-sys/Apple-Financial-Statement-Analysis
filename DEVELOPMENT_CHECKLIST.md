@@ -26,6 +26,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Simplified Assumptions to 52 rows. Verified all retained numeric results against the previous workbook after native Excel refresh. The 98 annual returns remain available in DuckDB and CSV.
+
 - December 18 workbook revision removes Summary and worksheet commentary. The investment summary is in README.md. The author will supply the conclusion.
 
 - Approved depreciation-only FCFF implemented. All 25 forecast and five DCF comparisons matched at the workbook inputs. Native Excel checks, 22 Python tests and 64 source checks passed. Earlier missing-FCFF entries are superseded. Await the user’s conclusion for README.md.

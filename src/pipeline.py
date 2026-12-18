@@ -375,7 +375,7 @@ def run(config, offline=False, force=False, root=ROOT):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--update-erp', action='store_true', help='Update the Excel annual return table from verified history')
+    parser.add_argument('--update-erp', action='store_true', help='Update the Excel premium and sample period from verified history')
     parser.add_argument('--offline',action='store_true')
     parser.add_argument('--force',action='store_true')
     parser.add_argument('--config',type=Path,default=ROOT/'config.local.json')
