@@ -151,3 +151,7 @@ Workbook: models/Apple_Investment_Analysis.xlsx. These locations supersede the e
 | Asset chart correction | Balance Sheet H4:I9; I5:I9 link to reported asset controls B35:F35; chart binds I5:I9 |
 
 Validation: all eight sheets rendered and visually inspected. Native Excel recalculation found zero formula errors. Accounting equation, editable revenue assumption propagation and missing-input recommendation behavior passed. Independently compared 25 ratio cells and 55 forecast cells with Python, including unavailable results; all agreed. Test override was not saved. Full equity roll-forward, detailed cash-flow reconstruction, valuation source completion and final thesis remain unfinished and are labeled accordingly.
+
+## Workbook review scenarios
+
+README comparisons only. F39 varies the CAPM premium to 4.5% as supplied for review and repeats the approved DCF. The cost comparison holds cost of sales, R&D and SG&A at their respective FY2026 amounts divided by FY2026 revenue, multiplied by each forecast year's revenue. Other inputs are unchanged. These illustrative cases have no active workbook cells. Assumptions C9 retains the same sign check as B9, D9 and E9. Zero growth in G9 would retain the last observed amount and requires a decision before adoption.

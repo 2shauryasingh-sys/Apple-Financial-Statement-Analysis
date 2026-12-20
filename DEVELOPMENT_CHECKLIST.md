@@ -26,6 +26,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Restored Assumptions C9 and corrected D15, D18 and D28 date formats. Excel checks passed. Confirmed depreciation, R&D and intangibles against filings. Reproduced the hypothetical 4.5% ERP and fixed cost-share cases in README. No change to approved valuation inputs.
+
 - Simplified Assumptions to 52 rows. Verified all retained numeric results against the previous workbook after native Excel refresh. The 98 annual returns remain available in DuckDB and CSV.
 
 - December 18 workbook revision removes Summary and worksheet commentary. The investment summary is in README.md. The author will supply the conclusion.

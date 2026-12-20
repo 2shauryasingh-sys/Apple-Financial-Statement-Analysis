@@ -8,7 +8,7 @@ The [academic reference review](docs/academic-reference-review.md) explains the 
 
 The seven-sheet Excel model ends with Forecast and DCF. The December 16, 2026 snapshot estimates $106.40 per share against an observed $326.57, a gap of −67.42%. This preliminary comparison uses fiscal year-end balances and later market observations. Financing changes and securities eligibility remain under review.
 
-Net margin measures profit per sales dollar. Asset turnover measures sales per dollar of average assets. Buybacks can raise ROE by reducing the equity base. The current ratio compares short-term assets and obligations. Borrowing to equity includes interest-bearing debt only.
+Net margin measures profit per sales dollar. Asset turnover measures sales per dollar of average assets. FY2026 ROE was 142.3%, down from 171.4% in FY2025. Buybacks reduce equity relative to what it would otherwise be, magnifying ROE. Actual year-end equity rose from $73.733 billion to $112.093 billion, so ROE alone cannot establish operating strength. The current ratio compares short-term assets and obligations. Borrowing to equity includes interest-bearing debt only.
 
 ## Model and data
 
@@ -46,9 +46,24 @@ Apple's FY2026 Note 6 reports $4.9 billion of intangible amortization and $20.27
 
 The December 16 workbook snapshot discounts these cash flows to $544.26 billion. Discounted terminal value adds $945.10 billion at 2% growth. The provisional bridge adds $36.305 billion of cash and $100.630 billion of securities and deducts $80.111 billion of borrowing. Dividing by 14.532259 billion shares gives an indicative $106.40 per share. Financing after year-end and the treatment of securities remain under review. The pipeline uses its own dated quote and can differ slightly from this snapshot.
 
+## What drives the valuation gap?
+
+The following checks use the December 16 snapshot and change only the specified inputs. The 4.5% premium is a hypothetical test supplied for review. It has no verified observation date.
+
+| Operating cost forecast | Historical premium, 12.25% WACC | Hypothetical premium, 9.58% WACC |
+|---|---:|---:|
+| Independent historical growth | $106.40 | $143.31 |
+| Cost of sales, R&D and SG&A held at FY2026 percentages of sales | $104.05 | $140.10 |
+
+The lower discount rate raises the present value of future cash flows. The cost changes pull in opposite directions. Under independent growth, gross margin rises from 48.8% to 55.0% by FY2031, while R&D rises from 9.6% to 15.2% of sales. Holding those expenses at FY2026 shares removes both effects. These tests leave the approved forecast intact.
+
+[Apple's FY2026 filing](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) attributes the 32% R&D increase to infrastructure, including AI, and headcount costs. Note 6 shows $20.278 billion of noncurrent intangible assets compared with $11.093 billion for FY2025 on the same presentation. The noncurrent balance does not feed FCFF directly. The separate PPE depreciation amounts in [FY2024 Note 5](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) and FY2026 Note 5 are rounded to tenths of a billion dollars.
+
+Other income changed sign three times. The model leaves forecast pretax and net income unavailable because percentage growth across those changes is unsuitable. Operating income remains available for FCFF. Setting the growth override to 0% would hold annual other income at $1.174 billion. A zero-dollar forecast would make a different assumption.
+
 ## Indicative WACC
 
-For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. Keep the $80.111 billion reported borrowing balance separate for the equity bridge. See [Apple's FY2026 balance sheet and Note 10](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm). The workbook's December 16 price of $326.57 and fiscal year-end shares give equity of $4,745.8 billion. Weighting the 12.3658% equity cost and after-tax borrowing cost by market value gives 12.2537%. This combines September balances, November bond yields and December market inputs. Subsequent financing and cash use require reconciliation before a current recommendation. The pipeline uses the price from each refresh and withholds this estimate for a different filing.
+For FY2026 WACC, use $64.0 billion of notes at fair value plus $1.997 billion of short-term commercial paper at carrying value as a market-value proxy. The $65.997 billion estimate applies to September 26, 2026 only. The equity bridge deducts $80.111 billion of reported borrowing as a proxy for the debt obligation. Using $65.997 billion there instead would raise the estimate by $0.97 per share, holding WACC and cash flows fixed. See [Apple's FY2026 balance sheet and Note 10](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm). The workbook's December 16 price of $326.57 and fiscal year-end shares give equity of $4,745.8 billion. Weighting the 12.3658% equity cost and after-tax borrowing cost by market value gives 12.2537%. This combines September balances, November bond yields and December market inputs. Subsequent financing and cash use require reconciliation before a current recommendation. The pipeline uses the price from each refresh and withholds this estimate for a different filing.
 
 ## Workbook sources
 

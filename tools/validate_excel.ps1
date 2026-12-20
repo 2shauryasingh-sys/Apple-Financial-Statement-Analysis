@@ -24,6 +24,15 @@ try {
     if ($bookAudit.Worksheets.Item($bookAudit.Worksheets.Count).Name -ne 'Forecast and DCF' -or $bookAudit.Worksheets.Count -ne 7) {
         throw 'Expected seven sheets ending with Forecast and DCF'
     }
+    $inputs = $bookAudit.Worksheets.Item('Assumptions')
+    foreach ($cell in $inputs.Range('B9:E9').Cells) {
+        if (!$cell.HasFormula) { throw "Missing growth formula at $($cell.Address())" }
+    }
+    foreach ($row in 15,18,28) {
+        if ($inputs.Cells.Item($row,4).Text -notmatch '^[0-9]{4}-[0-9]{2}-[0-9]{2}$') {
+            throw "Invalid displayed date at D$row"
+        }
+    }
     $bookAudit.RemovePersonalInformation = $true
     $bookAudit.Save() # Save native Excel calculation results before disposable in-memory tests.
     $assumptionAudit = $bookAudit.Worksheets.Item('Assumptions')
