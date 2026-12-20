@@ -65,3 +65,9 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - Approved 5.05% borrowing proxy implemented in Excel and the pipeline. Five fixed issues checked against the SEC pricing sheet. DuckDB and Excel agreed. Controlled WACC checks passed in Python and Excel with one tax adjustment. All 17 tests and 64 refresh checks passed. See docs/valuation-input-review.md.
 - Other financial input gaps in that review remain unresolved; no invented values.
 - Original baseline 20cea119a63fb5bad17b0315a8da68f76f897a1d. Completed milestones pushed: b27fd47 instructions; 843fbbe audit; fa26c0a environment; b14332f academic review; 410b089 pipeline/calculations; 3ee0aea development workbook.
+
+## Editorial and decision history
+
+- The project owner delegated terminal growth selection and approved the 15% thresholds, cost and tax assumptions, debt proxies and reinvestment treatment. The preliminary SELL label applies the numerical rule to the December 16 snapshot. The final author conclusion and financing review remain pending.
+- Power BI Desktop did not expose a targetable window. Queries and measures are prepared, with engine checks still outstanding. See [Power BI setup](powerbi/README.md).
+- The README retains a short authorship disclosure. Version 1 moved to docs/v1-readme.md. The price-implied growth calculation reproduced $326.57 at 7.00415% without changing the workbook.

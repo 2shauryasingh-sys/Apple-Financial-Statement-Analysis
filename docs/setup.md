@@ -23,7 +23,7 @@ The source-verification tool additionally expects official SEC company facts sav
 
 Windows sandbox permissions and operating-system permissions are separate. Network, Git metadata writes, and scheduled-task registration may require scoped execution approval in the development assistant. Ordinary project files and the virtual environment stay local.
 
-The original workbook and README remain at the repository root and in Git history, tagged `v1.0-manual-valuation`. No duplicate archive copy is needed. Work proceeds on `v2-automated-valuation`; merging to `main` requires explicit review and approval.
+The [original README](v1-readme.md) is archived under docs. The original project is tagged `v1.0-manual-valuation`. Work proceeds on `v2-automated-valuation`; merging to `main` requires explicit review and approval.
 
 ## Local pipeline
 
@@ -32,3 +32,9 @@ Run `.\.venv\Scripts\python.exe src/pipeline.py` from the repository root. The p
 Outputs live under ignored `data/processed/runs/`; `current.json` points to the latest completed run. Each run contains a local DuckDB database and CSV exports for statements, ratios, source filings, checks, forecast assumptions, component forecasts and actual assets. A failed refresh retains the previous completed pointer. `historical_assets` is a database view restricted to the reported assets metric, correcting the example's revenue/asset labeling error at the data layer. The final Power BI visual is still pending.
 
 Forecasts use the available consecutive historical years and arithmetic mean annual component growth. Missing, zero or sign-changing history is not extrapolated. Subtotals propagate missing components. DCF calculation functions exist, but no current valuation is released while required inputs and capital-spending coverage remain unresolved. Run `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` to validate calculation behavior.
+
+## Refresh details
+
+Run `.venv\Scripts\python.exe src/pipeline.py` to retrieve the latest data. The current run's DuckDB database retains earlier beta readings. Cached reads preserve their original timestamps. If Yahoo changes its page or the field is ambiguous, the pipeline flags the failed refresh and retains the previous observation with its age status. To query on Windows without local time-zone packages, use `SELECT retrieved_at AT TIME ZONE 'UTC' AS observed_utc, beta, basis, source_url FROM beta_history ORDER BY retrieved_at`. Excel remains a dated snapshot until refreshed separately.
+
+Run `.venv\Scripts\python.exe src/pipeline.py --update-erp` with Excel closed. Online runs check for the next completed year when due. The Excel option updates the full-precision premium in Assumptions B17 and its date range in D17. The annual observations stay in DuckDB and annual_returns.csv. Other workbook inputs retain their snapshot dates. DuckDB stores annual_returns and market_data. A delayed publication leaves the prior estimate marked stale in the pipeline and prevents the Excel update. No scheduled job has been registered.

@@ -165,3 +165,9 @@ Validation: all eight sheets rendered and visually inspected. Native Excel recal
 ## Workbook review scenarios
 
 README comparisons only. F39 varies the CAPM premium to 4.5% as supplied for review and repeats the approved DCF. The cost comparison holds cost of sales, R&D and SG&A at their respective FY2026 amounts divided by FY2026 revenue, multiplied by each forecast year's revenue. Other inputs are unchanged. These illustrative cases have no active workbook cells. Assumptions C9 retains the same sign check as B9, D9 and E9. Zero growth in G9 would retain the last observed amount and requires a decision before adoption.
+
+## Price-implied terminal growth
+
+The README rearranges the growing perpetuity on formula sheet p. 1. Hold the five cash flows, WACC and bridge fixed. Required enterprise value equals price times shares less cash and securities plus borrowing. Subtract the present value of explicit cash flows, then multiply by (1 + WACC)^5 to obtain the required terminal value T at the end of FY2031. Solving T = FCFF5 (1 + g) / (WACC - g) gives g = (T x WACC - FCFF5) / (T + FCFF5).
+
+Inputs are Assumptions B22:B23 and Forecast and DCF B33, B35, B39:B41 and F24. T is $6,547,466 million. The resulting 7.00415% reproduces $326.57 per share and stays below WACC. Assumptions B20 remains 2%. Annualized nominal GDP growth uses (30,861.292 / 10,250.952)^(1/25) - 1 = 4.51% from [BEA annual GDP via FRED](https://fred.stlouisfed.org/data/GDPA), following the compound growth formula on p. 4.
