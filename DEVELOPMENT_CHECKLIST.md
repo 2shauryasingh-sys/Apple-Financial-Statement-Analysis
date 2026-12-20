@@ -8,7 +8,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Preservation/setup | Complete | Original tag v1.0-manual-valuation and development branch preserved; Python 3.12.10 environment pinned. No main merge. |
 | SEC/DuckDB | Implemented and tested | 24,632 raw and 362 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
 | Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
-| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Resolve sign-changing other income, review the approved reinvestment approximation, reconcile financing dates. |
+| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Review the approved reinvestment approximation, reconcile financing dates. |
 | Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Seven-sheet model ending in Forecast and DCF | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
 | Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
@@ -25,6 +25,9 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - BUY at valuation gap >=15%; SELL <=-15%; HOLD between. Missing essential inputs mean unavailable.
 
 ## Validation
+
+- December 2026 update uses 4.62% implied ERP and 0% other-income growth. Verified 20 Excel/Python forecast outputs and the same-price DCF. All 22 tests and native Excel checks passed. Refresh the dated implied premium before the next month.
+
 
 - Restored Assumptions C9 and corrected D15, D18 and D28 date formats. Excel checks passed. Confirmed depreciation, R&D and intangibles against filings. Reproduced the hypothetical 4.5% ERP and fixed cost-share cases in README. No change to approved valuation inputs.
 

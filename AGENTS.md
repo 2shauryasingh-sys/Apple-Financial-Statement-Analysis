@@ -16,6 +16,10 @@ The approved FCFF model adds back PPE depreciation only and subtracts PPE purcha
 
 The December 18 workbook instructions supersede all earlier requirements for a Summary or investment analysis worksheet. Keep seven sheets ending in Forecast and DCF. Keep commentary, notes, citations, and the investment summary in README.md. Preserve native gridlines, AutoFit, dates, units and financial labels. The user supplies the conclusion.
 
+### December 2026 forecast revision
+
+The December 2026 snapshot uses [NYU Stern's December 1 implied ERP](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm) of 4.62%, the first published trailing 12-month estimate with adjusted payout. This is an externally estimated input. Its original Treasury rate was 4.96%. The model uses the December 15 Treasury observation of 4.84% with that monthly premium and a beta of 1.07. Cost of equity is 4.84% + 1.07 × 4.62% = 9.7834%. The rate dates differ. Recheck the published monthly estimate before using another month. The pipeline withholds WACC for quotes outside December 2026. The annual historical series remains a comparison. Keep the historical figure in B17 and active implied premium in G17. Other income changed sign three times. The 0% growth override holds other income at FY2026's $1.174 billion annually. Forecast net income rises from $138.08 billion to $152.13 billion across FY2027–31. The override does not affect EBIT or FCFF.
+
 ### Approved decisions — 2026-12-07
 
 The user explicitly approved the three documented methodology decisions. These approvals resolve the corresponding gaps below and in the earlier review:

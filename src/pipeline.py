@@ -30,6 +30,9 @@ def borrowing_cost():
     return sum(v * n['yield_pct'] / 100 for v, n in zip(values, notes)) / sum(values)
 
 
+IMPLIED_ERP = 0.0462
+ERP_DATE = '2026-12-01'
+ERP_SOURCE = 'https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm'
 TERMINAL_GROWTH = 0.02  # Nominal FCFF keeps pace with the long-run PCE inflation objective.
 ROOT = Path(__file__).resolve().parents[1]
 URLS = {
@@ -190,7 +193,7 @@ def forecast_tables(normalized):
         if not row['metric'].startswith('opening_'):
             history.setdefault(row['fiscal_year'], {})[row['metric']] = row['value']
     components = ['revenue', 'cost_of_sales', 'research_development',
-                  'selling_general_admin', 'other_income', 'tax_expense']
+                  'selling_general_admin', 'tax_expense']
     history = {year: history[year] for year in sorted(history)[-5:]}
     for h in history.values():
         h['operating_current_assets'] = h['current_assets'] - h['cash'] - h['current_securities']
@@ -198,10 +201,14 @@ def forecast_tables(normalized):
     components.extend(['ppe_depreciation', 'capex', 'operating_current_assets', 'operating_current_liabilities'])
     forecast, assumptions = forecast_components(history, components)
     latest = history[max(history)]
+    assumptions.append(dict(metric='other_income', value=0.0,
+                            source='Zero growth from latest reported annual other income',
+                            status='override' if latest.get('other_income') is not None else 'unavailable'))
     opening = latest['operating_current_assets'] - latest['operating_current_liabilities']
     rate = latest['tax_expense'] / latest['pretax_income'] if latest['pretax_income'] > 0 else None
     rows = []
     for year, values in forecast.items():
+        values['other_income'] = latest.get('other_income')
         values = income_subtotals(values)
         assets, liabilities = values['operating_current_assets'], values['operating_current_liabilities']
         nwc = assets - liabilities if None not in (assets, liabilities) else None
@@ -242,7 +249,7 @@ def wacc_estimate(normalized, assumptions, market, period):
     if not inputs.get('market_price'):
         return None
     wacc = cost_of_capital(inputs.get('risk_free_rate'), inputs.get('beta'),
-                           inputs.get('equity_risk_premium'), rates['debt_yield'],
+                           inputs.get('implied_erp'), rates['debt_yield'],
                            rates['operating_tax_rate'], balances['shares'] * inputs['market_price'], debt)
     if wacc is not None:
         assumptions.append(dict(scenario='base', metric='indicative_wacc', value=wacc,
@@ -316,6 +323,13 @@ def run(config, offline=False, force=False, root=ROOT):
         market_rows = market_inputs(config,raw_dir,offline)
         returns, erp = historical_erp(raw_dir, offline, config.get('timeout_seconds', 30))
         market_rows.append(erp)
+        quote = next(r for r in market_rows if r['metric'] == 'market_price')
+        quote_date = (quote['observed_at'] or '')[:10]
+        current = ERP_DATE <= quote_date and quote_date[:7] == ERP_DATE[:7]
+        market_rows.append(dict(metric='implied_erp', value=IMPLIED_ERP, unit='decimal annual rate',
+                                observed_at=ERP_DATE+'T00:00:00+00:00', retrieved_at=None,
+                                source_url=ERP_SOURCE, status='available' if current else 'requires monthly review',
+                                refresh_status='published monthly input, trailing 12 months adjusted payout'))
         wacc = wacc_estimate(normalized, assumptions, market_rows, periods[-1])
         indicative = None
         if wacc is not None:
@@ -358,7 +372,7 @@ def run(config, offline=False, force=False, root=ROOT):
                  'indicative_wacc':wacc,
                  'indicative_dcf':indicative,
                  'valuation_status':'unavailable for release: financing dates and securities review pending',
-                 'forecast_status':'PPE depreciation only; sign-changing other income unavailable',
+                 'forecast_status':'PPE depreciation only; other income held flat at latest annual amount',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))

@@ -1,5 +1,7 @@
 # Remaining valuation inputs
 
+The December 2026 snapshot uses [NYU Stern's December 1 implied ERP](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm) of 4.62%, the first published trailing 12-month estimate with adjusted payout. This is an externally estimated input. Its original Treasury rate was 4.96%. The model uses the December 15 Treasury observation of 4.84% with that monthly premium and a beta of 1.07. Cost of equity is 4.84% + 1.07 × 4.62% = 9.7834%. The rate dates differ. Recheck the published monthly estimate before using another month. The pipeline withholds WACC for quotes outside December 2026. The annual historical series remains a comparison.
+
 Review updated 2026-12-17. The three core methodology decisions and +/-15% recommendation rule are approved. The fixed-note borrowing-cost proxy is approved.
 
 | Input | Evidence and disposition |
@@ -7,7 +9,7 @@ Review updated 2026-12-17. The three core methodology decisions and +/-15% recom
 | Observed AAPL price | Automated Yahoo chart retrieval succeeded; value, exact observation time, retrieval time, currency and source URL are stored in market_data. Latest verified run is local. No analyst price target is substituted for intrinsic value. |
 | Risk-free rate | Automated FRED DGS10 retrieval succeeded; quoted percent is divided by 100 once. Only completed dated observations are used. This is the observed 10-year Treasury benchmark, without a default-spread adjustment. |
 | Beta | Approved Yahoo Finance five-year monthly beta of 1.07, retrieved December 16, 2026 ET. Historical tracking starts at retrieval. |
-| Equity risk premium | Approved historical estimate of 7.03347% for 1928-2025. Use the arithmetic mean of all complete calendar years of S&P 500 total returns including dividends less matching annual US ten-year Treasury bond returns, beginning in 1928. Update annually. Never replace historical bond returns with the current Treasury yield. |
+| Equity risk premium | Historical comparison of 7.03347% for 1928-2025. Use the arithmetic mean of all complete calendar years of S&P 500 total returns including dividends less matching annual US ten-year Treasury bond returns, beginning in 1928. Update annually. Never replace historical bond returns with the current Treasury yield. |
 | Cost of debt | The annual debt note supplies a rate range, not aggregate YTM. No midpoint, arbitrary spread, or CP-only rate is used. The approved issue proxy is calculated below. |
 | Terminal growth | 2% nominal after year five. See rationale below. |
 | Operating tax | Use the approved latest annual effective tax rate for FCFF and the WACC tax adjustment at full precision. FY2026 tax expense of $27,062 million divided by pretax income of $159,237 million gives 16.9948% displayed. Future effective rates may differ. |

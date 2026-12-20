@@ -30,13 +30,19 @@ class PipelineTests(unittest.TestCase):
         _, rows = forecast_tables(data)
         self.assertEqual([r['value'] for r in rows if r['metric']=='fcff'], [35]*5)
 
+        data.extend(dict(fiscal_year=y, metric='other_income', value=v)
+                    for y,v in zip(range(2022,2027), [-334,-565,269,-321,1174]))
+        _, rows = forecast_tables(data)
+        self.assertEqual([r['value'] for r in rows if r['metric']=='net_income'], [1214]*5)
+        self.assertEqual([r['value'] for r in rows if r['metric']=='fcff'], [35]*5)
+
     def test_debt_proxy_is_dated_and_wacc_requires_current_inputs(self):
         period = dict(end='2026-09-26', accn='0000320193-26-000026', source_url='10-K')
         rows = [dict(period_end=period['end'], metric=k, value=v) for k,v in
                 [('commercial_paper',1997000000), ('shares',1000000000)]]
         rates = [dict(metric='debt_yield', value=.05), dict(metric='operating_tax_rate', value=.2)]
         market = [dict(metric=k,value=v,status='available') for k,v in
-                  [('market_price',65.997), ('risk_free_rate',.04), ('beta',1), ('equity_risk_premium',.06)]]
+                  [('market_price',65.997), ('risk_free_rate',.04), ('beta',1), ('implied_erp',.06)]]
         self.assertAlmostEqual(wacc_estimate(rows, rates, market, period), .07)
         self.assertIsNone(wacc_estimate(rows, [], market, dict(period, end='2027-09-25')))
         market[1]['status'] = 'stale'

@@ -39,6 +39,12 @@ try {
     $forecastAudit = $bookAudit.Worksheets.Item('Forecast and DCF')
     $debtRate = [double]$assumptionAudit.Range('B18').Value2
     if ([math]::Abs($debtRate - 0.050521580833702915) -gt 1e-12) { throw 'Debt yield mismatch' }
+    foreach ($col in 2..6) {
+        if ($forecastAudit.Cells.Item(17,$col).Value2 -isnot [double] -or
+            $forecastAudit.Cells.Item(14,$col).Value2 -ne $bookAudit.Worksheets.Item('Income Statement').Range('F14').Value2) {
+            throw 'Incomplete forecast or incorrect other income override'
+        }
+    }
     $assumptionAudit.Range('G5').Value2 = 0.10
     $excelAudit.CalculateFullRebuild()
     $expectedRevenue = [double]$bookAudit.Worksheets.Item('Income Statement').Range('F5').Value2 * 1.10
@@ -47,12 +53,12 @@ try {
     }
     $assumptionAudit.Range('G5').ClearContents()
     $excelAudit.CalculateFullRebuild()
-    $assumptionAudit.Range('B17').ClearContents()
+    $assumptionAudit.Range('G17').ClearContents()
     $excelAudit.CalculateFullRebuild()
     if ($forecastAudit.Range('B43').Value2 -ne 'n.a.') { throw 'Missing premium produced a valuation' }
     if ($assumptionAudit.Range('B20').Value2 -ne 0.02) { throw 'Unexpected terminal growth' }
     $assumptionAudit.Range('B15').Value2 = 0.04
-    $assumptionAudit.Range('B17').Value2 = 0.05
+    $assumptionAudit.Range('G17').Value2 = 0.05
     $excelAudit.CalculateFullRebuild()
     $expectedCost = 0.04 + 0.05 * $assumptionAudit.Range('B16').Value2
     if ([math]::Abs($forecastAudit.Range('B29').Value2 - $expectedCost) -gt 1e-12) { throw 'CAPM beta mismatch' }
