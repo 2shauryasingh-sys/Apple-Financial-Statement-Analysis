@@ -67,6 +67,14 @@ try {
     $forecastAudit.Range('B31').Value2 = 200.0
     $assumptionAudit.Range('B19').Value2 = 0.25
     $excelAudit.CalculateFullRebuild()
+    foreach ($col in 2..6) {
+        $pretax = $forecastAudit.Cells.Item(15,$col).Value2
+        $ebit = $forecastAudit.Cells.Item(13,$col).Value2
+        if ([math]::Abs($forecastAudit.Cells.Item(16,$col).Value2 - 0.25*$pretax) -gt 0.000001 -or
+            [math]::Abs($forecastAudit.Cells.Item(59,$col).Value2 - 0.75*$ebit) -gt 0.000001) {
+            throw 'Tax rate did not propagate to earnings and FCFF'
+        }
+    }
     if ([math]::Abs([double]$forecastAudit.Range('B33').Value2 - (0.08 + 0.15 * $debtRate)) -gt 1e-12) { throw 'WACC mismatch' }
     $forecastAudit.Range('F24').Value2 = 100.0
     $forecastAudit.Range('B33').Value2 = 0.08

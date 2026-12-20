@@ -26,6 +26,9 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Linked forecast taxes to B19 and costs to FY2026 sales shares. All 23 tests, 64 refresh checks, native Excel tax propagation and 50 Excel/Python comparisons passed. Indicative value $137.83 per share.
+
+
 - December 2026 update uses 4.62% implied ERP and 0% other-income growth. Verified 20 Excel/Python forecast outputs and the same-price DCF. All 22 tests and native Excel checks passed. Refresh the dated implied premium before the next month.
 
 

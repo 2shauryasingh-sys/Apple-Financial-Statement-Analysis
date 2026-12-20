@@ -33,8 +33,24 @@ class PipelineTests(unittest.TestCase):
         data.extend(dict(fiscal_year=y, metric='other_income', value=v)
                     for y,v in zip(range(2022,2027), [-334,-565,269,-321,1174]))
         _, rows = forecast_tables(data)
-        self.assertEqual([r['value'] for r in rows if r['metric']=='net_income'], [1214]*5)
+        self.assertEqual([r['value'] for r in rows if r['metric']=='net_income'], [979.2]*5)
         self.assertEqual([r['value'] for r in rows if r['metric']=='fcff'], [35]*5)
+
+    def test_cost_shares_and_tax_follow_their_bases(self):
+        data = []
+        for y in range(2022,2027):
+            facts = dict(revenue=100*1.1**(y-2022), cost_of_sales=35, research_development=8,
+                         selling_general_admin=7, other_income=4, pretax_income=60, tax_expense=12,
+                         current_assets=50, cash=5, current_securities=4, current_liabilities=40,
+                         commercial_paper=2, current_debt=1, ppe_depreciation=5, capex=6)
+            data.extend(dict(fiscal_year=y, metric=k, value=v) for k,v in facts.items())
+        _, rows = forecast_tables(data)
+        for year in range(2027,2032):
+            f = {r['metric']:r['value'] for r in rows if r['fiscal_year']==year}
+            for name in ('cost_of_sales','research_development','selling_general_admin'):
+                self.assertAlmostEqual(f[name], facts[name]*1.1**(year-2026))
+            self.assertAlmostEqual(f['tax_expense'], f['pretax_income']*.2)
+            self.assertAlmostEqual(f['net_income'], f['after_tax_ebit'] + 4*.8)
 
     def test_debt_proxy_is_dated_and_wacc_requires_current_inputs(self):
         period = dict(end='2026-09-26', accn='0000320193-26-000026', source_url='10-K')

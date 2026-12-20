@@ -91,11 +91,15 @@ F24/F26/F35 company cash-flow application and the simple equity bridge are appro
 
 Technical locations: src/financials.py contains the five ratios and accounting checks; src/valuation.py contains historical growth, reconciled subtotals, operating NWC, FCFF, CAPM/WACC, discounted value and recommendation; src/pipeline.py exports the source-backed statements, ratios, forecast assumptions and component forecasts. Exact Version 2 Excel cells remain unassigned until workbook authoring; no cells are fabricated here.
 
+## Current operating forecast
+
+Forecast cost of sales, R&D and SG&A as the latest annual shares of revenue. For FY2026 these are 51.21%, 9.56% and 6.22%. Revenue grows at the arithmetic mean of the four historical growth rates (5.18%). Forecast tax expense equals pretax income times the same effective tax rate used for FCFF and WACC. This supersedes independent cost and tax growth. Assumptions B6:E8 divides each historical expense by same-year sales. F6:F8 selects the latest year. G6:G8 accepts optional percentage overrides. H6:H8 drives Forecast and DCF rows 6, 9 and 10 multiplied by row 5. Row 16 equals row 15 times Assumptions B19. Row 17 subtracts row 16 from row 15. Rows 20 and 59 retain the EBIT tax basis. These are accounting relationships and the approved tax application on formula sheet pp. 3 and 5. Earlier independent growth and comparison-only descriptions are superseded.
+
 ## December 2026 forecast revision
 
 The December 2026 snapshot uses [NYU Stern's December 1 implied ERP](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm) of 4.62%, the first published trailing 12-month estimate with adjusted payout. This is an externally estimated input. Its original Treasury rate was 4.96%. The model uses the December 15 Treasury observation of 4.84% with that monthly premium and a beta of 1.07. Cost of equity is 4.84% + 1.07 × 4.62% = 9.7834%. The rate dates differ. Recheck the published monthly estimate before using another month. The pipeline withholds WACC for quotes outside December 2026. The annual historical series remains a comparison. Assumptions G17 and H17 hold the premium and publication date. Forecast and DCF B29 applies CAPM (sheet p. 5), B33 weights the cost and B43 links the result to valuation. The published monthly estimate supersedes B17 as the active premium. No implied-return model was introduced.
 
-Other income changed sign three times. The 0% growth override holds other income at FY2026's $1.174 billion annually. Forecast net income rises from $138.08 billion to $152.13 billion across FY2027–31. The override does not affect EBIT or FCFF. Assumptions G9 overrides the unavailable historical mean in F9. H9 supplies Forecast and DCF B14:F14. Rows 15 and 17 calculate accounting subtotals. The flat assumption uses the latest reported amount without extrapolating sign flips. This supersedes earlier pending and unavailable entries.
+Other income changed sign three times. The 0% growth override holds other income at FY2026's $1.174 billion annually. Forecast net income rises from $138.97 billion to $169.84 billion across FY2027–31. The override does not affect EBIT or FCFF. Assumptions G9 overrides the unavailable historical mean in F9. H9 supplies Forecast and DCF B14:F14. Rows 15 and 17 calculate accounting subtotals. The flat assumption uses the latest reported amount without extrapolating sign flips. This supersedes earlier pending and unavailable entries.
 
 ## Approved FCFF implementation, 2026-12-17
 
@@ -147,7 +151,7 @@ Workbook: models/Apple_Investment_Analysis.xlsx. These locations supersede the e
 | F01 balance/component reconciliation | Balance Sheet B11:F11, B17:F17, B24:F24, B28:F33; Stockholders Equity B9:F11 |
 | F01 cash totals/continuity | Cash Flows B8:F8, B10:F12 |
 | F06/F10/F12/F13/F16 compact ratios | Ratio Analysis B5:F9, respectively margin, turnover, ROE, current ratio, borrowing/equity |
-| F02/F04 historical growth/mean | Assumptions B5:F10; G5:G10 manual overrides; H5:H10 active inputs |
+| F02/F04 historical growth/mean | Assumptions B5:F9 (growth in rows 5 and 9, cost shares in rows 6–8), G5:G9 overrides, H5:H9 active inputs |
 | F05/F21 component forecasts/subtotals | Forecast and DCF B5:F17 |
 | F26 company FCFF | Forecast and DCF B20:F24; D&A, spending and NWC inputs visibly pending |
 | F28/F30/F31 CAPM/market values/WACC | Forecast and DCF B29:B33; source inputs Assumptions B15:B19, B22:B23, B27 |

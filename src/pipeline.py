@@ -192,8 +192,7 @@ def forecast_tables(normalized):
     for row in normalized:
         if not row['metric'].startswith('opening_'):
             history.setdefault(row['fiscal_year'], {})[row['metric']] = row['value']
-    components = ['revenue', 'cost_of_sales', 'research_development',
-                  'selling_general_admin', 'tax_expense']
+    components = ['revenue']
     history = {year: history[year] for year in sorted(history)[-5:]}
     for h in history.values():
         h['operating_current_assets'] = h['current_assets'] - h['cash'] - h['current_securities']
@@ -201,6 +200,13 @@ def forecast_tables(normalized):
     components.extend(['ppe_depreciation', 'capex', 'operating_current_assets', 'operating_current_liabilities'])
     forecast, assumptions = forecast_components(history, components)
     latest = history[max(history)]
+    cost_shares = {}
+    for metric in ('cost_of_sales', 'research_development', 'selling_general_admin'):
+        share = latest[metric] / latest['revenue'] if latest['revenue'] > 0 else None
+        cost_shares[metric] = share
+        assumptions.append(dict(metric=metric + '_share_of_sales', value=share,
+                                source=f'FY{max(history)} {metric} divided by revenue',
+                                status='available' if share is not None else 'unavailable'))
     assumptions.append(dict(metric='other_income', value=0.0,
                             source='Zero growth from latest reported annual other income',
                             status='override' if latest.get('other_income') is not None else 'unavailable'))
@@ -208,8 +214,16 @@ def forecast_tables(normalized):
     rate = latest['tax_expense'] / latest['pretax_income'] if latest['pretax_income'] > 0 else None
     rows = []
     for year, values in forecast.items():
+        for metric, share in cost_shares.items():
+            values[metric] = values['revenue'] * share if None not in (values['revenue'], share) else None
         values['other_income'] = latest.get('other_income')
         values = income_subtotals(values)
+        pretax = values['pretax_income']
+        if None not in (pretax, rate):
+            values['tax_expense'] = pretax * rate
+            values['net_income'] = pretax - values['tax_expense']
+        else:
+            values['tax_expense'] = None
         assets, liabilities = values['operating_current_assets'], values['operating_current_liabilities']
         nwc = assets - liabilities if None not in (assets, liabilities) else None
         values['operating_nwc'] = nwc
@@ -372,7 +386,7 @@ def run(config, offline=False, force=False, root=ROOT):
                  'indicative_wacc':wacc,
                  'indicative_dcf':indicative,
                  'valuation_status':'unavailable for release: financing dates and securities review pending',
-                 'forecast_status':'PPE depreciation only; other income held flat at latest annual amount',
+                 'forecast_status':'Latest cost shares and effective tax rate; PPE depreciation only; flat other income',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))

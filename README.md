@@ -6,7 +6,7 @@ The [academic reference review](docs/academic-reference-review.md) explains the 
 
 ## Investment summary
 
-The seven-sheet Excel model ends with Forecast and DCF. The December 16, 2026 snapshot estimates $140.99 per share against an observed $326.57, a gap of −56.83%. This preliminary comparison uses fiscal year-end balances and later market observations. Financing changes and securities eligibility remain under review.
+The seven-sheet Excel model ends with Forecast and DCF. The December 16, 2026 snapshot estimates $137.83 per share against an observed $326.57, a gap of −57.79%. This preliminary comparison uses fiscal year-end balances and later market observations. Financing changes and securities eligibility remain under review.
 
 Net margin measures profit per sales dollar. Asset turnover measures sales per dollar of average assets. FY2026 ROE was 142.3%, down from 171.4% in FY2025. Buybacks reduce equity relative to what it would otherwise be, magnifying ROE. Actual year-end equity rose from $73.733 billion to $112.093 billion, so ROE alone cannot establish operating strength. The current ratio compares short-term assets and obligations. Borrowing to equity includes interest-bearing debt only.
 
@@ -46,24 +46,21 @@ Apple's FY2026 Note 6 reports $4.9 billion of intangible amortization and $20.27
 
 | USD billions | FY2027 | FY2028 | FY2029 | FY2030 | FY2031 |
 |---|---:|---:|---:|---:|---:|
-| Forecast FCFF | 137.66 | 145.91 | 154.02 | 161.87 | 169.34 |
+| Forecast FCFF | 135.91 | 142.78 | 149.97 | 157.49 | 165.37 |
 
-The December 16 workbook snapshot discounts these cash flows to $581.67 billion. Discounted terminal value adds $1,410.35 billion at 2% growth. The provisional bridge adds $36.305 billion of cash and $100.630 billion of securities and deducts $80.111 billion of borrowing. Dividing by 14.532259 billion shares gives an indicative $140.99 per share. Financing after year-end and the treatment of securities remain under review. The pipeline uses its own dated quote and can differ slightly from this snapshot.
+The December 16 workbook snapshot discounts these cash flows to $568.88 billion. Discounted terminal value adds $1,377.26 billion at 2% growth. The provisional bridge adds $36.305 billion of cash and $100.630 billion of securities and deducts $80.111 billion of borrowing. Dividing by 14.532259 billion shares gives an indicative $137.83 per share. Financing after year-end and the treatment of securities remain under review. The pipeline uses its own dated quote and can differ slightly from this snapshot.
 
 ## What drives the valuation gap?
 
-The following checks use the December 16 snapshot and change only the specified inputs. The 4.5% premium is a hypothetical test supplied for review. It has no verified observation date.
+The model grows revenue from $478.83 billion in FY2026 to $616.29 billion in FY2031 at 5.18% annually. Cost of sales, R&D and SG&A remain at their FY2026 shares of revenue (51.21%, 9.56% and 6.22%). This holds gross margin at 48.79%. It avoids projecting faster margin expansion alongside a sustained surge in R&D. It also assumes that the latest year's spending mix persists, even if infrastructure spending changes.
 
-| Operating cost forecast | Historical premium, 12.25% WACC | Hypothetical premium, 9.58% WACC |
-|---|---:|---:|
-| Independent historical growth | $106.40 | $143.31 |
-| Cost of sales, R&D and SG&A held at FY2026 percentages of sales | $104.05 | $140.10 |
+At the same 9.71% WACC and 2% terminal growth, independent expense growth produced $140.99 per share. Holding expense shares constant lowers that figure by $3.16. Higher cost of sales outweighs the savings in projected operating expenses. Applying the 16.9948% tax rate to pretax income fixes net income but leaves FCFF unchanged because operating income already used that rate.
 
-The lower discount rate raises the present value of future cash flows. The cost changes pull in opposite directions. Under independent growth, gross margin rises from 48.8% to 55.0% by FY2031, while R&D rises from 9.6% to 15.2% of sales. Holding those expenses at FY2026 shares removes both effects. These tests leave the approved forecast intact.
+The $326.57 market price is well above the $137.83 estimate. Stronger or longer growth, higher margins, lower reinvestment needs or a lower required return could support a higher price. The price alone cannot isolate investors' growth expectations. About 71% of enterprise value comes from cash flows after FY2031, so the long-run assumptions matter substantially. The gap warrants scrutiny of those assumptions before drawing a conclusion.
 
 [Apple's FY2026 filing](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm) attributes the 32% R&D increase to infrastructure, including AI, and headcount costs. Note 6 shows $20.278 billion of noncurrent intangible assets compared with $11.093 billion for FY2025 on the same presentation. The noncurrent balance does not feed FCFF directly. The separate PPE depreciation amounts in [FY2024 Note 5](https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm) and FY2026 Note 5 are rounded to tenths of a billion dollars.
 
-Other income changed sign three times. The 0% growth override holds other income at FY2026's $1.174 billion annually. Forecast net income rises from $138.08 billion to $152.13 billion across FY2027–31. The override does not affect EBIT or FCFF.
+Other income changed sign three times. The 0% growth override holds other income at FY2026's $1.174 billion annually. Forecast net income rises from $138.97 billion to $169.84 billion across FY2027–31. The override does not affect EBIT or FCFF.
 
 ## Indicative WACC
 
