@@ -26,6 +26,8 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 
 ## Validation
 
+- Verified all five PPE depreciation disclosures against Apple’s FY2024 and FY2026 Note 5. Clarified the two debt measures and documented the FY2026 cost mix. Excel recalculation and comparison confirmed unchanged formulas and numeric results.
+
 - Linked forecast taxes to B19 and costs to FY2026 sales shares. All 23 tests, 64 refresh checks, native Excel tax propagation and 50 Excel/Python comparisons passed. Indicative value $137.83 per share.
 
 
