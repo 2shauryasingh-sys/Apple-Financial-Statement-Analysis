@@ -1,4 +1,6 @@
-> **Version 1 archive** | Original manual valuation. See the [current analysis](../README.md) and [model audit](model-audit.md).
+# Version 1 README (archived)
+
+> This document preserves the original Version 1 model and methodology for comparison. Later review found errors in the historical growth calculation, cash flow discounting, capital structure weighting and the enterprise-to-equity bridge. These are documented in the [model audit](model-audit.md). Version 1 is not a current valuation.
 
 # Apple Inc. (AAPL) — Financial Statement Analysis & DCF Valuation
 
