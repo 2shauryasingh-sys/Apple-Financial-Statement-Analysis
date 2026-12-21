@@ -7,10 +7,24 @@ from unittest.mock import patch
 import duckdb
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from filing import custom_facts
+from reconcile import reconcile, statement_detail
 from pipeline import forecast_tables, build_database, observations, run, wacc_estimate
 
 
 class PipelineTests(unittest.TestCase):
+    def test_missing_statement_detail_blocks_publication(self):
+        with self.assertRaisesRegex(ValueError, "Missing consolidated"):
+            reconcile([], [dict(fiscal_year=2026,metric="equity",value=10)])
+
+    def test_signed_first_column_and_year_check(self):
+        xml = b"""<html><table><tr><td>September 26,2026</td><td>September 27,2025</td></tr>
+        <tr><td>Operating activities:</td></tr><tr><td>Other</td><td>(1,001)</td><td>25</td></tr>
+        <tr><td>Financing activities:</td></tr><tr><td>Other</td><td>&#8212;</td><td>5</td></tr></table></html>"""
+        rows = statement_detail(xml, dict(year=2026, accn="example"))
+        self.assertEqual([r["millions"] for r in rows], [-1001, 0])
+        with self.assertRaisesRegex(ValueError, "fiscal year"):
+            statement_detail(xml, dict(year=2025, accn="example"))
+
     def test_cash_forecast_uses_opening_balance_and_keeps_investment_gap(self):
         data = []
         for year in range(2022, 2027):

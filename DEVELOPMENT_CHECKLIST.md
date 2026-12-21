@@ -1,19 +1,16 @@
 # Development checklist
 
-Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals control; legacy scope does not authorize additional financial methods.
+Updated 2026-12-21. Earlier decisions below are retained for history.
 
-| Phase | Current status | Remaining work |
+| Phase | Validation | Remaining |
 |---|---|---|
-| Reference/environment audit | Complete with documented limitations | Original eight files, six formula pages, 37 slides/notes/embedded workbooks reviewed; private references remain read-only. |
-| Preservation/setup | Complete | Original tag v1.0-manual-valuation and development branch preserved; Python 3.12.10 environment pinned. No main merge. |
-| SEC/DuckDB | Implemented and tested | 24,632 raw and 362 normalized observations; 64 checks passed. Further statement detail/continuity coverage remains. |
-| Statements and compact ratios | Development workbook verified | Five approved ratios, average assets/equity; finish full equity roll-forward and detailed cash-flow presentation. |
-| Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Review the approved reinvestment approximation, reconcile financing dates. |
-| Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
-| Excel | Seven-sheet model ending in Forecast and DCF | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
-| Power BI | Complete | Three pages refreshed and inspected in Desktop. Local PBIX saved and editable PBIP included. |
-| Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
-| Final acceptance | Not complete | No final intrinsic value or investment recommendation until required evidence is resolved. |
+| Audit and preservation | References reviewed and original tag preserved | No merge without approval |
+| Financial statements | 225 signed detail rows, 152 pipeline checks including 88 new reconciliations | Review mapping when filings change |
+| Forecast and DCF | Five-year forecast and September securities bridge reconciled | Actual post-issuance balances unavailable |
+| Excel | Seven sheets recalculated in Excel, FY2022 opening cash restored, all detail checks zero | Changed overrides require reconciliation |
+| Power BI | Original three pages verified in Desktop. New PBIP checked against Excel and Python | Open refreshed project and refresh in Desktop. PBIX remains dated |
+| Automation | Offline and live report runs passed. 26 unit tests passed. Four distinct snapshots verified | 19:00 registration and scheduled execution await approval |
+| Final acceptance | Preliminary rule applied to dated inputs | Author conclusion, financing evidence and merge authorization pending |
 
 ## Approved decisions
 
@@ -69,5 +66,5 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 ## Editorial and decision history
 
 - The project owner delegated terminal growth selection and approved the 15% thresholds, cost and tax assumptions, debt proxies and reinvestment treatment. The preliminary SELL label applies the numerical rule to the December 16 snapshot. The final author conclusion and financing review remain pending.
-- [Power BI](powerbi/README.md) uses the December 16 workbook snapshot. Rebuild and review the narrative when valuation inputs change. Financing and securities review remains open.
+- [Power BI](powerbi/README.md) uses the December 16 workbook snapshot. Rebuild and review the narrative when valuation inputs change. The securities check passed. Post-issuance balances remain unavailable.
 - The README retains a short authorship disclosure. Version 1 moved to docs/v1-readme.md. The price-implied growth calculation reproduced $326.57 at 7.00415% without changing the workbook.

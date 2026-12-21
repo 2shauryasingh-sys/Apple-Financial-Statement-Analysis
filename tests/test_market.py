@@ -8,6 +8,12 @@ from market import annual_returns, historical_erp, parse_beta, parse_price, pars
 
 
 class MarketTests(unittest.TestCase):
+    def test_treasury_excludes_incomplete_date(self):
+        payload = b"Date,10 Yr\n12/21/2026,5.1\n12/18/2026,4.98\n12/17/2026,4.99"
+        rate, date = parse_treasury(payload, datetime(2026,12,21,tzinfo=timezone.utc))
+        self.assertAlmostEqual(rate, .0498)
+        self.assertEqual(date[:10], "2026-12-18")
+
     def test_nonfinite_observations_are_rejected(self):
         for value in ('NaN', 'Infinity', '-Infinity'):
             obj={'chart':{'result':[{'meta':{'symbol':'AAPL','currency':'USD','regularMarketPrice':value,'regularMarketTime':1796677201}}]}}

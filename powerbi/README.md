@@ -15,3 +15,5 @@ The [model](Apple.SemanticModel/model.bim) contains the active Power Query table
 The [builder](../tools/build_powerbi.py) reads cached Excel results. The standalone ModelQueries.m and measures.dax describe a separate CSV workflow and are unnecessary for this report. Desktop refresh reloads the embedded snapshot. It does not fetch a new quote or follow pipeline updates.
 
 To regenerate the original project, close it and run `.\.venv\Scripts\python.exe tools/build_powerbi.py` from the repository root. This rewrites report definitions. For a new date, first recalculate the workbook, review the date guard and update the commentary and threshold result. Refresh the reopened project, compare all pages against Excel and the corresponding pipeline exports, then save a new local PBIX. Only the editable project is tracked.
+
+For a new dated local copy use [the integrated refresh](../docs/setup.md#local-report-refresh). The generated project reads the recalculated copy and displays that run's quote date and indicative signal. Open it and choose **Refresh** to load its embedded tables. The original PBIX stays on December 16.

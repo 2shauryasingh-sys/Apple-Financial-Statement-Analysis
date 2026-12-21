@@ -1,6 +1,6 @@
 # Apple (AAPL) | Equity investment analysis
 
-**Preliminary SELL as of December 16, 2026**, pending reconciliation of financing since fiscal year-end and confirmation of which marketable securities belong in equity value.
+**Preliminary SELL as of December 16, 2026**, using September balances. December cash and borrowing after the November issuance remain unconfirmed.
 
 Apple generated $145.1 billion of operating cash flow in FY2026. Even with free cash flow to the firm projected to rise from $135.9 billion in FY2027 to $165.4 billion in FY2031, the model values Apple at less than half its market price.
 
@@ -42,7 +42,7 @@ Follow the [Python 3.12 setup instructions](docs/setup.md) and set the SEC conta
 .\.venv\Scripts\python.exe src/pipeline.py
 ```
 
-The pipeline writes local DuckDB and CSV outputs. `data/processed/current.json` identifies the latest validated run. The workbook is a separate dated snapshot. Later months require updated valuation inputs.
+The pipeline writes local DuckDB and CSV outputs. `data/processed/current.json` identifies the latest validated run. Add `--reports` to create a separate recalculated Excel workbook and Power BI project for each validated run. The portfolio files retain the December 16 snapshot. Later months require updated valuation inputs.
 
 [Open the three-page Power BI report](powerbi/README.md) to explore the historical results, ratios and December 16 valuation.
 

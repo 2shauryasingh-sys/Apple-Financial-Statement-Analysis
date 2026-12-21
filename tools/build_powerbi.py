@@ -1,16 +1,22 @@
 """Generate the local three-page Power BI project from the recalculated Excel snapshot."""
 import json
+import argparse
 from pathlib import Path
 from math import isclose
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "powerbi"
+parser = argparse.ArgumentParser()
+parser.add_argument("--run-folder", type=Path)
+folder = parser.parse_args().run_folder
+manifest = json.loads((folder/"manifest.json").read_text()) if folder else {}
+date = manifest.get("quote_date", "2026-12-16")
+OUT = (folder or ROOT) / "powerbi"
 REPORT = OUT / "Apple.Report"
 MODEL = OUT / "Apple.SemanticModel"
 DEF = REPORT / "definition"
 BASE = "https://developer.microsoft.com/json-schemas/fabric/item/"
-wb = load_workbook(ROOT / "models/Apple_Investment_Analysis.xlsx", data_only=True)
+wb = load_workbook((folder or ROOT/"models") / "Apple_Investment_Analysis.xlsx", data_only=True)
 inc, bal, _, cash, ratios, inputs, dcf = wb.worksheets
 money = '#,0.0'
 pct = '0.0%'
@@ -63,9 +69,13 @@ table('Outlook',[(k,money) for k in ['Forecast revenue','Operating income','Free
 price=val(inputs,22,2)
 value=val(dcf,43,2)
 gap=value/price-1
-assert isclose(value,137.82905711,abs_tol=1e-6) and price==326.57 and actual[-1][0]=='FY2026', 'Review dated narrative before rebuilding a changed snapshot'
+expected = manifest["indicative_dcf"]["intrinsic_value"] if folder else 137.82905711
+if not isclose(value, expected, abs_tol=1e-6) or actual[-1][0] != "FY2026" or (not folder and price != 326.57):
+    raise ValueError("Review dated narrative before rebuilding a changed snapshot")
+if folder and (not isclose(price,manifest["quote"]) or not isclose(val(dcf,33,2),manifest["indicative_wacc"])):
+    raise ValueError("Market inputs differ")
 table('Valuation',[('Market price','$0.00'),('Intrinsic value','$0.00'),('Valuation gap','0.00%'),('WACC','0.00%'),('Terminal growth','0.00%')],
-      [['2026-12-16',price,value,gap,val(dcf,33,2),val(inputs,20,2)]])
+      [[date,price,value,gap,val(dcf,33,2),val(inputs,20,2)]])
 save(MODEL/'model.bim',dict(name='Apple',compatibilityLevel=1601,model=dict(culture='en-US',defaultPowerBIDataSourceVersion='powerBI_V3',sourceQueryCulture='en-US',tables=tables)))
 
 def lit(x):
@@ -117,7 +127,7 @@ for page_no,(pid,title) in enumerate(zip(ids,names),1):
     page=DEF/'pages'/pid
     idx=0
     save(page/'page.json',{'$schema':schema('page/2.0.0'),'name':pid,'displayName':title,'displayOption':'FitToPage','width':1280,'height':720})
-    sub=['FY2022 - FY2026    /    USD billions','FY2022 - FY2026    /    Profitability, liquidity and leverage','16 DEC 2026    /    Preliminary valuation'][page_no-1]
+    sub=['FY2022 - FY2026    /    USD billions','FY2022 - FY2026    /    Profitability, liquidity and leverage',date+'    /    Preliminary valuation'][page_no-1]
     textbox(20,6,1240,87,[(f'AAPL     /     0{page_no}     /     '+sub,12,teal,True),(title,24,navy,True)])
     if page_no==1:
         for i,key in enumerate(['Revenue','Net income','Operating cash flow','Total assets']):
@@ -136,5 +146,8 @@ for page_no,(pid,title) in enumerate(zip(ids,names),1):
         chart(648,240,604,304,'Outlook',['Forecast revenue','Operating income'],'Operating forecast ($ billions)','lineChart')
         text='Preliminary SELL   /   The valuation gap exceeds the 15% downside threshold.'
         detail='At 9.71% WACC, the price implies 7.0% perpetual growth versus 2.0% modeled. Financing and securities review pending.'
+        if folder:
+            text = f"Preliminary {manifest['signal']['recommendation']}   /   Valuation gap {gap:+.2%} against the quoted price."
+            detail = f"Decision thresholds +/-15%. Terminal growth {val(inputs,20,2):.2%}. September balances predate November financing."
     textbox(20,601 if page_no<3 else 564,1240,113 if page_no<3 else 148,[(text,15,navy,True),(detail,13,slate,False)])
 print('Built three pages from', len(actual), 'actual years and',len(future),'forecast years.',value,price,gap)

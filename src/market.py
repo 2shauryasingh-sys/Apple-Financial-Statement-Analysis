@@ -38,6 +38,9 @@ def parse_price(payload):
 
 def parse_treasury(payload, as_of):
     rows = list(csv.DictReader(io.StringIO(payload.decode('utf-8-sig'))))
+    if rows and "10 Yr" in rows[0]:
+        rows = [dict(observation_date=datetime.strptime(r["Date"], "%m/%d/%Y").date().isoformat(),
+                     DGS10=r["10 Yr"]) for r in rows]
     usable = [r for r in rows if r.get('DGS10') not in (None, '', '.')
               and r['observation_date'] < as_of.date().isoformat()]
     if not usable:
@@ -58,12 +61,12 @@ def observation_status(observed_at, as_of, max_days):
 
 def market_inputs(config, cache, offline=False):
     as_of = datetime.now(timezone.utc)
-    start = (as_of - timedelta(days=25)).date().isoformat()
+    year = as_of.year
     units = {'market_price':'USD/share', 'risk_free_rate':'decimal annual rate', 'beta':'5Y monthly'}
     urls = {
         'beta':'https://finance.yahoo.com/quote/AAPL/',
         'market_price':'https://query1.finance.yahoo.com/v8/finance/chart/AAPL?interval=1d&range=5d',
-        'risk_free_rate':f'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd={start}&coed={as_of.date().isoformat()}',
+        'risk_free_rate':f'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv',
     }
     output = []
     for metric, url in urls.items():

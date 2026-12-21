@@ -171,3 +171,9 @@ README comparisons only. F39 varies the CAPM premium to 4.5% as supplied for rev
 The README rearranges the growing perpetuity on formula sheet p. 1. Hold the five cash flows, WACC and bridge fixed. Required enterprise value equals price times shares less cash and securities plus borrowing. Subtract the present value of explicit cash flows, then multiply by (1 + WACC)^5 to obtain the required terminal value T at the end of FY2031. Solving T = FCFF5 (1 + g) / (WACC - g) gives g = (T x WACC - FCFF5) / (T + FCFF5).
 
 Inputs are Assumptions B22:B23 and Forecast and DCF B33, B35, B39:B41 and F24. T is $6,547,466 million. The resulting 7.00415% reproduces $326.57 per share and stays below WACC. Assumptions B20 remains 2%. Annualized nominal GDP growth uses (30,861.292 / 10,250.952)^(1/25) - 1 = 4.51% from [BEA annual GDP via FRED](https://fred.stlouisfed.org/data/GDPA), following the compound growth formula on p. 4.
+
+## Reconciliation and refresh
+
+Basic accounting identities use signed annual 10-K rows in USD millions. Stockholders Equity rows 13 onward add each component's opening balance to its changes and compare to rows 5 through 7. Cash Flows rows 22 onward sum operating, investing and financing activity separately and compare to rows 5 through 7. B11 uses the reported FY2022 opening cash balance. Row 12 checks opening plus change less ending cash. Blank detail items were not separately presented that year. These are routine accounting checks, outside the investment decision rule.
+
+Refresh copies update Assumptions B15, B16 and B22 and their observation dates. The [Treasury daily par yield curve](https://home.treasury.gov/resource-center/data-chart-center/interest-rates) 10 Yr column supplies the latest completed date before retrieval, divided by 100. CAPM, WACC and the 15% thresholds are unchanged.

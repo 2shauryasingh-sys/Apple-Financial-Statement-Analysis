@@ -1,5 +1,6 @@
 """Local SEC refresh. Run from the repository root with the project interpreter."""
 import argparse
+import sys
 import csv
 import hashlib
 import json
@@ -15,10 +16,11 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 import duckdb
+from reconcile import statement_detail, reconcile
 
 from filing import retrieve_filing, custom_facts
 from market import market_inputs, historical_erp
-from valuation import forecast_components, income_subtotals, cost_of_capital, fcff, discounted_value
+from valuation import forecast_components, income_subtotals, cost_of_capital, fcff, discounted_value, recommendation
 from financials import BALANCE, TAGS, period_kind, ratios, select_fact, validate_year
 
 FIXED_NOTES = json.loads(Path(__file__).with_name('fixed_notes.json').read_text())
@@ -311,7 +313,7 @@ def build_database(path, raw, periods, normalized, checks, ratio_rows, assumptio
         load_file.unlink(missing_ok=True)
 
 
-def run(config, offline=False, force=False, root=ROOT):
+def run(config, offline=False, force=False, root=ROOT, reports=False):
     data=root/'data'
     raw_dir=data/'raw'
     raw_dir.mkdir(parents=True,exist_ok=True)
@@ -328,11 +330,14 @@ def run(config, offline=False, force=False, root=ROOT):
         raw=observations(facts,facts_meta)
         periods=annual_periods(raw,submissions,config.get('earliest_fiscal_year',2022))
         filing_hashes = []
+        detail = []
         for period in periods:
             payload, metadata = retrieve_filing(period,config,raw_dir,offline)
+            detail.extend(statement_detail(payload, period))
             filing_hashes.append(metadata['sha256'])
             raw.extend(custom_facts(payload,period,metadata))
         normalized,checks,ratio_rows=normalize(raw,periods)
+        checks.extend(reconcile(detail, normalized))
         assumptions, forecasts = forecast_tables(normalized)
         market_rows = market_inputs(config,raw_dir,offline)
         returns, erp = historical_erp(raw_dir, offline, config.get('timeout_seconds', 30))
@@ -353,8 +358,9 @@ def run(config, offline=False, force=False, root=ROOT):
                 indicative = discounted_value(flows, wacc, TERMINAL_GROWTH, last['cash'],
                     last['current_securities'] + last['noncurrent_securities'],
                     last['commercial_paper'] + last['current_debt'] + last['noncurrent_debt'], last['shares'])
-                indicative['status'] = ('indicative only: financing dates and securities review pending'
+                indicative['status'] = ('indicative only: post-issuance cash and debt balances unconfirmed'
                                         if indicative['intrinsic_value'] is not None else indicative['status'])
+        signal = recommendation(indicative and indicative["intrinsic_value"], quote["value"])
         market_hash_inputs = [{k:r[k] for k in ('metric','value','observed_at','status')} for r in market_rows]
         input_hash=hashlib.sha256((facts_meta['sha256']+submissions_meta['sha256']+''.join(filing_hashes)+json.dumps(config.get('earliest_fiscal_year',2022))+json.dumps([market_hash_inputs, returns, TERMINAL_GROWTH, FIXED_NOTES],sort_keys=True)).encode()).hexdigest()
         run_id=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid4().hex[:8]
@@ -367,6 +373,17 @@ def run(config, offline=False, force=False, root=ROOT):
             if previous_db.exists():
                 shutil.copy2(previous_db,staging/'financials.duckdb')
         build_database(staging/'financials.duckdb',raw,periods,normalized,checks,ratio_rows,assumptions,forecasts,market_rows,returns)
+        export_csv(staging/'statement_detail.csv',detail)
+        with duckdb.connect(str(staging/'financials.duckdb')) as db:
+            db.execute("CREATE OR REPLACE TABLE statement_detail AS SELECT * FROM read_csv_auto(?)",
+                       [str(staging/'statement_detail.csv')])
+            db.execute("DELETE FROM valuation_results")
+            for metric, number in {**(indicative or {}), "wacc":wacc, "valuation_gap":signal["valuation_gap"]}.items():
+                if isinstance(number, (int,float)):
+                    db.execute("INSERT INTO valuation_results VALUES ('base', ?, ?, 'indicative')", [metric, number])
+            if indicative and indicative['intrinsic_value'] is not None:
+                db.execute("INSERT OR REPLACE INTO valuation_snapshots VALUES (?, ?, ?, ?, ?)",
+                           [input_hash, quote_date, 'indicative', indicative['intrinsic_value'], input_hash])
         export_csv(staging/'statements.csv',normalized)
         export_csv(staging/'ratios.csv',ratio_rows)
         export_csv(staging/'validation.csv',checks)
@@ -380,17 +397,27 @@ def run(config, offline=False, force=False, root=ROOT):
         export_csv(staging/'market_data.csv',market_rows)
         if returns:
             export_csv(staging/'annual_returns.csv',returns)
-        summary={'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
+        summary={'quote_date':quote_date,'quote':quote['value'],'signal':signal,'run_id':run_id,'completed_at':now(),'latest_fiscal_year':periods[-1]['year'],
                  'input_hash':input_hash,'raw_observations':len(raw),'normalized_observations':len(normalized),
                  'checks_passed':len(checks),'source_retrieved_at':facts_meta['retrieved_at'],
                  'indicative_wacc':wacc,
                  'indicative_dcf':indicative,
-                 'valuation_status':'unavailable for release: financing dates and securities review pending',
+                 'valuation_status':'unavailable for release: post-issuance cash and debt balances unconfirmed',
                  'forecast_status':'Latest cost shares and effective tax rate; PPE depreciation only; flat other income',
                  'debt_yield':borrowing_cost(), 'terminal_growth':TERMINAL_GROWTH, 'recommendation_threshold':0.15,
                  'history_policy':'Each fiscal year original annual filing, amended annual filing when available; opening balances from same filing.'}
+        summary['reports'] = reports
         (staging/'manifest.json').write_text(json.dumps(summary,indent=2))
         final=runs/run_id
+        if reports:
+            if not indicative or not indicative.get("intrinsic_value"):
+                raise ValueError("Workbook refresh withheld: missing or stale valuation inputs")
+            subprocess.run(["powershell.exe", "-NoProfile", "-File", str(ROOT/"tools/refresh_excel.ps1"),
+                            "-RunFolder", str(staging)], check=True, timeout=300)
+            subprocess.run([sys.executable, str(ROOT/"tools/build_powerbi.py"), "--run-folder",
+                            str(staging)], check=True, timeout=120)
+            summary['completed_at'] = now()
+            (staging/'manifest.json').write_text(json.dumps(summary,indent=2))
         os.replace(staging,final)
         temporary=processed/'current.pending.json'
         temporary.write_text(json.dumps(summary,indent=2))
@@ -404,6 +431,7 @@ def run(config, offline=False, force=False, root=ROOT):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--update-erp', action='store_true', help='Update the Excel premium and sample period from verified history')
+    parser.add_argument('--reports',action='store_true')
     parser.add_argument('--offline',action='store_true')
     parser.add_argument('--force',action='store_true')
     parser.add_argument('--config',type=Path,default=ROOT/'config.local.json')
@@ -413,7 +441,7 @@ def main():
     logging.basicConfig(filename=logs/'refresh.log',level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
     try:
         config=json.loads(args.config.read_text())
-        result = run(config,args.offline,args.force)
+        result = run(config,args.offline,args.force,reports=args.reports)
         if args.update_erp:
             folder = ROOT/'data'/'processed'/'runs'/result['run_id']
             subprocess.run(['powershell.exe', '-NoProfile', '-File', str(ROOT/'tools'/'update_erp.ps1'),
