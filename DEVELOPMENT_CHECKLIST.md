@@ -8,7 +8,7 @@ Updated 2026-12-21. Earlier decisions below are retained for history.
 | Financial statements | 225 signed detail rows, 152 pipeline checks including 88 new reconciliations | Review mapping when filings change |
 | Forecast and DCF | Five-year forecast and September securities bridge reconciled | Actual post-issuance balances unavailable |
 | Excel | Seven sheets recalculated in Excel, FY2022 opening cash restored, all detail checks zero | Changed overrides require reconciliation |
-| Power BI | Original three pages verified in Desktop. New PBIP checked against Excel and Python | Open refreshed project and refresh in Desktop. PBIX remains dated |
+| Power BI | All three refreshed pages verified in Desktop. December 21 cards matched Excel and Python at $340.25 price, $135.38 value, -60.21% gap and 9.85% WACC | Each new project requires Desktop Refresh. Portfolio PBIX retains December 16 |
 | Automation | Offline and live report runs passed. 26 unit tests passed. Four distinct snapshots verified | 19:00 registration and scheduled execution await approval |
 | Final acceptance | Preliminary rule applied to dated inputs | Author conclusion, financing evidence and merge authorization pending |
 
