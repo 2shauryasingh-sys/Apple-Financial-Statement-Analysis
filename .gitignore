@@ -12,3 +12,6 @@ data/*.duckdb*
 ~$*
 
 *.inspect.ndjson
+
+powerbi/**/.pbi/
+powerbi/*.pbix

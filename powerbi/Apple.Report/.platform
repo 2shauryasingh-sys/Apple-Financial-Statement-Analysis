@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Apple"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f607568-a400-41dc-b89b-aa83cfdf7916"
+  }
+}

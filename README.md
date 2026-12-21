@@ -44,4 +44,6 @@ Follow the [Python 3.12 setup instructions](docs/setup.md) and set the SEC conta
 
 The pipeline writes local DuckDB and CSV outputs. `data/processed/current.json` identifies the latest validated run. The workbook is a separate dated snapshot. Later months require updated valuation inputs.
 
+[Open the three-page Power BI report](powerbi/README.md) to explore the historical results, ratios and December 16 valuation.
+
 *Version 2 builds on the original student model with AI assistance in coding, validation and documentation.*

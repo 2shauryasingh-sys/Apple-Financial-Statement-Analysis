@@ -1,0 +1,357 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"History\",\"Outlook\",\"Valuation\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "History",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "lineageTag": "6a2a4e31-137a-40e0-a199-2ee2cac5af75",
+            "sourceColumn": "Period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Revenue input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "b3ef348a-ff07-40dd-b94c-7e8a9f49a62d",
+            "sourceColumn": "Revenue input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Net income input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "4aea0c10-3275-4008-8ce6-3f09a0d4770c",
+            "sourceColumn": "Net income input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Operating cash flow input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "d571cab0-ea28-471b-8258-b9285a753fe8",
+            "sourceColumn": "Operating cash flow input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total assets input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "dbcd82ae-5bde-4dfd-935d-6abcf6cae5d5",
+            "sourceColumn": "Total assets input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Net margin input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "86e11752-2ed0-412d-b3c5-c881c1486ad2",
+            "sourceColumn": "Net margin input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Asset turnover input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "e3ef8135-6e6d-4589-8a94-b99a4bfd08d3",
+            "sourceColumn": "Asset turnover input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Return on equity input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "9b74aac9-961b-4375-b479-94eeec4f364a",
+            "sourceColumn": "Return on equity input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Current ratio input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "1aaf3181-f4f0-4864-86a0-c3275958a6ae",
+            "sourceColumn": "Current ratio input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Borrowing to equity input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "49545803-4e20-4801-83d8-7ea0d2612755",
+            "sourceColumn": "Borrowing to equity input",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c5c00a4f-25b2-454e-9639-e049c9a0fa9f",
+        "measures": [
+          {
+            "name": "Revenue",
+            "expression": "SELECTEDVALUE('History'[Revenue input])",
+            "formatString": "#,0.0",
+            "lineageTag": "cb3f367e-b92b-4a7c-a57e-ba8825e9accf"
+          },
+          {
+            "name": "Net income",
+            "expression": "SELECTEDVALUE('History'[Net income input])",
+            "formatString": "#,0.0",
+            "lineageTag": "2f82616c-3f47-4ab6-ae4b-cf6bdce3f47c"
+          },
+          {
+            "name": "Operating cash flow",
+            "expression": "SELECTEDVALUE('History'[Operating cash flow input])",
+            "formatString": "#,0.0",
+            "lineageTag": "f982a8ba-34ba-4443-a100-1c73bc064965"
+          },
+          {
+            "name": "Total assets",
+            "expression": "SELECTEDVALUE('History'[Total assets input])",
+            "formatString": "#,0.0",
+            "lineageTag": "e69172d8-7719-4637-9a0c-2b68a56d3cac"
+          },
+          {
+            "name": "Net margin",
+            "expression": "SELECTEDVALUE('History'[Net margin input])",
+            "formatString": "0.0%",
+            "lineageTag": "279883cd-dfea-448c-ab04-7258b8181624"
+          },
+          {
+            "name": "Asset turnover",
+            "expression": "SELECTEDVALUE('History'[Asset turnover input])",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "454e205c-18dd-40c5-a8f3-10a7fdd5f337"
+          },
+          {
+            "name": "Return on equity",
+            "expression": "SELECTEDVALUE('History'[Return on equity input])",
+            "formatString": "0.0%",
+            "lineageTag": "74674e92-3c3d-4924-9c8d-b1e53bf1a207"
+          },
+          {
+            "name": "Current ratio",
+            "expression": "SELECTEDVALUE('History'[Current ratio input])",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "d243bd3d-aed9-4ba0-8063-6fb4f8d4e735"
+          },
+          {
+            "name": "Borrowing to equity",
+            "expression": "SELECTEDVALUE('History'[Borrowing to equity input])",
+            "formatString": "0.00\"x\"",
+            "lineageTag": "33c21f71-915a-4346-9b30-1a64ea458d5e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "History",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "#table(type table [#\"Period\" = text, #\"Revenue input\" = nullable number, #\"Net income input\" = nullable number, #\"Operating cash flow input\" = nullable number, #\"Total assets input\" = nullable number, #\"Net margin input\" = nullable number, #\"Asset turnover input\" = nullable number, #\"Return on equity input\" = nullable number, #\"Current ratio input\" = nullable number, #\"Borrowing to equity input\" = nullable number], {",
+                "    {\"FY2022\", 394.328, 99.803, 122.151, 352.755, 0.2530964070519973, null, null, 0.8793560286267226, 2.3695334701610355},",
+                "    {\"FY2023\", 383.285, 96.995, 110.543, 352.583, 0.2530623426432028, 1.0868122800699807, 1.7194951160275842, 0.9880116717592975, 1.7875325845589418},",
+                "    {\"FY2024\", 391.035, 93.736, 118.254, 364.98, 0.23971255769943867, 1.0898973330564703, 1.5741250755692886, 0.8673125765340832, 1.872326602282704},",
+                "    {\"FY2025\", 416.161, 112.01, 111.482, 359.241, 0.2691506412181824, 1.149265210481331, 1.7142244974480232, 0.8932929222186667, 1.3380304612588665},",
+                "    {\"FY2026\", 478.834, 132.175, 145.097, 404.548, 0.27603511864236874, 1.2538384291996874, 1.4225673479491567, 1.0231998352117235, 0.7146833432952995}",
+                "})"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Outlook",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "lineageTag": "a7375327-0f31-4ffe-91d9-cfbc2a1d15d7",
+            "sourceColumn": "Period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Forecast revenue input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "a3c4b597-ad67-4cad-80e6-99181d17c61f",
+            "sourceColumn": "Forecast revenue input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Operating income input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "c5c44562-ee02-4e4d-9be7-7c8dee9663e9",
+            "sourceColumn": "Operating income input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Free cash flow input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "af606825-04d3-4768-9139-43980c84dd1d",
+            "sourceColumn": "Free cash flow input",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "73937798-3fb3-4c58-ba55-540d2da42b8b",
+        "measures": [
+          {
+            "name": "Forecast revenue",
+            "expression": "SELECTEDVALUE('Outlook'[Forecast revenue input])",
+            "formatString": "#,0.0",
+            "lineageTag": "3c61b62a-6826-4e09-9013-b822b52c5a6d"
+          },
+          {
+            "name": "Operating income",
+            "expression": "SELECTEDVALUE('Outlook'[Operating income input])",
+            "formatString": "#,0.0",
+            "lineageTag": "0ec252e9-22ad-414a-a716-94cf85448e9f"
+          },
+          {
+            "name": "Free cash flow",
+            "expression": "SELECTEDVALUE('Outlook'[Free cash flow input])",
+            "formatString": "#,0.0",
+            "lineageTag": "fe00cfd5-7515-4218-b401-1093917cb6d9"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Outlook",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "#table(type table [#\"Period\" = text, #\"Forecast revenue input\" = nullable number, #\"Operating income input\" = nullable number, #\"Free cash flow input\" = nullable number], {",
+                "    {\"FY2027\", 503.62184983483587, 166.2454638777607, 135.9124490428599},",
+                "    {\"FY2028\", 529.6928948885459, 174.851510220177, 142.7801795648578},",
+                "    {\"FY2029\", 557.1135624624375, 183.9030666650661, 149.968860309813},",
+                "    {\"FY2030\", 585.9537186068828, 193.4231959805689, 157.49314766026575},",
+                "    {\"FY2031\", 616.2868461354024, 203.4361548275605, 165.3682847499914}",
+                "})"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Valuation",
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "lineageTag": "d1507063-176b-49d4-b2fa-f94857149de9",
+            "sourceColumn": "Period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Market price input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "ed7f09f0-fee4-4c1d-b314-ada0ec7e8015",
+            "sourceColumn": "Market price input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Intrinsic value input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "35a4acff-1f6a-4911-a6f1-249683ba9e71",
+            "sourceColumn": "Intrinsic value input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Valuation gap input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "c16cbc84-964c-4ca3-946b-ca549df3d28f",
+            "sourceColumn": "Valuation gap input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WACC input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "ab8e924f-bf10-4d5e-9861-62f3e3375014",
+            "sourceColumn": "WACC input",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Terminal growth input",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "e282bc31-2e2c-4308-8d08-d6734c5bf8e7",
+            "sourceColumn": "Terminal growth input",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "51b56a38-b60c-4033-bb88-7e78c04851ea",
+        "measures": [
+          {
+            "name": "Market price",
+            "expression": "SELECTEDVALUE('Valuation'[Market price input])",
+            "formatString": "$0.00",
+            "lineageTag": "c82b4a4e-96c5-4eac-ac55-4a15fe07ff2a"
+          },
+          {
+            "name": "Intrinsic value",
+            "expression": "SELECTEDVALUE('Valuation'[Intrinsic value input])",
+            "formatString": "$0.00",
+            "lineageTag": "1a18f0e7-08f0-498b-9b12-f745410092b1"
+          },
+          {
+            "name": "Valuation gap",
+            "expression": "SELECTEDVALUE('Valuation'[Valuation gap input])",
+            "formatString": "0.00%",
+            "lineageTag": "2aaf3632-0d5e-4288-bd26-3f73d6787c1d"
+          },
+          {
+            "name": "WACC",
+            "expression": "SELECTEDVALUE('Valuation'[WACC input])",
+            "formatString": "0.00%",
+            "lineageTag": "16677a1d-22d3-431c-8f3c-d50261f81ae6"
+          },
+          {
+            "name": "Terminal growth",
+            "expression": "SELECTEDVALUE('Valuation'[Terminal growth input])",
+            "formatString": "0.00%",
+            "lineageTag": "168ce5e0-942e-4ac2-8273-8cbb1d244cb5"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Valuation",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "#table(type table [#\"Period\" = text, #\"Market price input\" = nullable number, #\"Intrinsic value input\" = nullable number, #\"Valuation gap input\" = nullable number, #\"WACC input\" = nullable number, #\"Terminal growth input\" = nullable number], {",
+                "    {\"2026-12-16\", 326.57, 137.82905710989104, -0.5779494224518754, 0.09706731540157883, 0.02}",
+                "})"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

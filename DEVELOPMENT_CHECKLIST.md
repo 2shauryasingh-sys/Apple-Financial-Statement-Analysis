@@ -11,7 +11,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 | Forecast and DCF | Formula engine implemented; valuation incomplete | Component forecasts reconcile. Review the approved reinvestment approximation, reconcile financing dates. |
 | Market/investment analysis | Price, Treasury and Yahoo beta history implemented | Dated bridge consistency and final supported thesis/recommendation remain. |
 | Excel | Seven-sheet model ending in Forecast and DCF | Formula transparency, native recalculation and corrected asset chart passed. Complete valuation/thesis and automatic refresh preserving overrides. |
-| Power BI | Fallback assets prepared | Local M queries, measures and three-page specification available; Desktop launch exposed no targetable window. No PBIX or engine-validation claim. |
+| Power BI | Complete | Three pages refreshed and inspected in Desktop. Local PBIX saved and editable PBIP included. |
 | Scheduling | Not registered | Complete pipeline first, then propose schedule and obtain registration approval. |
 | Final acceptance | Not complete | No final intrinsic value or investment recommendation until required evidence is resolved. |
 
@@ -57,7 +57,7 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 - 17 automated tests executed successfully: accounting/period/source selection, duplicates, missing inputs, average ratios, inline-XBRL scaling, repeated database refresh, failure recovery, forecast arithmetic, WACC/DCF/bridge, recommendation boundaries and stale/future market data and nonfinite observation rejection. Offline refresh on 2026-12-08 again passed all 64 source/accounting checks.
 - Native Excel: zero formula errors; balance reconciliation and assumption propagation passed. All eight sheets rendered/inspected. 25 ratio cells and 55 forecast cells matched Python. Exact +/-15% boundaries verified in Excel; test changes not saved.
 - Corrected asset chart binds reported assets and remains editable. Personal document metadata removal enabled on native saves; private references/configuration remain excluded.
-- Power BI M/DAX reviewed against real CSV schema and current Microsoft documentation; not executed in Power BI. Engine validation is still required.
+- Matched all historical and forecast measures to the validated CSV exports, including the two unavailable FY2022 ratios. Verified the four valuation cards against Excel and checked PBIX archive integrity and 21 visual containers.
 
 ## Pending explicit decisions and evidence
 
@@ -69,5 +69,5 @@ Updated 2026-12-16. AGENTS.md's latest governing block and explicit approvals co
 ## Editorial and decision history
 
 - The project owner delegated terminal growth selection and approved the 15% thresholds, cost and tax assumptions, debt proxies and reinvestment treatment. The preliminary SELL label applies the numerical rule to the December 16 snapshot. The final author conclusion and financing review remain pending.
-- Power BI Desktop did not expose a targetable window. Queries and measures are prepared, with engine checks still outstanding. See [Power BI setup](powerbi/README.md).
+- [Power BI](powerbi/README.md) uses the December 16 workbook snapshot. Rebuild and review the narrative when valuation inputs change. Financing and securities review remains open.
 - The README retains a short authorship disclosure. Version 1 moved to docs/v1-readme.md. The price-implied growth calculation reproduced $326.57 at 7.00415% without changing the workbook.
