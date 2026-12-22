@@ -42,7 +42,7 @@ Follow the [Python 3.12 setup instructions](docs/setup.md) and set the SEC conta
 .\.venv\Scripts\python.exe src/pipeline.py
 ```
 
-The pipeline writes local DuckDB and CSV outputs. `data/processed/current.json` identifies the latest validated run. Add `--reports` to create a separate recalculated Excel workbook and Power BI project for each validated run. The portfolio files retain the December 16 snapshot. Later months require updated valuation inputs.
+The pipeline writes local DuckDB and CSV outputs. `data/processed/current.json` identifies the latest validated run. Add `--reports` to create a separate recalculated Excel workbook and Power BI project for each validated run. The local Windows task runs at 7 PM Eastern on weekdays while signed in. The portfolio files retain the December 16 snapshot. Later months require updated valuation inputs.
 
 [Open the three-page Power BI report](powerbi/README.md) to explore the historical results, ratios and December 16 valuation.
 
